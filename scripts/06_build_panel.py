@@ -167,7 +167,13 @@ df_icms = pd.read_csv(os.path.join(RAW_DIR, "suframa_icms_subsetor.csv"))
 print(f"  ICMS: {len(df_icms)} linhas, {df_icms['subsetor'].nunique()} subsetores")
 
 # Câmbio via API BCB
-fx_rates = fetch_ptax_annual(ANOS)
+# Taxas implícitas em capex_brl / capex_usd no painel original (7625a70).
+# A atualização pela API continua disponível na execução convencional.
+if os.environ.get("PIM_OFFLINE") == "1":
+    fx_rates = {2018: 3.6555, 2019: 3.9458, 2020: 5.1575,
+                2021: 5.3952, 2022: 5.1652, 2023: 4.9950}
+else:
+    fx_rates = fetch_ptax_annual(ANOS)
 
 
 # ============================================================

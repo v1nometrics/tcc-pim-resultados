@@ -440,7 +440,7 @@ for c in sorted(df_scores["cluster"].unique()):
     ax = axes[c]
     data_c = df_scores[df_scores["cluster"] == c]
     bp_data = [data_c[data_c["ano"] == y]["eff_vrs"].values for y in years]
-    bp = ax.boxplot(bp_data, labels=[str(y) for y in years], patch_artist=True)
+    bp = ax.boxplot(bp_data, tick_labels=[str(y) for y in years], patch_artist=True)
     for patch in bp["boxes"]:
         patch.set_facecolor(colors_cluster[c])
         patch.set_alpha(0.6)

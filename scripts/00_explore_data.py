@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Explore all data sources for ZFM TCC."""
+from pathlib import Path
 import openpyxl
 import warnings
 warnings.filterwarnings("ignore")
 
-BASE = "/Users/v1biu/Documents/UFPB/resultados/DADOS"
+BASE = Path(__file__).resolve().parents[1] / "DADOS"
 
 # ============ 1. Receita Federal ============
 print("=" * 80)

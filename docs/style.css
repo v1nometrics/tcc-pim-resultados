@@ -1,0 +1,273 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #153f38;
+  background: #f8f7f1;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+main,
+nav {
+  max-width: 1160px;
+  margin: auto;
+  padding: 0 40px;
+}
+header {
+  border-bottom: 1px solid #ccd4cb;
+}
+nav,
+footer,
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+nav {
+  height: 68px;
+  font-size: 14px;
+}
+nav span {
+  color: #ac6043;
+  margin: 0 9px;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+small,
+label {
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  font-weight: 650;
+}
+small {
+  color: #974426;
+}
+.intro {
+  margin: 42px 0 32px;
+}
+h1,
+h2,
+strong {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.14;
+}
+h1 {
+  font-size: clamp(38px, 5.4vw, 70px);
+  letter-spacing: -0.045em;
+  margin: 8px 0 13px;
+}
+.intro p {
+  font-size: 19px;
+  max-width: 780px;
+  margin: 0 0 14px;
+}
+.credit,
+#note,
+footer,
+#coverage,
+details p {
+  color: #52665e;
+  font-size: 14px;
+}
+.tools {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 0.7fr auto;
+  gap: 16px;
+  align-items: end;
+}
+button,
+select {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+select,
+#download {
+  height: 46px;
+  background: #fffefa;
+  border: 1px solid #bac9be;
+  border-radius: 6px;
+  padding: 0 12px;
+  width: 100%;
+  margin-top: 7px;
+  font: 15px system-ui;
+}
+label {
+  min-width: 0;
+}
+#download {
+  background: #163f38;
+  color: white;
+  border: 0;
+  padding: 0 21px;
+}
+.visual {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  background: #103e36;
+  color: white;
+  border-radius: 12px;
+  padding: 34px;
+  margin-top: 22px;
+  gap: 20px;
+}
+.summary {
+  align-self: center;
+  overflow-wrap: anywhere;
+}
+.summary small {
+  color: #c0e0cb;
+}
+strong {
+  display: block;
+  font-size: clamp(36px, 4vw, 58px);
+  letter-spacing: -0.04em;
+  margin-top: 12px;
+}
+.summary p {
+  margin: 4px 0 14px;
+  color: #c0e0cb;
+}
+#change {
+  font-size: 14px;
+  color: #ffca91;
+}
+#series {
+  display: flex;
+  gap: 8px;
+  align-items: end;
+  min-height: 200px;
+  background: repeating-linear-gradient(
+    0deg,
+    #ffffff15 0 1px,
+    transparent 1px 48px
+  );
+}
+#series button {
+  flex: 1;
+  background: none;
+  color: white;
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  font: 13px system-ui;
+  font-variant-numeric: tabular-nums;
+}
+#series i {
+  display: block;
+  background: #76b9a2;
+  margin: 6px auto 9px;
+  width: 65%;
+  border-radius: 4px 4px 0 0;
+}
+#series button[aria-pressed="true"] i,
+#series button:hover i {
+  background: #fbb46f;
+}
+#note {
+  margin: 14px 0 36px;
+}
+h2 {
+  font-size: 32px;
+  letter-spacing: -0.03em;
+}
+.heading {
+  border-bottom: 1px solid #aebfb4;
+  padding-bottom: 15px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 29% 1fr 155px;
+  gap: 18px;
+  text-align: left;
+  width: 100%;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #dfe3da;
+  padding: 13px 5px;
+  align-items: center;
+}
+.row span:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.row i {
+  height: 11px;
+  background: #268470;
+  border-radius: 2px;
+}
+.row:hover,
+.row[aria-pressed="true"] {
+  background: #e5eee4;
+}
+.row[aria-pressed="true"] i {
+  background: #bc5c31;
+}
+details {
+  margin: 36px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+footer {
+  padding: 20px 0 36px;
+  border-top: 1px solid #ccd4cb;
+}
+@media (max-width: 800px) {
+  main,
+  nav {
+    padding: 0 18px;
+  }
+  .tools {
+    grid-template-columns: 1fr 1fr;
+  }
+  .visual {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  .row {
+    grid-template-columns: 42% 1fr 105px;
+    font-size: 14px;
+    gap: 7px;
+  }
+  .intro {
+    margin: 28px 0;
+  }
+  .intro p {
+    font-size: 17px;
+  }
+  nav {
+    font-size: 12px;
+  }
+  #series {
+    gap: 2px;
+  }
+  #series button {
+    font-size: 11px;
+  }
+  label {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+  h2 {
+    font-size: 26px;
+  }
+  #download,
+  select {
+    padding: 0 6px;
+    font-size: 14px;
+  }
+  .summary p {
+    margin-bottom: 6px;
+  }
+}

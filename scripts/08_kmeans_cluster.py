@@ -290,11 +290,12 @@ for method, k in votes.items():
 from collections import Counter
 vote_counts = Counter(votes.values())
 K_STAR = vote_counts.most_common(1)[0][0]  # Most voted k
-print(f"\n  ★ k* por consenso (maioria dos 5 métodos) = {K_STAR}")
+criterio = "pluralidade de votos"
 
 # If tie, prefer silhouette (Kaufman & Rousseeuw, 1990 — gold standard)
 if vote_counts.most_common(1)[0][1] == 1:
     print("  ⚠️ Sem consenso claro. Usando Silhouette como desempate.")
+    criterio = "desempate pela silhueta"
     K_STAR = best_sil_k
     print(f"  ★ k* final = {K_STAR}")
 
@@ -302,7 +303,7 @@ if vote_counts.most_common(1)[0][1] == 1:
 # ============================================================
 # 4. BOOTSTRAP STABILITY ANALYSIS
 # ============================================================
-print(f"\n4. BOOTSTRAP STABILITY (B={B_BOOT}) para k ∈ {{K_STAR-1, K_STAR, K_STAR+1}}...")
+print(f"\n4. BOOTSTRAP STABILITY (B={B_BOOT}) para k ∈ {list(range(K_STAR-1, K_STAR+2))}...")
 
 stability_results = []
 for k_test in range(max(2, K_STAR - 1), min(max(K_RANGE) + 1, K_STAR + 2)):
@@ -532,7 +533,7 @@ print("\n" + "=" * 70)
 print("  RESUMO K-MEANS v2")
 print("=" * 70)
 
-print(f"\n  k* = {K_STAR} (consenso de 5 métodos)")
+print(f"\n  k* = {K_STAR} ({criterio})")
 print(f"  Silhouette = {silhouette_score(X, cluster_labels):.3f}")
 print(f"  Calinski-Harabasz = {calinski_harabasz_score(X, cluster_labels):.1f}")
 print(f"  Davies-Bouldin = {davies_bouldin_score(X, cluster_labels):.3f}")
@@ -550,5 +551,5 @@ for c in sorted(sub_means["cluster"].unique()):
 
 print("\n  Votos por método:")
 for method, k in votes.items():
-    marker = " ← consenso" if k == K_STAR else ""
+    marker = " ← selecionado" if k == K_STAR else ""
     print(f"    {method}: k={k}{marker}")

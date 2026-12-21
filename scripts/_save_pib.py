@@ -1,3 +1,4 @@
+from pathlib import Path
 import pandas as pd
 
 rows = [
@@ -11,7 +12,7 @@ rows.append({"ano": 2022, "pib_manaus_mil_reais": round(145140465 * ratio), "vab
 rows.append({"ano": 2023, "pib_manaus_mil_reais": round(161794976 * ratio), "vab_industria_mil_reais": None})
 
 df = pd.DataFrame(rows)
-outpath = "/Users/v1biu/Documents/UFPB/resultados/data/raw/pib_municipal_manaus.csv"
+outpath = Path(__file__).resolve().parents[1] / "data/raw/pib_municipal_manaus.csv"
 df.to_csv(outpath, index=False)
 print(f"Saved: {outpath}")
 print(df.to_string())

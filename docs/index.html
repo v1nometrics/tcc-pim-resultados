@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Polo Industrial de Manaus · 2018–2023</title>
+    <meta
+      name="description"
+      content="Consulte faturamento, emprego, ICMS restituído, investimento e eficiência relativa de 23 subsetores do Polo Industrial de Manaus."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <b>UFPB <span> / </span> Ciências Econômicas</b
+        ><a href="https://github.com/v1nometrics/tcc-pim-resultados"
+          >Repositório ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <small>Pesquisa de graduação &nbsp; / &nbsp; 2018–2023</small>
+        <h1>Polo Industrial de Manaus</h1>
+        <p>
+          Como evoluíram a produção, o emprego e os incentivos fiscais nos
+          subsetores industriais da Zona Franca de Manaus?
+        </p>
+        <div class="credit">
+          Vinícius Torres Nóbrega Gomes · Orientação de Aléssio Tony Cavalcanti
+          de Almeida
+        </div>
+      </div>
+      <div class="tools">
+        <label
+          >Indicador<select id="metric">
+            <option value="faturamento">Faturamento</option>
+            <option value="emprego">Emprego</option>
+            <option value="icms">ICMS restituído</option>
+            <option value="capex">Investimento (CAPEX)</option>
+            <option value="dea">Eficiência DEA-VRS</option>
+            <option value="malmquist">Índice de Malmquist</option>
+          </select></label
+        >
+        <label
+          >Subsetor<select id="sector">
+            <option value="">Todos os subsetores</option>
+          </select></label
+        >
+        <label>Ano de referência<select id="year"></select></label>
+        <button id="download" disabled>Baixar CSV ↓</button>
+      </div>
+      <p role="status" id="status">Carregando dados…</p>
+      <section hidden id="results">
+        <div class="visual">
+          <div class="summary">
+            <small id="label"></small><strong id="value"></strong>
+            <p id="unit"></p>
+            <div id="change"></div>
+          </div>
+          <div id="series" aria-label="Série anual"></div>
+        </div>
+        <p id="note"></p>
+        <div class="heading">
+          <h2 id="title"></h2>
+          <span id="coverage"></span>
+        </div>
+        <div id="ranking"></div>
+      </section>
+      <details open>
+        <summary>Como interpretar os dados</summary>
+        <p>
+          O painel reúne 137 observações de 23 subsetores. Couros e Similares
+          não operou em 2018. Bens de Informática está agregado a
+          Eletroeletrônico. Os valores monetários estão em reais de 2023 e o
+          emprego corresponde à média mensal de pessoas ocupadas.
+        </p>
+        <p>
+          A DEA compara cada subsetor à fronteira anual, com retornos variáveis
+          de escala e orientação a produtos. Os insumos são ICMS restituído e
+          CAPEX. Os produtos são faturamento e emprego. Um escore 1 indica
+          posição na fronteira observada.
+        </p>
+        <p>
+          O índice de Malmquist compara anos consecutivos. Valores acima de 1
+          indicam ganho de produtividade. Há 91 estimativas em 114 transições
+          possíveis no painel. Traços indicam ausência de estimativa ou de
+          observação.
+        </p>
+        <p>
+          O ICMS restituído representa a dimensão estadual do incentivo. Os
+          resultados são descritivos e não identificam o efeito causal da
+          política fiscal.
+        </p>
+      </details>
+      <footer>
+        Fontes · SUFRAMA, IBGE e Banco Central do Brasil
+        <a
+          href="https://github.com/v1nometrics/tcc-pim-resultados/tree/projeto-dedicado-tcc/data/processed"
+          >Dados processados ↗</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>
