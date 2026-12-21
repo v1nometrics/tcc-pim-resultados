@@ -13,62 +13,183 @@
     <script defer src="app.js"></script>
   </head>
   <body>
-    <header>
+    <div class="mist">
       <nav>
-        <b>UFPB <span> / </span> Ciências Econômicas</b
+        <a href="https://v1torres.dev/pt-BR/lab/tcc-pim">v1 torres ↗</a
+        ><span>pesquisa / economia</span
         ><a href="https://github.com/v1nometrics/tcc-pim-resultados"
-          >Repositório ↗</a
+          >código e dados ↗</a
         >
       </nav>
-    </header>
-    <main>
-      <div class="intro">
-        <small>Pesquisa de graduação &nbsp; / &nbsp; 2018–2023</small>
-        <h1>Polo Industrial de Manaus</h1>
-        <p>
-          Como evoluíram a produção, o emprego e os incentivos fiscais nos
-          subsetores industriais da Zona Franca de Manaus?
-        </p>
-        <div class="credit">
-          Vinícius Torres Nóbrega Gomes · Orientação de Aléssio Tony Cavalcanti
-          de Almeida
-        </div>
-      </div>
-      <div class="tools">
-        <label
-          >Indicador<select id="metric">
-            <option value="faturamento">Faturamento</option>
-            <option value="emprego">Emprego</option>
-            <option value="icms">ICMS restituído</option>
-            <option value="capex">Investimento (CAPEX)</option>
-            <option value="dea">Eficiência DEA-VRS</option>
-            <option value="malmquist">Índice de Malmquist</option>
-          </select></label
-        >
-        <label
-          >Subsetor<select id="sector">
-            <option value="">Todos os subsetores</option>
-          </select></label
-        >
-        <label>Ano de referência<select id="year"></select></label>
-        <button id="download" disabled>Baixar CSV ↓</button>
-      </div>
-      <p role="status" id="status">Carregando dados…</p>
-      <section hidden id="results">
-        <div class="visual">
-          <div class="summary">
-            <small id="label"></small><strong id="value"></strong>
-            <p id="unit"></p>
-            <div id="change"></div>
+      <header>
+        <div class="intro">
+          <small>UFPB &nbsp; / &nbsp; 2018 — 2023</small>
+          <h1>Polo Industrial<br />de Manaus</h1>
+          <p>
+            Quais subsetores convertem incentivos fiscais e investimento em
+            faturamento e emprego com maior eficiência?
+          </p>
+          <div class="credit">
+            Vinícius Torres Nóbrega Gomes<br />Orientação · Aléssio Tony
+            Cavalcanti de Almeida
           </div>
-          <div id="series" aria-label="Série anual"></div>
+          <div class="index">
+            <a href="#dados">01 &nbsp; Explorar os dados ↓</a
+            ><a href="#clusters">02 &nbsp; Clusterização ↓</a
+            ><a href="#artigo">03 &nbsp; Do TCC ao artigo ↓</a>
+          </div>
         </div>
-        <p id="note"></p>
-        <div class="heading">
-          <h2 id="title"></h2>
-          <span id="coverage"></span>
+        <figure>
+          <div class="print">
+            <div class="pair">
+              <span id="who">média dos subsetores</span
+              ><span>na fronteira</span>
+            </div>
+            <div class="pair big">
+              <span id="score">81,8%</span><span id="count">6/23</span>
+            </div>
+            <div class="pair axis">
+              <span>DEA-VRS · média 2018–2023</span><span>100%</span>
+            </div>
+            <div id="frontier"></div>
+          </div>
+          <figcaption>
+            Selecione uma linha para abrir a série anual do subsetor.
+          </figcaption>
+        </figure>
+      </header>
+    </div>
+    <main>
+      <section id="dados">
+        <small>01 / dados do TCC</small>
+        <h2>Seis anos, 137 observações</h2>
+        <p class="lead">
+          Cada subsetor tem o mesmo peso na média da capa (81,8%). Quando cada
+          observação anual recebe o mesmo peso, a média é 82,1%. Couros e
+          Similares só aparece a partir de 2019.
+        </p>
+        <div class="tools">
+          <label
+            >Indicador<select id="metric">
+              <option value="faturamento">Faturamento</option>
+              <option value="emprego">Emprego</option>
+              <option value="icms">ICMS restituído</option>
+              <option value="capex">Investimento (CAPEX)</option>
+              <option value="dea">Eficiência DEA-VRS</option>
+              <option value="malmquist">Malmquist · TCC</option>
+            </select></label
+          >
+          <label
+            >Subsetor<select id="sector">
+              <option value="">Todos os subsetores</option>
+            </select></label
+          >
+          <label>Ano de referência<select id="year"></select></label>
+          <button id="download" disabled>Baixar CSV ↓</button>
         </div>
-        <div id="ranking"></div>
+        <p role="status" id="status">Carregando dados…</p>
+        <section hidden id="results">
+          <div class="visual">
+            <div class="summary">
+              <small id="label"></small><strong id="value"></strong>
+              <p id="unit"></p>
+              <div id="change"></div>
+            </div>
+            <div id="series" aria-label="Série anual"></div>
+          </div>
+          <p id="note"></p>
+          <div class="heading">
+            <h2 id="title"></h2>
+            <span id="coverage"></span>
+          </div>
+          <div id="ranking"></div>
+        </section>
+      </section>
+      <section id="clusters">
+        <small>02 / perfis produtivos</small>
+        <h2>Clusterização por k-means</h2>
+        <div class="split">
+          <div>
+            <p>
+              O k-means é um modelo de aprendizado de máquina não
+              supervisionado. A clusterização usou três razões calculadas por
+              subsetor. Entraram no modelo o investimento por trabalhador, a
+              massa salarial por trabalhador e o ICMS restituído por real
+              faturado.
+            </p>
+            <p>
+              Os cinco critérios de seleção divergiram. A silhueta desempatou a
+              escolha de três clusters. Brinquedos ficou sozinho pela exposição
+              fiscal atípica.
+            </p>
+            <div class="legend">
+              □ &nbsp; Dependência fiscal atípica · 1<br />● &nbsp;
+              Diversificado · 16<br />○ &nbsp; Capital intensivo · 6
+            </div>
+            <p class="hint">
+              A projeção em dois componentes principais simplifica as três
+              variáveis. A escala vertical é comprimida com arco-seno
+              hiperbólico para acomodar os extremos.
+            </p>
+          </div>
+          <div>
+            <div id="modes">
+              <button aria-pressed="true" id="annual">137 observações</button
+              ><button aria-pressed="false" id="means">23 médias</button>
+            </div>
+            <div id="plot" aria-label="Projeção dos perfis produtivos"></div>
+            <div id="detail" aria-live="polite">
+              Selecione um ponto para identificar o subsetor.
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="artigo">
+        <small>03 / do TCC ao artigo</small>
+        <h2>Quando a fronteira muda</h2>
+        <div class="split">
+          <div>
+            <p>
+              No TCC, as fronteiras de anos adjacentes permitiram calcular 91
+              das 114 transições. A média geométrica dos índices médios por
+              subsetor foi 0,834.
+            </p>
+            <p>
+              O artigo reuniu todos os anos em uma fronteira global. Com as 114
+              transições, a produtividade cresceu 1,6% por transição. Mudaram a
+              referência e a cobertura da amostra.
+            </p>
+            <p>
+              O artigo também retirou a regressão de segundo estágio. Os
+              regressores compartilhavam componentes com as variáveis da própria
+              fronteira.
+            </p>
+            <a href="https://v1torres.dev/pt-BR/lab/tcc-pim"
+              >Ler o estudo completo ↗</a
+            >
+          </div>
+          <div>
+            <div class="pair">
+              <b>Malmquist global</b><span>artigo · 114/114</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Período</th>
+                  <th>EC</th>
+                  <th>BPC</th>
+                  <th>M</th>
+                </tr>
+              </thead>
+              <tbody id="global"></tbody>
+            </table>
+            <p class="hint">
+              EC mede a mudança de eficiência e BPC o deslocamento da melhor
+              prática. O produto dos dois dá o índice M. Valores arredondados.
+              Acima de 1 há ganho de produtividade.
+            </p>
+          </div>
+        </div>
       </section>
       <details open>
         <summary>Como interpretar os dados</summary>
@@ -85,10 +206,10 @@
           posição na fronteira observada.
         </p>
         <p>
-          O índice de Malmquist compara anos consecutivos. Valores acima de 1
-          indicam ganho de produtividade. Há 91 estimativas em 114 transições
-          possíveis no painel. Traços indicam ausência de estimativa ou de
-          observação.
+          Na seção 01, o índice de Malmquist do TCC compara anos consecutivos.
+          Valores acima de 1 indicam ganho de produtividade. Há 91 estimativas
+          em 114 transições possíveis no painel. Traços indicam ausência de
+          estimativa ou de observação.
         </p>
         <p>
           O ICMS restituído representa a dimensão estadual do incentivo. Os

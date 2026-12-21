@@ -6,7 +6,15 @@ Este repositório reúne dados, código e materiais do trabalho de conclusão de
 
 [Explorar o painel interativo](https://v1nometrics.github.io/tcc-pim-resultados/) · [Ler a metodologia](TCC%20ESCRITO%20%28PDF%29/DOCX%29/METODOLOGIA_ZFM_TCC1.pdf) · [Consultar o acervo](ACERVO.md) · [Reproduzir os cálculos](#reprodução)
 
-[![Painel do Polo Industrial de Manaus com a evolução anual do faturamento em reais de 2023](docs/painel-1340.png)](https://v1nometrics.github.io/tcc-pim-resultados/)
+[![Painel do Polo Industrial de Manaus com os escores de eficiência dos 23 subsetores](docs/painel-1340.png)](https://v1nometrics.github.io/tcc-pim-resultados/)
+
+A capa mostra a eficiência média de cada subsetor. Selecione uma linha para abrir a série anual e alterne entre as 137 observações e as 23 médias na visualização dos clusters.
+
+## Do TCC ao artigo
+
+O [estudo no portfólio](https://v1torres.dev/pt-BR/lab/tcc-pim) apresenta a revisão metodológica. No TCC, o Malmquist com fronteiras contemporâneas cobriu 91 das 114 transições (M = 0,834, média geométrica das médias geométricas por subsetor). Com a fronteira global, o artigo recuperou as 114 transições (M = 1,016). A regressão de segundo estágio pertence ao TCC e foi retirada do artigo.
+
+O [arquivo complementar](docs/pesquisa.json) preserva as coordenadas da projeção e os índices agregados do artigo publicados no portfólio (v1dev, revisão `ae1ea6a`, arquivos `pim-obs.json` e `pim-dea.json`). O CSV exportado pelo painel continua vinculado ao TCC. Os scripts deste repositório não reestimam a fronteira global.
 
 ## O que os dados mostram
 

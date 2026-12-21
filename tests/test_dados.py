@@ -47,3 +47,27 @@ class Dados(unittest.TestCase):
         self.assertAlmostEqual(
             sum(r["dea"] for r in self.rows) / 137, 0.82080165, places=7
         )
+
+    def test_artigo_e_projecoes(self):
+        import json
+        from statistics import geometric_mean
+
+        source = Path(__file__).resolve().parents[1] / "docs" / "pesquisa.json"
+        extra = json.loads(source.read_text(encoding="utf-8"))
+        self.assertCountEqual(
+            [(n, y) for n, y, _, _ in extra["annual"]],
+            [(r["subsetor"], r["ano"]) for r in self.rows],
+        )
+        self.assertEqual(set(extra["means"]), {r["subsetor"] for r in self.rows})
+        series = extra["globalIndex"]
+        self.assertEqual(len(series), 6)
+        for row in series:
+            self.assertAlmostEqual(row["ec"] * row["bpc"], row["m"], delta=0.002)
+        self.assertEqual(series[-1]["m"], 1.016)
+        by_name = {}
+        for r in self.rows:
+            if r["malmquist"] is not None:
+                by_name.setdefault(r["subsetor"], []).append(r["malmquist"])
+        self.assertAlmostEqual(
+            geometric_mean(geometric_mean(v) for v in by_name.values()), 0.834, places=3
+        )

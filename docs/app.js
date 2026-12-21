@@ -35,7 +35,10 @@ function render() {
   };
   const show = (v, short = false) => {
     if (v === null) return "—";
-    if (!cash) return fmt(v, k === "emprego" ? 0 : 3);
+    if (!cash)
+      return short && k === "emprego" && v >= 10000
+        ? fmt(v / 1000, 1) + "k"
+        : fmt(v, k === "emprego" ? 0 : 3);
     const scale =
       v >= 1e9 ? [1e9, "bi"] : v >= 1e6 ? [1e6, "mi"] : [1e3, "mil"];
     return fmt(v / scale[0], short ? 1 : 2) + " " + scale[1];
@@ -154,6 +157,8 @@ async function start() {
     const res = await fetch("./painel.json");
     if (!res.ok) throw Error();
     data = await res.json();
+    const extra = await (await fetch("./pesquisa.json")).json();
+    research(extra);
     for (const n of [...new Set(data.map((r) => r.subsetor))].sort((a, b) =>
       a.localeCompare(b, "pt-BR"),
     ))
@@ -170,3 +175,98 @@ async function start() {
   }
 }
 start();
+function research(extra) {
+  const names = [...new Set(data.map((r) => r.subsetor))];
+  const profiles = names
+    .map((n) => {
+      const rows = data.filter((r) => r.subsetor === n);
+      return {
+        n,
+        g: rows[0].grupo,
+        v: rows.reduce((s, r) => s + r.dea, 0) / rows.length,
+      };
+    })
+    .sort((a, b) => b.v - a.v);
+  const mean = profiles.reduce((s, p) => s + p.v, 0) / profiles.length;
+  function inspect(n = "média dos subsetores", v = mean) {
+    el("who").textContent = n;
+    el("score").textContent = fmt(v * 100, 1) + "%";
+  }
+  el("count").textContent =
+    profiles.filter((p) => p.v >= 1 - 1e-8).length + "/" + profiles.length;
+  inspect();
+  for (const { n, v, g } of profiles) {
+    const b = make("button"),
+      track = make("i"),
+      bar = make("i");
+    b.className = "line g" + g;
+    b.setAttribute("aria-label", n + " " + fmt(v * 100, 1) + "%");
+    bar.style.width = v * 100 + "%";
+    track.append(bar);
+    b.append(make("span", n), track);
+    b.onmouseenter = b.onfocus = () => inspect(n, v);
+    b.onmouseleave = b.onblur = () => inspect();
+    b.onclick = () => {
+      sector.value = n;
+      metric.value = "dea";
+      year.value = "2023";
+      render();
+      el("dados").scrollIntoView();
+      sector.focus({ preventScroll: true });
+    };
+    el("frontier").append(b);
+  }
+  const points = extra.annual.map(([n, y, x, z]) => {
+    const b = make("button");
+    const profile = profiles.find((p) => p.n === n);
+    b.className = "dot g" + profile.g;
+    el("plot").append(b);
+    return { b, n, y, x, z };
+  });
+  function mode(avg) {
+    const seen = new Set();
+    el("annual").setAttribute("aria-pressed", !avg);
+    el("means").setAttribute("aria-pressed", avg);
+    el("detail").textContent =
+      "Selecione um ponto para identificar o subsetor.";
+    for (const { b, n, y, x, z } of points) {
+      const [u, v] = avg ? extra.means[n] : [x, z];
+      b.style.left = ((u + 2) / 6.3) * 100 + "%";
+      b.style.bottom = ((Math.asinh(v) + 1) / 4.2) * 100 + "%";
+      const hide = avg && seen.has(n);
+      seen.add(n);
+      b.disabled = hide;
+      b.classList.remove("related");
+      b.classList.toggle("avg", avg);
+      const label =
+        n +
+        " · " +
+        (avg ? "média" : y) +
+        " · " +
+        ["dependência fiscal atípica", "diversificado", "capital intensivo"][
+          profiles.find((p) => p.n === n).g
+        ];
+      b.setAttribute("aria-label", label);
+      b.onfocus =
+        b.onmouseenter =
+        b.onclick =
+          () => {
+            el("detail").textContent = label;
+            for (const point of points)
+              point.b.classList.toggle("related", point.n === n);
+          };
+    }
+  }
+  el("annual").onclick = () => mode(false);
+  el("means").onclick = () => mode(true);
+  mode(false);
+  for (const r of extra.globalIndex) {
+    const tr = make("tr");
+    for (const cell of [
+      r.p === "total" ? "Total" : r.p,
+      ...[r.ec, r.bpc, r.m].map((v) => fmt(v, 3)),
+    ])
+      tr.append(make("td", cell));
+    el("global").append(tr);
+  }
+}
