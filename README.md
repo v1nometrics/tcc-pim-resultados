@@ -39,6 +39,8 @@ A [classificação ambiental](outputs/tables/tabela_anexo_classificacao_ambienta
 
 ## Reprodução
 
+**Ressalva sobre o segundo estágio.** A nova execução manteve os sinais e as classificações de significância da regressão, mas os coeficientes e os intervalos diferiram dos arquivados. Consulte a [comparação das duas versões](verificacao/README.md) antes de citar valores. Os dados do painel e os escores DEA foram reproduzidos.
+
 Use Python 3.13 a partir da raiz. A verificação dos arquivos publicados usa apenas a biblioteca padrão.
 
 ```sh

@@ -450,35 +450,9 @@ print("=" * 70)
 print("\nSimar-Wilson (truncated regression, bootstrap):")
 for _, row in tab_sw.iterrows():
     sig = "SIGNIFICATIVO" if row["Significativo"] == "*" else "não signif."
-    direction = "+" if row["Coeficiente"] > 0 else "-"
     print(f"  {row['Variável']:40s}: β={row['Coeficiente']:+.4f} ({sig})")
-    if row["Significativo"] == "*":
-        if "I/Fat" in row["Variável"]:
-            if row["Coeficiente"] > 0:
-                print(f"    → Maior intensidade de incentivo AUMENTA eficiência")
-            else:
-                print(f"    → Maior intensidade de incentivo REDUZ eficiência")
-        elif "K/L" in row["Variável"]:
-            if row["Coeficiente"] > 0:
-                print(f"    → Maior intensidade de capital AUMENTA eficiência")
-            else:
-                print(f"    → Maior intensidade de capital REDUZ eficiência")
-        elif "W/L" in row["Variável"]:
-            if row["Coeficiente"] > 0:
-                print(f"    → Maior capital humano (salário médio) AUMENTA eficiência")
-            else:
-                print(f"    → Maior capital humano (salário médio) REDUZ eficiência")
-        elif "Cluster" in row["Variável"]:
-            if row["Coeficiente"] > 0:
-                print(f"    → Este cluster é MAIS eficiente vs. referência")
-            else:
-                print(f"    → Este cluster é MENOS eficiente vs. referência")
-        elif "Tend" in row["Variável"]:
-            if row["Coeficiente"] > 0:
-                print(f"    → Eficiência MELHORANDO ao longo do tempo")
-            else:
-                print(f"    → Eficiência PIORANDO ao longo do tempo")
 
+print("Associações condicionais. O modelo não identifica efeitos causais.")
 print(f"\nR² (OLS referência): {ols.rsquared:.3f}")
 print(f"N observações: {len(y_clean)}")
 print(f"B (bootstrap): {B_BOOT}")

@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 import pandas as pd
 from publicar import ROOT, DATA, build
+from comparar_regressao import compare
 
 
 def main():
@@ -72,6 +73,8 @@ def main():
             atol=1e-7,
         )
         print("Conferido", file.name)
+    if not args.rapido:
+        compare(out)
 
 
 if __name__ == "__main__":
