@@ -15,11 +15,29 @@ CADERNOS = DADOS / "cadernos.csv"
 ORIGINAL = BASE.parent / "data/processed/painel_com_cluster.csv"
 CAMPOS = ("icms_brl", "investimento_usd", "faturamento_brl", "emprego")
 SETORES = (
-    "Eletroeletrônico", "Relojoeiro", "Duas Rodas", "Termoplástico", "Bebidas",
-    "Metalúrgico", "Mecânico", "Madeireiro", "Papel e Papelão", "Couros e Similares",
-    "Químico", "Vestuário e Calçados", "Produtos Alimentícios", "Editorial e Gráfico",
-    "Têxtil", "Mineral Não Metálico", "Mobiliário", "Beneficiamento de Borracha",
-    "Ótico", "Brinquedos", "Isqueiros, Canetas e Barbeadores", "Naval", "Diversos",
+    "Eletroeletrônico",
+    "Relojoeiro",
+    "Duas Rodas",
+    "Termoplástico",
+    "Bebidas",
+    "Metalúrgico",
+    "Mecânico",
+    "Madeireiro",
+    "Papel e Papelão",
+    "Couros e Similares",
+    "Químico",
+    "Vestuário e Calçados",
+    "Produtos Alimentícios",
+    "Editorial e Gráfico",
+    "Têxtil",
+    "Mineral Não Metálico",
+    "Mobiliário",
+    "Beneficiamento de Borracha",
+    "Ótico",
+    "Brinquedos",
+    "Isqueiros, Canetas e Barbeadores",
+    "Naval",
+    "Diversos",
 )
 HISTORICO = "2023-12"
 RECENTE = "2026-10"
@@ -30,8 +48,12 @@ def fontes():
     with (DADOS / "fontes.csv").open(encoding="utf-8") as f:
         itens = list(csv.DictReader(f))
     mapa = {r["arquivo"]: r for r in itens}
-    chaves = {f"{a}-{m:02}" for a in range(2023, 2027) for m in range(1, 13)
-              if HISTORICO <= f"{a}-{m:02}" <= RECENTE}
+    chaves = {
+        f"{a}-{m:02}"
+        for a in range(2023, 2027)
+        for m in range(1, 13)
+        if HISTORICO <= f"{a}-{m:02}" <= RECENTE
+    }
     if set(mapa) != chaves or len(mapa) != len(itens):
         raise ValueError("Endereços ausentes ou repetidos no manifesto.")
     for r in itens:
@@ -94,8 +116,7 @@ def validar_original() -> int:
     """Confronta campo por campo antes da conversão, deflação e troca do zero."""
     with ORIGINAL.open(encoding="utf-8") as f:
         linhas = list(csv.DictReader(f))
-    alvo = {(a, n): linha for a in anos(HISTORICO)
-            for n, linha in painel(HISTORICO, a).items()}
+    alvo = {(a, n): linha for a in anos(HISTORICO) for n, linha in painel(HISTORICO, a).items()}
     campos = ("icms_restituido", "capex_usd", "faturamento_brl", "emprego")
     for r in linhas:
         k = int(r["ano"]), r["subsetor"]
@@ -121,5 +142,10 @@ def precos():
     for a, qtd in zip(anos_base, (250, 253, 251, 251, 251, 249, 253, 252)):
         if len(dolar[a]) != qtd or set(indices[a]) != {f"{a}{m:02}" for m in range(1, 13)}:
             raise ValueError(f"Período incompleto em {a}.")
-    return {a: (mean(indices[2023].values()) / mean(indices[a].values()),
-                round(mean(dolar[a].values()), 4)) for a in anos_base}
+    return {
+        a: (
+            mean(indices[2023].values()) / mean(indices[a].values()),
+            round(mean(dolar[a].values()), 4),
+        )
+        for a in anos_base
+    }

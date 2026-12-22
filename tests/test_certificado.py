@@ -14,8 +14,7 @@ class FronteiraExata(unittest.TestCase):
     def test_retornos_zero_e_unidades(self):
         # A tem o maior produto por K e pode triplicar sob CRS.
         for fatores in [(1,) * 4, (10**12, Q(1, 10**8), 111, 121)]:
-            dados = {k: tuple(x*y for x, y in zip(v, fatores))
-                     for k, v in self.base.items()}
+            dados = {k: tuple(x * y for x, y in zip(v, fatores)) for k, v in self.base.items()}
             self.assertEqual(resolver(dados, "B", False).theta, Q(2, 3))
             self.assertEqual(resolver(dados, "B", True).theta, 1)
             self.assertEqual(resolver(dados, "A", False).theta, 1)
@@ -37,9 +36,11 @@ class FronteiraExata(unittest.TestCase):
             self.assertEqual(p.theta, Q(1, 2))
 
     def test_brinq_2023_tem_uma_contraprova_mesmo_sem_diversos(self):
-        dados = {"Têxtil": (4207662, 1114737, 319680651, 270),
-                 "Naval": (2824529, 18139100, 475884941, 1190),
-                 "Brinquedos": (64344759, 8057621, 336461276, 554)}
+        dados = {
+            "Têxtil": (4207662, 1114737, 319680651, 270),
+            "Naval": (2824529, 18139100, 475884941, 1190),
+            "Brinquedos": (64344759, 8057621, 336461276, 554),
+        }
         p = resolver(dados, "Brinquedos", True)
         self.assertLess(p.theta, Q(89, 100))
 
@@ -62,8 +63,7 @@ class FronteiraExata(unittest.TestCase):
             verificar(self.base, "B", True, p)
 
     def test_falha_fechada_para_entrada_invalida(self):
-        for linha in [(-1, 1, 1, 1), (0, 0, 1, 1), (1, 1, 0, 1),
-                      (0, 1, 2), (0, 1.1, 1, 1)]:
+        for linha in [(-1, 1, 1, 1), (0, 0, 1, 1), (1, 1, 0, 1), (0, 1, 2), (0, 1.1, 1, 1)]:
             with self.assertRaises(ValueError):
                 resolver({"A": linha}, "A", False)
         with self.assertRaises(ValueError):

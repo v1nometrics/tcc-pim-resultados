@@ -6,7 +6,13 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from pos_artigo.cadernos import (
-    CADERNOS, edicoes, ler, painel, precos, validar_pdf, validar_original,
+    CADERNOS,
+    edicoes,
+    ler,
+    painel,
+    precos,
+    validar_original,
+    validar_pdf,
 )
 
 
@@ -15,8 +21,7 @@ class Cadernos(unittest.TestCase):
         antigo = painel("2023-12", 2023)
         novo = painel("2026-10", 2023)
         self.assertEqual(len(antigo), 23)
-        self.assertEqual(antigo["Eletroeletrônico"],
-                         (5778928402, 3066184857, 75019123089, 41052))
+        self.assertEqual(antigo["Eletroeletrônico"], (5778928402, 3066184857, 75019123089, 41052))
         self.assertEqual(antigo["Diversos"], (503932, 331864, 568982619, 107))
         self.assertEqual(novo["Diversos"], (13080142, 12022620, 438501035, 452))
         self.assertEqual(antigo["Madeireiro"][0], 0)
@@ -27,8 +32,9 @@ class Cadernos(unittest.TestCase):
         self.assertEqual(len(edicoes()), 33)
         self.assertNotIn("2026-04", edicoes())
         self.assertNotIn("2026-09", edicoes())
-        self.assertEqual(painel("2025-06", 2023)["Couros e Similares"],
-                         (2362335, 3149842, 28249407, 73))
+        self.assertEqual(
+            painel("2025-06", 2023)["Couros e Similares"], (2362335, 3149842, 28249407, 73)
+        )
         with self.assertRaises(ValueError):
             painel("2026-10", 2026)
 
@@ -40,8 +46,11 @@ class Cadernos(unittest.TestCase):
         linhas = CADERNOS.read_text().splitlines()
         with TemporaryDirectory() as tmp:
             arq = Path(tmp) / "teste.csv"
-            for caso in (linhas[:-1], [*linhas, linhas[1]],
-                         [linhas[0].replace("icms_brl", "outra"), *linhas[1:]]):
+            for caso in (
+                linhas[:-1],
+                [*linhas, linhas[1]],
+                [linhas[0].replace("icms_brl", "outra"), *linhas[1:]],
+            ):
                 arq.write_text("\n".join(caso) + "\n")
                 with self.assertRaises(ValueError):
                     ler(arq)
@@ -60,12 +69,13 @@ class Cadernos(unittest.TestCase):
         self.assertGreater(p[2018][0], 1)
         self.assertLess(p[2025][0], 1)
 
+
 class Transcricao(unittest.TestCase):
     def test_campos_selecionados_em_cada_tabela(self):
         from pos_artigo.extrair import valores
+
         self.assertEqual(valores("1.000 3.000 4.000", "I", 4), 3000)
-        self.assertEqual(valores("1 0,00 2 0,00 3 0,01 4 0,02 1.234 2,42 9 2,05",
-                                 "F", 4), 1234)
+        self.assertEqual(valores("1 0,00 2 0,00 3 0,01 4 0,02 1.234 2,42 9 2,05", "F", 4), 1234)
         self.assertIsNone(valores("- 1 2 3 4 5", "L", 0))
         for t in ["1.000 3.000", "1.000 3.00 4.000", "1.000 3.000 7.000"]:
             with self.assertRaises(ValueError):
@@ -73,8 +83,10 @@ class Transcricao(unittest.TestCase):
 
     def test_um_dia_tem_peso_unico_e_conflito_exige_revisao(self):
         from pos_artigo.extrair import diarias
-        a = dict(dataHoraCotacao="2025-04-23 13:06:30.416",
-                 cotacaoCompra=5.6874, cotacaoVenda=5.688)
+
+        a = dict(
+            dataHoraCotacao="2025-04-23 13:06:30.416", cotacaoCompra=5.6874, cotacaoVenda=5.688
+        )
         b = dict(a, dataHoraCotacao="2025-04-23 13:06:30.443")
         self.assertEqual(list(diarias([a, b])), [["2025-04-23", "5.6874", "5.6880"]])
         with self.assertRaises(ValueError):

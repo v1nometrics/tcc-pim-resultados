@@ -1,0 +1,185 @@
+{
+  "bases": {
+    "2023-12": {
+      "n": 137,
+      "fronteira": 67,
+      "media_vrs": 0.8171502814814607,
+      "media_linhas": 0.8198001684703375,
+      "sempre": [
+        "Diversos",
+        "Duas Rodas",
+        "Eletroeletrônico",
+        "Madeireiro",
+        "Têxtil"
+      ],
+      "insumos": 14,
+      "maximo": 6,
+      "uniao": 20,
+      "mesmos_vrs": 37,
+      "mesmos_crs": 26
+    },
+    "2024-12": {
+      "n": 138,
+      "fronteira": 75,
+      "media_vrs": 0.8363293996504838,
+      "media_linhas": 0.8363293996504838,
+      "sempre": [
+        "Duas Rodas",
+        "Eletroeletrônico",
+        "Madeireiro",
+        "Papel e Papelão",
+        "Têxtil"
+      ],
+      "insumos": 17,
+      "maximo": 6,
+      "uniao": 23,
+      "mesmos_vrs": 41,
+      "mesmos_crs": 27
+    },
+    "2025-12": {
+      "n": 138,
+      "fronteira": 75,
+      "media_vrs": 0.8434899799696944,
+      "media_linhas": 0.8434899799696944,
+      "sempre": [
+        "Duas Rodas",
+        "Eletroeletrônico",
+        "Isqueiros, Canetas e Barbeadores",
+        "Madeireiro",
+        "Papel e Papelão",
+        "Têxtil"
+      ],
+      "insumos": 17,
+      "maximo": 6,
+      "uniao": 23,
+      "mesmos_vrs": 42,
+      "mesmos_crs": 28
+    },
+    "2026-08": {
+      "n": 115,
+      "fronteira": 62,
+      "media_vrs": 0.8393688808004178,
+      "media_linhas": 0.8393688808004178,
+      "sempre": [
+        "Couros e Similares",
+        "Duas Rodas",
+        "Eletroeletrônico",
+        "Isqueiros, Canetas e Barbeadores",
+        "Madeireiro",
+        "Naval",
+        "Papel e Papelão",
+        "Têxtil"
+      ],
+      "insumos": 16,
+      "maximo": 5,
+      "uniao": 21,
+      "mesmos_vrs": 31,
+      "mesmos_crs": 19
+    },
+    "2026-10": {
+      "n": 115,
+      "fronteira": 62,
+      "media_vrs": 0.8393300647927625,
+      "media_linhas": 0.8393300647927625,
+      "sempre": [
+        "Couros e Similares",
+        "Duas Rodas",
+        "Eletroeletrônico",
+        "Isqueiros, Canetas e Barbeadores",
+        "Madeireiro",
+        "Naval",
+        "Papel e Papelão",
+        "Têxtil"
+      ],
+      "insumos": 16,
+      "maximo": 5,
+      "uniao": 21,
+      "mesmos_vrs": 31,
+      "mesmos_crs": 19
+    }
+  },
+  "comparacoes": {
+    "vrs": {
+      "todas": {
+        "n": 736,
+        "difere": 170,
+        "acima_1pp": 21,
+        "acima_10pp": 5,
+        "maximo": 0.7704906834402935,
+        "onde": [
+          "2024-10",
+          "2024-11",
+          "Couros e Similares"
+        ]
+      },
+      "iguais": {
+        "n": 591,
+        "difere": 103,
+        "acima_1pp": 6,
+        "acima_10pp": 2,
+        "maximo": 0.7704906834402935,
+        "onde": [
+          "2024-10",
+          "2024-11",
+          "Couros e Similares"
+        ]
+      }
+    },
+    "crs": {
+      "todas": {
+        "n": 736,
+        "difere": 180,
+        "acima_1pp": 57,
+        "acima_10pp": 10,
+        "maximo": 0.7833218555367546,
+        "onde": [
+          "2026-05",
+          "2026-06",
+          "Beneficiamento de Borracha"
+        ]
+      },
+      "iguais": {
+        "n": 591,
+        "difere": 68,
+        "acima_1pp": 35,
+        "acima_10pp": 6,
+        "maximo": 0.5101379942396375,
+        "onde": [
+          "2024-07",
+          "2024-08",
+          "Beneficiamento de Borracha"
+        ]
+      }
+    }
+  },
+  "perimetro": {
+    "2024-10": {
+      "icms": 2305421.3333333335,
+      "investimento": 712353.6666666666,
+      "piso_faturamento": 107630320.0,
+      "emprego": 116.66666666666667,
+      "limite_vrs": 0.6257142857142857
+    },
+    "2024-11": {
+      "icms": 2305421.3333333335,
+      "investimento": 712353.6666666666,
+      "piso_faturamento": 107630320.0,
+      "emprego": 116.66666666666667,
+      "limite_vrs": 0.6257142857142857
+    }
+  },
+  "couros": {
+    "campos": "22",
+    "custo": "14961517",
+    "segundo": "15285824",
+    "margem": "324307",
+    "delta": "12576210",
+    "beta": "103307/842470",
+    "limite": "1778172039117/842470",
+    "peso_diversos": "1684940/3742141",
+    "faturamento": "1071797062207537/3742141",
+    "emprego": "1028404018/3742141"
+  },
+  "certificados": 3330,
+  "usos_janela": 5244
+}

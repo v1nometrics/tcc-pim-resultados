@@ -1,0 +1,28 @@
+antes,depois,grupo,selecionado,maximo,acima_1pp
+2024-10,2024-11,Eletroeletrônico + Termoplástico,0,0.770490683440,2
+2024-10,2024-11,Eletroeletrônico + Metalúrgico,0,0.770490683440,2
+2024-10,2024-11,Eletroeletrônico + Mecânico,0,0.770490683440,2
+2024-10,2024-11,Eletroeletrônico + Químico,0,0.770490683440,2
+2024-10,2024-11,Eletroeletrônico + Editorial e Gráfico,0,0.770490683440,2
+2024-10,2024-11,Eletroeletrônico + Diversos,0,0.000136129488,0
+2024-10,2024-11,Termoplástico + Metalúrgico,0,0.770490683440,2
+2024-10,2024-11,Termoplástico + Mecânico,0,0.770490683440,2
+2024-10,2024-11,Termoplástico + Químico,0,0.770490683440,2
+2024-10,2024-11,Termoplástico + Editorial e Gráfico,0,0.770490683440,2
+2024-10,2024-11,Termoplástico + Diversos,0,0.000136129488,0
+2024-10,2024-11,Metalúrgico + Mecânico,0,0.770490683440,2
+2024-10,2024-11,Metalúrgico + Químico,0,0.770490683440,2
+2024-10,2024-11,Metalúrgico + Editorial e Gráfico,0,0.770490683440,2
+2024-10,2024-11,Metalúrgico + Diversos,0,0.000136129488,0
+2024-10,2024-11,Mecânico + Químico,0,0.770490683440,2
+2024-10,2024-11,Mecânico + Editorial e Gráfico,0,0.770490683440,1
+2024-10,2024-11,Mecânico + Diversos,1,0.000093246071,0
+2024-10,2024-11,Químico + Editorial e Gráfico,0,0.770490683440,2
+2024-10,2024-11,Químico + Diversos,0,0.000136129488,0
+2024-10,2024-11,Editorial e Gráfico + Diversos,0,0.000136129488,0
+2025-07,2025-08,Eletroeletrônico + Relojoeiro,1,0.000000000000,0
+2025-11,2025-12,Duas Rodas + Termoplástico,1,0.000000000031,0
+2026-05,2026-06,Eletroeletrônico + Duas Rodas + Termoplástico,0,0.151653065623,3
+2026-05,2026-06,Eletroeletrônico + Duas Rodas + Beneficiamento de Borracha,0,0.019175680301,1
+2026-05,2026-06,Eletroeletrônico + Termoplástico + Beneficiamento de Borracha,1,0.000370641577,0
+2026-05,2026-06,Duas Rodas + Termoplástico + Beneficiamento de Borracha,0,0.018297093468,1
