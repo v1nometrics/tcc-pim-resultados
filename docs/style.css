@@ -986,3 +986,10 @@ h2,
 h3 {
   text-wrap: pretty;
 }
+.explain {
+  margin-top: 6px;
+  font:
+    13px/1.55 Mono,
+    monospace;
+  letter-spacing: -0.025em;
+}

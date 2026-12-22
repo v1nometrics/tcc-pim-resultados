@@ -2,9 +2,9 @@
 
 **O Eletroeletrônico concentrou 47,9% do faturamento do polo e atingiu a fronteira técnica nos seis anos da pesquisa. Por que sua eficiência média de escala foi de apenas 13,8%?**
 
-[Explorar os resultados](https://v1nometrics.github.io/tcc-pim-resultados/) · [Apresentar em tela cheia](https://v1nometrics.github.io/tcc-pim-resultados/apresentacao.html) · [Baixar a síntese em PDF](https://v1nometrics.github.io/tcc-pim-resultados/pesquisa-pim.pdf) · [Reproduzir os cálculos](#reprodução)
+[Ler o estudo](https://v1torres.dev/pt-BR/lab/tcc-pim) · [Consultar os dados](https://v1nometrics.github.io/tcc-pim-resultados/) · [Apresentar em tela cheia](https://v1nometrics.github.io/tcc-pim-resultados/apresentacao.html) · [Baixar a síntese em PDF](https://v1nometrics.github.io/tcc-pim-resultados/pesquisa-pim.pdf) · [Reproduzir os cálculos](#reprodução)
 
-[![Painel do Polo Industrial de Manaus com a eficiência média dos 23 subsetores](docs/painel-1340.png)](https://v1nometrics.github.io/tcc-pim-resultados/)
+[![Painel de dados do Polo Industrial de Manaus com a eficiência média dos 23 subsetores](docs/painel-1340.png)](https://v1nometrics.github.io/tcc-pim-resultados/)
 
 TCC de **Vinícius Torres Nóbrega Gomes** em Ciências Econômicas, Universidade Federal da Paraíba, 2026. Orientação do Prof. Dr. Aléssio Tony Cavalcanti de Almeida. A pesquisa compara o faturamento e o emprego gerados com o investimento e o ICMS restituído a cada subsetor entre 2018 e 2023.
 
@@ -20,7 +20,7 @@ TCC de **Vinícius Torres Nóbrega Gomes** em Ciências Econômicas, Universidad
 
 O TCC registrou 0,834 em 91 pares. A [auditoria das transições](verificacao/transicoes.md) encontrou uma razão invertida no cálculo da mudança tecnológica da etapa 10. Corrigindo só essa razão, o índice já passa a 1,007. Com a fronteira global nos mesmos pares, resulta em 0,978. A diferença entre o TCC e o artigo envolve fórmula, fronteira e cobertura. O código e os valores históricos continuam disponíveis para conferência.
 
-O [estudo no portfólio](https://v1torres.dev/pt-BR/lab/tcc-pim) apresenta a evolução da pesquisa. O [arquivo complementar](docs/pesquisa.json) preserva as coordenadas da projeção e os índices por período do portfólio (v1dev, revisão `ae1ea6a`, arquivos `pim-obs.json` e `pim-dea.json`). Acrescentamos as médias dos três grupos calculadas pela etapa 12. O [guia de consulta](PESQUISA.md) identifica as versões, divergências e fontes para cada medida.
+O [estudo no portfólio](https://v1torres.dev/pt-BR/lab/tcc-pim), em português, inglês e espanhol, explica os resultados capítulo a capítulo: eficiência e escala, perfis produtivos, produtividade, dados e conclusões. O [painel de dados](https://v1nometrics.github.io/tcc-pim-resultados/) guarda os números: consulta por indicador, subsetor e ano, CSV, apresentação, PDF e reprodução. Cada indicador do painel aponta para o capítulo que o interpreta. O [arquivo complementar](docs/pesquisa.json) preserva as coordenadas da projeção e os índices por período do portfólio (v1dev, revisão `ae1ea6a`, arquivos `pim-obs.json` e `pim-dea.json`). Acrescentamos as médias dos três grupos calculadas pela etapa 12. O [guia de consulta](PESQUISA.md) identifica as versões, divergências e fontes para cada medida.
 
 ## O que os dados mostram
 
