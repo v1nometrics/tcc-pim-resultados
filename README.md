@@ -2,11 +2,11 @@
 
 [**Edição 2026.2**](https://v1nometrics.github.io/tcc-pim-resultados/edicao-2026-2.html) · [Arquivos e citação](https://github.com/v1nometrics/tcc-pim-resultados/releases/tag/v2026.2) · [Painel de 2021 a 2025 em CSV](docs/painel-2021-2025.csv)
 
-O TCC comparou 23 subsetores entre 2018 e 2023. O artigo acompanhou a produtividade ao longo desses seis anos. Dois novos anos de dados permitiram refazer as perguntas do TCC e investigar quem puxou o crescimento até 2025. No caminho, surgiu outra pergunta.
+Quais subsetores do polo transformam incentivos fiscais e investimento em faturamento e emprego com mais eficiência? O TCC comparou 23 subsetores entre 2018 e 2023 com a melhor prática observada entre eles. O artigo acompanhou a produtividade ao longo desses seis anos. Com os dados completos de 2024 e 2025, refiz as três perguntas do trabalho.
 
-**Em 33 edições da SUFRAMA, Couros e Similares registra os mesmos 73 empregos em 2023. Faturamento, investimento e ICMS também se repetem. Por que o escore de eficiência passou de 22,95% para 100%?**
+**Em 2024 e 2025, a eficiência técnica média ficou em 0,838, contra 0,840 em 2021–2023 no mesmo caderno. A escala continua sendo a maior parte da distância até a fronteira, 86% contra 81% no TCC. Ótico e Mineral Não Metálico seguem na fronteira do próprio cluster, mas longe da fronteira do polo.**
 
-[Testar a revisão de 2023](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html) · [Ler a nota em PDF](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.pdf) · [Ver as provas e as fontes](pos_artigo/README.md)
+[Ler as respostas e os limites](pos_artigo/perguntas.md) · [Ver de onde vem a distância](https://v1torres.dev/pt-BR/lab/tcc-pim#anos-novos) · [Ver as provas e as fontes](pos_artigo/README.md)
 
 [Ler o estudo](https://v1torres.dev/pt-BR/lab/tcc-pim) · [Consultar os dados](https://v1nometrics.github.io/tcc-pim-resultados/) · [Apresentar em tela cheia](https://v1nometrics.github.io/tcc-pim-resultados/apresentacao.html) · [Baixar a síntese em PDF](https://v1nometrics.github.io/tcc-pim-resultados/pesquisa-pim.pdf) · [Reproduzir os cálculos](#reprodução)
 
@@ -20,16 +20,13 @@ TCC de **Vinícius Torres Nóbrega Gomes** em Ciências Econômicas, Universidad
 - [Explore os três perfis produtivos](https://v1torres.dev/pt-BR/lab/tcc-pim#perfis). Ótico e Mineral Não Metálico atingem a fronteira do cluster em todos os anos. Diante do polo, seus escores médios são 0,383 e 0,341.
 - [Acompanhe a produtividade](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=malmquist_global&ano=2023#dados). Selecione um dos 23 subsetores, altere o ano, copie o link da seleção ou baixe a série completa.
 
-## O que as novas edições da SUFRAMA revelam
+## As perguntas do TCC com 2024 e 2025
 
-**O referencial pode mudar mesmo quando os dados do subsetor permanecem iguais.** Reconstituí as tabelas de 33 cadernos distintos, de dezembro de 2023 a outubro de 2026. A [nota de pesquisa](pos_artigo/README.md) acompanha uma revisão, testa explicações alternativas e mostra o que se repete fora de 2023.
+- **Quanto os subsetores diferem?** Em cada ano novo, 13 dos 23 ficaram na fronteira técnica, 2 deles sem restituição de ICMS. Eletroeletrônico, Têxtil e Duas Rodas continuaram lá. Diversos saiu, e entraram Vestuário e Calçados e Produtos Alimentícios. Ótico, Químico e Mineral Não Metálico ficaram mais longe da fronteira.
+- **De onde vem a distância?** A escala respondeu por 86% da distância até a fronteira CRS, contra 81% no TCC e 79% sem Brinquedos e Couros. Com 49 empregados e restituição quase nula, Brinquedos passou a ser a referência de escala de 18 dos outros 22 subsetores em 2024. O TGR do cluster intensivo em capital passou de 0,719 para 0,789.
+- **A produtividade cresceu?** [Mantendo uma só fronteira em 2021–2025](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao), o ganho por transição passou de 3,26% para 10,45% entre biênios. Só 11 dos 23 subsetores melhoraram o próprio ritmo. [Testei a retirada de cada um e das 253 duplas](pos_artigo/ritmo.md). Com a fronteira fixa, só a dupla Brinquedos e Couros inverte a comparação ao sair da média.
 
-- [O salto de Couros](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#edicoes) aparece entre outubro e novembro de 2024. O total de ICMS de 2023 permaneceu igual. Uma única célula, o ICMS de Diversos, basta para reproduzir o salto numa simulação. A SUFRAMA publica as tabelas. Os escores são cálculos desta pesquisa.
-- [Uma hipótese que falhou](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#blocos) associava grandes mudanças a revisões que se compensavam. Fora de 2023 e das quatro datas de origem, ela não capturou nenhuma das sete mudanças acima de um ponto. Uma [verificação por limites](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#triagem) permite descartar variações dessa magnitude em 1.898 de 2.112 comparações com linha própria intacta e tabela revista.
-- [Os mesmos 92 pares de 2019 a 2023](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#produtividade) indicam −0,93% ou +1,94% por transição, conforme a edição usada para estimar a fronteira global. A mudança de janela impede comparar esses ritmos diretamente com os +6,8% de 2021 a 2025.
-- [Quem puxou a média depois de 2023?](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao) Mantendo uma só fronteira em 2021–2025, o ganho por transição passou de 3,26% para 10,45% entre biênios. Só 11 dos 23 subsetores melhoraram o próprio ritmo. [Testei a retirada de cada um e das 253 duplas](pos_artigo/ritmo.md). Com a fronteira fixa, só a dupla Brinquedos e Couros inverte a comparação ao sair da média.
-- [Quem entra na conta do emprego?](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#emprego) Incluir temporários e terceirizados só em 2023 inverte a comparação dos ritmos. A troca é simulada. [Os dados e a prova](pos_artigo/ocupacao/README.md) mostram por que é importante manter a definição ao longo do tempo.
-- [Uma verba hipotética do mesmo tamanho](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#rateio), distribuída de quatro formas, leva a médias entre 75,79% e 91,31%. A [prova com três unidades](pos_artigo/rateio.md) explica por que o rateio pelo faturamento não pode reduzir a eficiência VRS anual nas condições descritas. O teste fiscal do artigo exige reconferência.
+Os clusters são os do TCC, e as respostas descrevem o que aconteceu sem atribuí-lo à política. [A nota](pos_artigo/perguntas.md) registra o protocolo, a verificação independente e os limites.
 
 ## Do TCC ao artigo e à conferência dos cálculos
 
@@ -42,6 +39,16 @@ O TCC registrou 0,834 em 91 pares. A [auditoria das transições](verificacao/tr
 O [estudo](https://v1torres.dev/pt-BR/lab/tcc-pim) interpreta a pesquisa em português, inglês e espanhol. O [painel](https://v1nometrics.github.io/tcc-pim-resultados/) abre no recálculo. Troque a versão para [consultar os números do TCC e do artigo](https://v1nometrics.github.io/tcc-pim-resultados/?base=arquivo#dados). Cada indicador inclui uma ligação ao capítulo correspondente. O [arquivo complementar](docs/pesquisa.json) preserva as coordenadas da projeção e os índices históricos por período do portfólio (v1dev, revisão `ae1ea6a`), com as médias dos três clusters da etapa 12. O [guia de consulta](PESQUISA.md) identifica as versões, divergências e fontes para cada medida.
 
 **Quanto depende de quem ficou no mesmo grupo?** Para o Ótico, o TGR de 0,383 foi o menor entre 15.504 quintetos de pares possíveis. Para o Químico, o grupo real ficou perto da média das alternativas. O [experimento](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#grupos) permite escolher os seis subsetores e localizar cada divisão no conjunto de 54.264. A [nota de método](pos_artigo/grupos.md) explica por que essa posição não mede significância estatística.
+
+## Quanto os resultados dependem da edição da SUFRAMA
+
+**O referencial pode mudar mesmo quando os dados do subsetor permanecem iguais.** Reconstituí as tabelas de 33 cadernos distintos, de dezembro de 2023 a outubro de 2026. A [nota de pesquisa](pos_artigo/README.md) acompanha uma revisão, testa explicações alternativas e mostra o que se repete fora de 2023.
+
+- [O salto de Couros](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#edicoes) aparece entre outubro e novembro de 2024. O total de ICMS de 2023 permaneceu igual. Uma única célula, o ICMS de Diversos, basta para reproduzir o salto numa simulação. A SUFRAMA publica as tabelas. Os escores são cálculos desta pesquisa.
+- [Uma hipótese que falhou](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#blocos) associava grandes mudanças a revisões que se compensavam. Fora de 2023 e das quatro datas de origem, ela não capturou nenhuma das sete mudanças acima de um ponto. Uma [verificação por limites](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#triagem) permite descartar variações dessa magnitude em 1.898 de 2.112 comparações com linha própria intacta e tabela revista.
+- [Os mesmos 92 pares de 2019 a 2023](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#produtividade) indicam −0,93% ou +1,94% por transição, conforme a edição usada para estimar a fronteira global. A mudança de janela impede comparar esses ritmos diretamente com os +6,8% de 2021 a 2025.
+- [Quem entra na conta do emprego?](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#emprego) Incluir temporários e terceirizados só em 2023 inverte a comparação dos ritmos. A troca é simulada. [Os dados e a prova](pos_artigo/ocupacao/README.md) mostram por que é importante manter a definição ao longo do tempo.
+- [Uma verba hipotética do mesmo tamanho](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#rateio), distribuída de quatro formas, leva a médias entre 75,79% e 91,31%. A [prova com três unidades](pos_artigo/rateio.md) explica por que o rateio pelo faturamento não pode reduzir a eficiência VRS anual nas condições descritas. O teste fiscal do artigo exige reconferência.
 
 ## O que os dados mostram
 
