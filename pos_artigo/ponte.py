@@ -108,13 +108,13 @@ class Certificados:
         usados = {j for js in self.usos.values() for j in js}
         if self.pendentes or usados != set(range(len(self.provas))):
             raise ValueError("Certificado ou cenário sem correspondência.")
-        return dict(
-            provas=[
+        return {
+            "provas": [
                 [str(p.phi), {n: str(v) for n, v in p.pesos.items()}, list(map(str, p.precos))]
                 for p in self.provas
             ],
-            usos=self.usos,
-        )
+            "usos": self.usos,
+        }
 
 
 def comparar(selo=None):
@@ -152,28 +152,36 @@ def comparar(selo=None):
         total = 100 * log(produto([y]) / produto([x])) / N
         dados = 100 * log(produto([ya]) / produto([xa])) / N
         ponte.append(
-            dict(
-                subsetor=n,
-                antigo_inicio=x[0],
-                antigo_fim=x[1],
-                novo_inicio=y[0],
-                novo_fim=y[1],
-                comum_antigo_inicio=xa[0],
-                comum_antigo_fim=xa[1],
-                comum_novo_inicio=ya[0],
-                comum_novo_fim=ya[1],
-                dados_log=dados,
-                referencia_log=total - dados,
-                total_log=total,
-            )
+            {
+                "subsetor": n,
+                "antigo_inicio": x[0],
+                "antigo_fim": x[1],
+                "novo_inicio": y[0],
+                "novo_fim": y[1],
+                "comum_antigo_inicio": xa[0],
+                "comum_antigo_fim": xa[1],
+                "comum_novo_inicio": ya[0],
+                "comum_novo_fim": ya[1],
+                "dados_log": dados,
+                "referencia_log": total - dados,
+                "total_log": total,
+            }
         )
     medidas = []
     for e, ref, original, unida in zip(EDICOES, (a, b), originais, unidas, strict=True):
         livre = {k: (0, *v[1:]) for k, v in ref.items()}
         sem = cert.calcular(f"sem_icms/{e}", livre)
         medidas.append(
-            dict(edicao=e, propria=indice(original), conjunta=indice(unida), sem_icms=indice(sem))
+            {
+                "edicao": e,
+                "propria": indice(original),
+                "conjunta": indice(unida),
+                "sem_icms": indice(sem),
+            }
         )
-    return dict(
-        cenarios=cenarios, troca_setor=trocas, ponte=ponte, referenciais=medidas
-    ), cert.serializar()
+    return {
+        "cenarios": cenarios,
+        "troca_setor": trocas,
+        "ponte": ponte,
+        "referenciais": medidas,
+    }, cert.serializar()

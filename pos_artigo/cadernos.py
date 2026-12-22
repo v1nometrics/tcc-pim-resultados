@@ -63,12 +63,13 @@ def fontes():
 
 
 def edicoes():
-    return sorted(set(r["edicao"] for r in fontes().values()))
+    return sorted({r["edicao"] for r in fontes().values()})
 
 
 def anos(edicao):
     ano = int(edicao[:4])
-    return range(ano - 5, min(ano, 2025) + 1) if edicao in AMPLAS else [2023]
+    # A última coluna do caderno só cobre todos os meses em dezembro.
+    return range(ano - 5, ano + int(edicao.endswith("-12")))
 
 
 def validar_pdf(arquivo: str, conteudo: bytes) -> None:

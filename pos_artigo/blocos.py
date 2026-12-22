@@ -62,43 +62,43 @@ def diagnostico():
                 ajuste = efeitos(agregar(a, g), agregar(b, g), fixos)
                 limite, num = contar(ajuste)
                 alternativas.append(
-                    dict(
-                        antes=e,
-                        depois=f,
-                        grupo=" + ".join(g),
-                        selecionado=int(g == bloco),
-                        maximo=limite,
-                        acima_1pp=num,
-                    )
+                    {
+                        "antes": e,
+                        "depois": f,
+                        "grupo": " + ".join(g),
+                        "selecionado": int(g == bloco),
+                        "maximo": limite,
+                        "acima_1pp": num,
+                    }
                 )
                 if g == bloco:
                     maximo, acima = limite, num
                     for n, (x, y) in ajuste.items():
                         detalhe.append(
-                            dict(
-                                antes=e,
-                                depois=f,
-                                subsetor=n,
-                                original_antes=base[n][0],
-                                original_depois=base[n][1],
-                                agrupado_antes=x,
-                                agrupado_depois=y,
-                            )
+                            {
+                                "antes": e,
+                                "depois": f,
+                                "subsetor": n,
+                                "original_antes": base[n][0],
+                                "original_depois": base[n][1],
+                                "agrupado_antes": x,
+                                "agrupado_depois": y,
+                            }
                         )
         linhas.append(
-            dict(
-                antes=e,
-                depois=f,
-                iguais=len(fixos),
-                maximo=maior,
-                acima_1pp=qtde,
-                bloco=" + ".join(bloco),
-                delta_i=delta[0],
-                delta_k=delta[1],
-                delta_f=delta[2],
-                delta_l=delta[3],
-                agrupado_max=maximo,
-                agrupado_acima_1pp=acima,
-            )
+            {
+                "antes": e,
+                "depois": f,
+                "iguais": len(fixos),
+                "maximo": maior,
+                "acima_1pp": qtde,
+                "bloco": " + ".join(bloco),
+                "delta_i": delta[0],
+                "delta_k": delta[1],
+                "delta_f": delta[2],
+                "delta_l": delta[3],
+                "agrupado_max": maximo,
+                "agrupado_acima_1pp": acima,
+            }
         )
     return linhas, detalhe, alternativas

@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 
 from pos_artigo.cadernos import (
     CADERNOS,
+    anos,
     edicoes,
     ler,
     painel,
@@ -37,6 +38,15 @@ class Cadernos(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             painel("2026-10", 2026)
+
+    def test_so_anos_fechados_comparaveis(self):
+        self.assertEqual(list(anos("2024-01")), list(range(2019, 2024)))
+        self.assertEqual(list(anos("2025-06")), list(range(2020, 2025)))
+        self.assertEqual(list(anos("2025-12")), list(range(2020, 2026)))
+        self.assertEqual(sum(len(anos(e)) for e in edicoes()), 168)
+        self.assertEqual(len(ler()), 168)
+        with self.assertRaises(ValueError):
+            painel("2025-11", 2025)
 
     def test_nao_aceita_pdf_substituido(self):
         with self.assertRaises(ValueError):

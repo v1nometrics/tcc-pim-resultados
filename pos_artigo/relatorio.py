@@ -40,15 +40,15 @@ def anuais():
                 ex = extremo(a, n)
                 if (v < 1 and (mx or ex)) or vs > v or cs > c or c > v:
                     raise ArithmeticError(f"Inconsistência em {ed}/{ano}/{n}.")
-                tab[ed, ano, n] = dict(
-                    vrs=v,
-                    crs=c,
-                    escala=c / v,
-                    vrs_sem_icms=vs,
-                    crs_sem_icms=cs,
-                    extremo_insumos=int(ex),
-                    maximo_produto=int(mx),
-                )
+                tab[ed, ano, n] = {
+                    "vrs": v,
+                    "crs": c,
+                    "escala": c / v,
+                    "vrs_sem_icms": vs,
+                    "crs_sem_icms": cs,
+                    "extremo_insumos": int(ex),
+                    "maximo_produto": int(mx),
+                }
     return tab, reg
 
 
@@ -67,14 +67,14 @@ def estatistica(pares, campo, igual):
         for k, linha in pares.items()
         if not igual or linha["linha_igual"]
     }
-    return dict(
-        n=len(d),
-        difere=sum(x > 0 for x in d.values()),
-        acima_1pp=sum(x > Q(1, 100) for x in d.values()),
-        acima_10pp=sum(x > Q(1, 10) for x in d.values()),
-        maximo=max(d.values()),
-        onde=max(d, key=d.get),
-    )
+    return {
+        "n": len(d),
+        "difere": sum(x > 0 for x in d.values()),
+        "acima_1pp": sum(x > Q(1, 100) for x in d.values()),
+        "acima_10pp": sum(x > Q(1, 10) for x in d.values()),
+        "maximo": max(d.values()),
+        "onde": max(d, key=d.get),
+    }
 
 
 def compor(tab, ed):
@@ -82,20 +82,20 @@ def compor(tab, ed):
     nomes = sorted({n for _, _, n in base})
     medias = {n: mean(r["vrs"] for (_, _, s), r in base.items() if n == s) for n in nomes}
     uniao = sum(bool(r["extremo_insumos"] or r["maximo_produto"]) for r in base.values())
-    return dict(
-        n=len(base),
-        fronteira=sum(r["vrs"] == 1 for r in base.values()),
-        media_vrs=mean(medias.values()),
-        media_linhas=mean(r["vrs"] for r in base.values()),
-        sempre=[
+    return {
+        "n": len(base),
+        "fronteira": sum(r["vrs"] == 1 for r in base.values()),
+        "media_vrs": mean(medias.values()),
+        "media_linhas": mean(r["vrs"] for r in base.values()),
+        "sempre": [
             n for n in nomes if medias[n] == 1 and all((ed, ano, n) in base for ano in anos(ed))
         ],
-        insumos=sum(r["extremo_insumos"] for r in base.values()),
-        maximo=sum(r["maximo_produto"] for r in base.values()),
-        uniao=uniao,
-        mesmos_vrs=sum(r["vrs"] == r["vrs_sem_icms"] for r in base.values()),
-        mesmos_crs=sum(r["crs"] == r["crs_sem_icms"] for r in base.values()),
-    )
+        "insumos": sum(r["extremo_insumos"] for r in base.values()),
+        "maximo": sum(r["maximo_produto"] for r in base.values()),
+        "uniao": uniao,
+        "mesmos_vrs": sum(r["vrs"] == r["vrs_sem_icms"] for r in base.values()),
+        "mesmos_crs": sum(r["crs"] == r["crs_sem_icms"] for r in base.values()),
+    }
 
 
 def limites():
@@ -104,11 +104,11 @@ def limites():
     borda = int(p["limite"])
     grade = sorted({*range(0, borda, 25000), borda, borda + 1, p["delta"]})
     return [
-        dict(
-            delta=d,
-            vrs=resolver(trocar(a, d), COUROS, True).theta,
-            crs=resolver(trocar(a, d), COUROS, False).theta,
-        )
+        {
+            "delta": d,
+            "vrs": resolver(trocar(a, d), COUROS, True).theta,
+            "crs": resolver(trocar(a, d), COUROS, False).theta,
+        }
         for d in grade
     ]
 
@@ -126,27 +126,27 @@ def controle_perimetro(ed):
     piso = Q(f, 3)
     if ii > ci or kk > ck or ll <= cl or piso <= cf:
         raise ValueError(f"O teste de perímetro não sustenta a cota em {ed}.")
-    return dict(
-        icms=ii,
-        investimento=kk,
-        piso_faturamento=piso,
-        emprego=ll,
-        limite_vrs=max(cl / ll, cf / piso),
-    )
+    return {
+        "icms": ii,
+        "investimento": kk,
+        "piso_faturamento": piso,
+        "emprego": ll,
+        "limite_vrs": max(cl / ll, cf / piso),
+    }
 
 
 def serializar(reg, tipo="nominal"):
     return [
-        dict(
-            base=tipo,
-            edicao=e,
-            ano=a,
-            modelo=m,
-            alvo=n,
-            phi=str(p.phi),
-            pesos={k: str(v) for k, v in p.pesos.items()},
-            precos=list(map(str, p.precos)),
-        )
+        {
+            "base": tipo,
+            "edicao": e,
+            "ano": a,
+            "modelo": m,
+            "alvo": n,
+            "phi": str(p.phi),
+            "pesos": {k: str(v) for k, v in p.pesos.items()},
+            "precos": list(map(str, p.precos)),
+        }
         for (e, a, m, n), p in sorted(reg.provas.items())
     ]
 

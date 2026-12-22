@@ -4,7 +4,7 @@
 
 Em 2023, Couros e Similares empregou em média 73 pessoas. Os cadernos de outubro e novembro de 2024 registram exatamente o mesmo faturamento, o mesmo investimento e o mesmo ICMS para esse subsetor. Ainda assim, ao reestimar a eficiência técnica com os 23 subsetores de cada edição, obtemos 22,95% e 100%. Mudou quem podia servir de referência.
 
-[Experimento interativo](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html) · [Estudo](https://v1torres.dev/pt-BR/lab/tcc-pim) · [Base por edição](../docs/revisoes-2023.csv) · [Reprodução offline](https://v1nometrics.github.io/tcc-pim-resultados/reproducao-pim.zip)
+[Experimento interativo](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html) · [Nota em PDF](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.pdf) · [Estudo](https://v1torres.dev/pt-BR/lab/tcc-pim) · [Base por edição](../docs/revisoes-2023.csv) · [Reprodução offline](https://v1nometrics.github.io/tcc-pim-resultados/reproducao-pim.zip)
 
 ## Reproduzir
 
@@ -16,7 +16,7 @@ python -m pos_artigo --check
 python -m unittest discover -s tests -v
 ```
 
-`--provas` confere 3.330 soluções e mais 5.244 verificações nos extremos de 114 cenários, sem otimizar novamente. `--check` resolve os problemas, valida as identidades e compara cada arquivo gerado. Os testes do restante do repositório, ausentes do ZIP, podem usar bibliotecas adicionais. Para atualizar deliberadamente os resultados, use `python -m pos_artigo --gravar`. Depois, `python -m pos_artigo.pacote --gravar` regenera o pacote e `python -m pos_artigo.pacote --check` compara seu conteúdo com o disco.
+`--provas` confere 8.482 soluções e mais 5.244 verificações nos extremos de 114 cenários, sem otimizar novamente. `--check` resolve os problemas, valida as identidades e compara cada arquivo gerado. Os testes do restante do repositório, ausentes do ZIP, podem usar bibliotecas adicionais. Para atualizar deliberadamente os resultados, use `python -m pos_artigo --gravar`. Depois, `python -m pos_artigo.pacote --gravar` regenera o pacote e `python -m pos_artigo.pacote --check` compara seu conteúdo com o disco.
 
 A coleta é separada e opcional. Para comparar os arquivos locais com a fonte, use um ambiente virtual e uma pasta de cache vazia.
 
@@ -32,8 +32,8 @@ O extrator confere o SHA-256 dos 35 endereços de PDF contra [o manifesto](dados
 Distinguimos o **ano de referência** da produção e a **edição** impressa no caderno da SUFRAMA. Um campo anual pode ser revisado em edições posteriores. As datas nos nomes dos arquivos indicam o mês de cobertura, não o primeiro dia em que cada valor ficou disponível. O acervo é um retrato das URLs consultadas em 22/12/2026. Não reconstitui arquivos anteriores que possam ter sido substituídos nesses endereços.
 
 - De dezembro de 2023 a outubro de 2026, 35 endereços devolveram 33 PDFs distintos. O de abril de 2026 devolveu o arquivo de maio, e o de setembro, o de outubro. Cada par idêntico entra uma única vez.
-- O ano de 2023 aparece nas 33 edições. Reconstituímos ainda todos os anos completos dos cadernos de dezembro de 2023, 2024 e 2025, agosto e outubro de 2026. São 56 cortes anuais e 1.287 registros de subsetor. Os dados de 2026 são parciais e ficam de fora. Mesmo doze meses podem sofrer revisão.
-- [Cadernos harmonizados](dados/cadernos.csv) e [conferência de totais](dados/conferencia.csv) registram o que entrou e o que ficou fora. A soma de todas as linhas de origem coincide com os 224 totais. Em junho de 2025, o PDF é imagem. A [transcrição](dados/junho-2025.csv) foi feita visualmente. As demais tabelas são extraídas pelo programa.
+- O ano de 2023 aparece nas 33 edições. Reconstituímos todos os anos completos de cada caderno. São 168 cortes anuais e 3.863 registros de subsetor, de 2018 a 2025. Os dados de 2026 são parciais e ficam de fora. Mesmo doze meses podem sofrer revisão.
+- [Cadernos harmonizados](dados/cadernos.csv) e [conferência de totais](dados/conferencia.csv) registram o que entrou e o que ficou fora. A soma de todas as linhas de origem coincide com os 672 totais. Em junho de 2025, o PDF é imagem. A [transcrição](dados/junho-2025.csv) foi feita visualmente. As demais tabelas são extraídas pelo programa.
 - O universo da estimação mantém os 23 subsetores do trabalho. Naval entra. Bens de Informática é somado a Eletroeletrônico no faturamento para manter a cobertura das demais colunas. Ficam fora «Sem subsetor» e Material de limpeza e velas, que não tem faturamento separado na tabela usada. Couros não tem ICMS identificado em 2018 e não recebe uma observação artificial.
 
 | Símbolo | Coluna | Unidade da fonte | Página do PDF |
@@ -63,7 +63,7 @@ A eficiência de escala é θ_CRS / θ_VRS. Para os grupos históricos fixos, TG
 
 O [simplex racional](certificado.py) resolve cada programa em frações. Para verificar o resultado, basta uma combinação viável e preços não negativos `a,b,c,d` com intercepto `u` livre em VRS e nulo em CRS. Verifique `cF+dL=1` para o alvo e `aIⱼ+bKⱼ+u ≥ cFⱼ+dLⱼ` para cada referência. Ao multiplicar por λ e somar, segue que qualquer expansão viável é limitada por `aI+bK+u`. Se este número coincide com a expansão realizada, o ótimo está provado. A verificação não usa tolerância numérica. Médias geométricas e a apresentação decimal são aproximadas.
 
-[Certificados](resultados/certificados.jsonl) reúne 2.574 ótimos anuais nominais, 411 ótimos do painel histórico em valores reais e 345 da extensão. A [prova da janela comum](resultados/provas_janela.json) armazena soluções reaproveitáveis. Cada uso testa as desigualdades novamente contra todos os pares disponíveis no cenário.
+[Certificados](resultados/certificados.jsonl) reúne 7.726 ótimos anuais nominais, 411 ótimos do painel histórico em valores reais e 345 da extensão. A [prova da janela comum](resultados/provas_janela.json) armazena soluções reaproveitáveis. Cada uso testa as desigualdades novamente contra todos os pares disponíveis no cenário.
 
 ## O que muda quando só o cálculo muda
 
@@ -117,9 +117,43 @@ Em maio e junho de 2026, foi a vez de Diversos mudar de posição sem mudar de d
 
 **Controle.** Para evitar atribuir à escolha do bloco um efeito mecânico de reduzir o número de referências, repetimos o exercício com todas as escolhas de mesmo tamanho entre as linhas revistas. Em outubro–novembro, seis dos 21 pares reduzem a maior mudança para menos de um ponto. O par detectado tem a menor mudança. Em maio–junho, o trio detectado é o único entre quatro abaixo de um ponto. Nos outros dois episódios havia só duas linhas revistas.
 
-O critério foi formulado olhando os dados. As coincidências contábeis não identificam quais empresas mudaram de classificação. Agregar altera a escala e a geometria do conjunto de referência. A estabilidade da nova comparação não prova que seu nível de eficiência seja mais correto. O próximo teste é fixar a regra antes de consultar outra edição e confrontar os blocos com um histórico oficial de retificações, se disponível.
+O critério foi formulado olhando os dados. As coincidências contábeis não identificam quais empresas mudaram de classificação. Agregar altera a escala e a geometria do conjunto de referência. A estabilidade da nova comparação não prova que seu nível de eficiência seja mais correto. Um teste prospectivo dependeria de outra edição. Um histórico oficial de retificações permitiria confrontar os blocos com as causas registradas.
 
 [32 intervalos](resultados/blocos.csv) · [77 comparações](resultados/agregacao.csv) · [27 escolhas de grupo](resultados/alternativas.csv)
+
+## A regra de compensação sobrevive à troca de ano?
+
+Depois de observar os quatro episódios de 2023, [fixei o critério e os denominadores](protocolo.md) antes de estender a busca a todos os anos dos mesmos PDFs. É uma verificação retrospectiva. 2018 só aparece em um caderno. De 2019 a 2025, são 160 comparações de uma tabela anual com sua sucessora, cinco por passagem entre edições. Uma linha estável conserva as quatro variáveis. A tabela conta as mudanças absolutas de VRS acima de um ponto entre linhas estáveis.
+
+| Recorte | Com compensação | Sem compensação | Cortes afetados com / sem sinal |
+|---|---:|---:|---:|
+| 2023, origem da regra | 5 / 77 | 1 / 514 | 2 de 4 / 1 de 28 |
+| Demais anos | 15 / 298 | 13 / 2.304 | 5 de 15 / 6 de 113 |
+| Demais anos, excluídas também as quatro passagens iniciais | 0 / 104 | 7 / 2.189 | 0 de 5 / 4 de 107 |
+
+O resultado muda quando a unidade da verificação passa do ano para a data da revisão. Uma mesma atualização pode alterar várias colunas anuais. Só de maio para junho de 2026 houve 20 das 34 mudanças maiores que um ponto. Ao retirar as quatro passagens observadas em 2023, a regra perde os sete casos restantes. Nem todo bloco é relevante. Em 2020, entre outubro e novembro de 2024, o agrupamento detectado não altera o salto de 48,80 pontos de Couros. Em 2024 não há um único bloco detectado e há seis mudanças grandes.
+
+Com igualdade estrita em investimento, fora de 2023 a regra encontra 13/223 contra 15/2.379. Com qualquer revisão de ICMS são 22/937 contra 6/1.665. Retiradas também as datas de origem, essa última regra encontra só um dos sete casos. Nenhuma dessas frequências estima o risco de uma revisão futura. As chaves de calendário são as edições dos cadernos consultados.
+
+[160 cortes](resultados/cortes.csv) · [Blocos e reagregações](resultados/compensacoes.csv) · [34 mudanças](resultados/mudancas.csv) · [Todas as contagens](resultados/confronto.csv)
+
+## Uma triagem com garantia matemática
+
+A falha da regra motivou um segundo exercício, fora do protocolo. Conhecida a tabela nova, é possível usar a solução da edição anterior para limitar a revisão sem resolver um novo programa? Fixamos o ano, as unidades, o universo, a linha avaliada e o modelo VRS radial a produtos.
+
+1. **Expansão viável.** Aplique os antigos pesos λ às novas linhas. Se a mistura satisfizer os limites de I e K, tome `B = max(1, min(F_mistura/F, L_mistura/L))`. Caso contrário, `B = 1`. A unidade avaliada garante a própria produção.
+2. **Teto.** Mantenha os preços duais `a,b,c,d` do certificado antigo. Recalcule só o intercepto livre `u′ = maxⱼ(cF′ⱼ + dL′ⱼ − aI′ⱼ − bK′ⱼ)`. A linha avaliada continua a normalizar os preços dos produtos. Por dualidade fraca, `H = aI + bK + u′` limita a nova expansão.
+3. **Intervalo.** Como `1 ≤ B ≤ φ′ ≤ H`, o escore novo pertence a `[1/H, 1/B]`. Se o intervalo inteiro couber na margem em torno do escore anterior, uma mudança maior está descartada. Um intervalo largo pode conter um escore inalterado. A escolha entre ótimos múltiplos pode mudar a largura. Não há probabilidade associada ao intervalo.
+
+| Comparações entre linhas estáveis | N | Variação acima de 1 p.p. descartada | Em aberto | Acima de 1 p.p. na reestimação |
+|---|---:|---:|---:|---:|
+| Todos os anos | 3.193 | 2.979 | 214 | 34 |
+| Apenas tabelas com alguma revisão | 2.112 | 1.898 | 214 | 34 |
+| Apenas 2023 | 591 | 539 | 52 | 6 |
+
+Em 2.720 comparações o intervalo se reduz ao próprio escore anterior. Outras 259 ficam inteiramente dentro da margem de um ponto. A primeira linha inclui 47 pares de tabelas idênticas, com 1.081 comparações triviais. A segunda linha as exclui. As três linhas se sobrepõem. Em Couros, outubro para novembro de 2024, o intervalo de 22,95% a 100% deixa o caso em aberto. Foram reestimadas **todas** as observações para conferir a inclusão do novo ótimo. As contagens foram feitas em frações antes do arredondamento dos CSVs. A economia potencial é de reestimações, não uma medição de tempo de processamento.
+
+O [código da triagem](triagem.py) recebe o certificado antigo e as duas tabelas. A classificação é calculada antes de consultar o novo ótimo. [Todos os intervalos](resultados/triagem.csv) permitem comparar limites e resultados. O [experimento](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#triagem) admite margens de zero a dez pontos. Este é um uso da dualidade linear para auditar a DEA, sem alegação de ineditismo do método.
 
 ## Dois anos de Diversos e o sinal da produtividade
 

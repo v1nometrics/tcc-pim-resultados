@@ -25,9 +25,9 @@ class CadernoDeResultados(unittest.TestCase):
         cls.pares = comparacoes(cls.esc)
 
     def test_painel_nao_confunde_anos_e_edicoes(self):
-        self.assertEqual(len(self.esc), 1287)
+        self.assertEqual(len(self.esc), 3863)
         self.assertEqual(len(self.pares), 736)
-        self.assertEqual(len(self.reg.provas), 2574)
+        self.assertEqual(len(self.reg.provas), 7726)
         l = self.esc[HISTORICO, 2023, "Eletroeletrônico"]
         self.assertEqual(l["crs"], Q(4541226976, 109360593233))
         self.assertEqual(l["crs_sem_icms"], l["crs"])
@@ -45,7 +45,7 @@ class CadernoDeResultados(unittest.TestCase):
 
     def test_rele_provas_e_recusa_adulteracao(self):
         dados = serializar(self.reg)
-        self.assertEqual(auditar_provas(dados, anuais_apenas=True), 2574)
+        self.assertEqual(auditar_provas(dados, anuais_apenas=True), 7726)
         for ruim in [dados[:-1], [*dados, dados[0]], [{**dados[0], "phi": "4/3"}, *dados[1:]]]:
             with self.assertRaises(ValueError):
                 auditar_provas(ruim, anuais_apenas=True)

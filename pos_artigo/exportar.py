@@ -34,6 +34,7 @@ from .cadernos import (
     validar_original,
 )
 from .certificado import resolver
+from .confronto import confrontar
 from .ponte import comparar
 from .relatorio import (
     SERIES,
@@ -46,6 +47,7 @@ from .relatorio import (
     limites,
     serializar,
 )
+from .triagem import intervalos, sensibilidade
 
 DESTINO = BASE / "resultados"
 SITE = BASE.parent / "docs"
@@ -112,14 +114,14 @@ def sem_um(ed, serie, reg, omitido):
         indices.append(float(pontas[1] / pontas[0]) ** (1 / (fim - primeiro)))
     retidos = {k: v for k, v in serie.items() if k[0] != omitido}
     pares = transicoes(retidos)
-    return dict(
-        edicao=ed,
-        omitido=omitido,
-        transicoes=len(pares),
-        completo=resumo(transicoes(serie))["M"],
-        fixo=resumo(pares)["M"],
-        reestimado=geometric_mean(indices),
-    )
+    return {
+        "edicao": ed,
+        "omitido": omitido,
+        "transicoes": len(pares),
+        "completo": resumo(transicoes(serie))["M"],
+        "fixo": resumo(pares)["M"],
+        "reestimado": geometric_mean(indices),
+    }
 
 
 def historico(serie):
@@ -260,12 +262,12 @@ def caderno_web(tab):
                 )
             )
     pontos = [[p["delta"], round(float(p["vrs"]), 9), round(float(p["crs"]), 9)] for p in limites()]
-    return dict(
-        setores=list(SETORES),
-        valores=series,
-        pontos=pontos,
-        fontes={e: urls[e]["url"] for e in series},
-    ), registros
+    return {
+        "setores": list(SETORES),
+        "valores": series,
+        "pontos": pontos,
+        "fontes": {e: urls[e]["url"] for e in series},
+    }, registros
 
 
 def painel_verificado(hist, pares, acervo):
@@ -312,10 +314,15 @@ def montar():
     tab, reg = anuais()
     p = comparacoes(tab)
     episodios, detalhe, alternativas = diagnostico()
+    for nome, linhas in confrontar(tab).items():
+        salvar(nome, linhas)
+    triagem = list(intervalos(reg.provas))
+    salvar("triagem", triagem)
     salvar("blocos", episodios)
     salvar("agregacao", detalhe)
     salvar("alternativas", alternativas)
     dados, registros = caderno_web(tab)
+    dados["triagem"] = sensibilidade(triagem)
     arquivos[SITE / "revisoes-2023.csv"] = csv_bytes(tuple(registros[0]), registros)
     salvar("anuais", (dict(edicao=e, ano=a, subsetor=n, **r) for (e, a, n), r in tab.items()))
     salvar("revisoes", (dict(antes=e, depois=f, subsetor=n, **r) for (e, f, n), r in p.items()))
@@ -334,14 +341,14 @@ def montar():
         for m in ("vrs", "crs"):
             direta, indireta = decompor(a, b, n, m == "vrs")
             extremos.append(
-                dict(
-                    subsetor=n,
-                    modelo=m,
-                    antes=tab[HISTORICO, 2023, n][m],
-                    depois=tab[RECENTE, 2023, n][m],
-                    propria=direta,
-                    referencias=indireta,
-                )
+                {
+                    "subsetor": n,
+                    "modelo": m,
+                    "antes": tab[HISTORICO, 2023, n][m],
+                    "depois": tab[RECENTE, 2023, n][m],
+                    "propria": direta,
+                    "referencias": indireta,
+                }
             )
     salvar("influencia_anual", influencias)
     salvar("primeira_ultima", extremos)
@@ -353,14 +360,14 @@ def montar():
             if a[n][j] == b[n][j]:
                 continue
             celulas.append(
-                dict(
-                    subsetor=n,
-                    campo=campo,
-                    antes=a[n][j],
-                    depois=b[n][j],
-                    vrs_substituir_em_outubro=substituir(a, b, n, j),
-                    vrs_repor_em_novembro=substituir(b, a, n, j),
-                )
+                {
+                    "subsetor": n,
+                    "campo": campo,
+                    "antes": a[n][j],
+                    "depois": b[n][j],
+                    "vrs_substituir_em_outubro": substituir(a, b, n, j),
+                    "vrs_repor_em_novembro": substituir(b, a, n, j),
+                }
             )
     salvar("celulas", celulas)
     print(f"{len(tab)} unidades por edição/ano. {len(p)} comparações de 2023.", flush=True)
@@ -396,20 +403,20 @@ def montar():
     prova = serializar(reg) + reais_cert
     arquivos[DESTINO / "certificados.jsonl"] = b"".join(json_bytes(r) for r in prova)
     auditar_provas(prova)
-    analise = dict(
-        bases={ed: compor(tab, ed) for ed in AMPLAS},
-        comparacoes={
+    analise = {
+        "bases": {ed: compor(tab, ed) for ed in AMPLAS},
+        "comparacoes": {
             m: {
                 label: estatistica(p, m, flag)
                 for label, flag in [("todas", False), ("iguais", True)]
             }
             for m in ("vrs", "crs")
         },
-        perimetro={ed: controle_perimetro(ed) for ed in (ANTES, DEPOIS)},
-        couros={k: str(v) for k, v in certificar_mudanca(a, b).items()},
-        certificados=len(prova),
-        usos_janela=sum(map(len, selo["usos"].values())),
-    )
+        "perimetro": {ed: controle_perimetro(ed) for ed in (ANTES, DEPOIS)},
+        "couros": {k: str(v) for k, v in certificar_mudanca(a, b).items()},
+        "certificados": len(prova),
+        "usos_janela": sum(map(len, selo["usos"].values())),
+    }
     arquivos[DESTINO / "resumo.json"] = (
         json.dumps(
             analise,

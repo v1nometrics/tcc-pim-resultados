@@ -116,18 +116,18 @@ def certificar_mudanca(a, b):
     sem_div = {n: v for n, v in trocar(a, delta).items() if n != DIV}
     if intervalo(sem_div, COUROS)[0] != beta or not extremo(sem_div, COUROS):
         raise ValueError("Outro par pode alterar o limite da simulação.")
-    return dict(
-        campos=campos,
-        custo=custo,
-        segundo=segundo,
-        margem=segundo - custo,
-        delta=delta,
-        beta=beta,
-        limite=limite,
-        peso_diversos=peso,
-        faturamento=combinado[2],
-        emprego=combinado[3],
-    )
+    return {
+        "campos": campos,
+        "custo": custo,
+        "segundo": segundo,
+        "margem": segundo - custo,
+        "delta": delta,
+        "beta": beta,
+        "limite": limite,
+        "peso_diversos": peso,
+        "faturamento": combinado[2],
+        "emprego": combinado[3],
+    }
 
 
 def _trocas(a, b, alvo, antes, depois, vrs):
@@ -176,13 +176,13 @@ def retirar(dados, omitido, vrs, originais=None):
         diferencas[n] = novo - p.theta
     if min(diferencas.values()) < 0:
         raise ArithmeticError("Retirar um par não pode reduzir θ.")
-    return dict(
-        avaliados=len(outros),
-        alterados=sum(x > 0 for x in diferencas.values()),
-        media=sum(diferencas.values()) / len(outros),
-        maximo=max(diferencas.values()),
-        maior=max(diferencas, key=diferencas.get) if any(diferencas.values()) else "",
-    )
+    return {
+        "avaliados": len(outros),
+        "alterados": sum(x > 0 for x in diferencas.values()),
+        "media": sum(diferencas.values()) / len(outros),
+        "maximo": max(diferencas.values()),
+        "maior": max(diferencas, key=diferencas.get) if any(diferencas.values()) else "",
+    }
 
 
 @cache
@@ -234,7 +234,7 @@ def trajetoria(edicao, ini, fim, zero=0, duplicar=False, excluir=None, registrar
                 g = resolver(ref, chave, False).theta
             if not 0 < g <= c <= v <= 1:
                 raise ArithmeticError("Fronteiras não encaixadas.")
-            r[n, ano] = dict(vrs=v, crs=c, escala=c / v, global_crs=g, pratica=g / c)
+            r[n, ano] = {"vrs": v, "crs": c, "escala": c / v, "global_crs": g, "pratica": g / c}
     return r
 
 

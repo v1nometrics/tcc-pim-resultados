@@ -14,6 +14,7 @@ def fontes_pacote():
     raiz = BASE.parent
     nomes = {
         "pos_artigo/README.md",
+        "pos_artigo/protocolo.md",
         "data/processed/painel_com_cluster.csv",
         "data/processed/dea_scores.csv",
         "docs/painel.json",
@@ -26,6 +27,8 @@ def fontes_pacote():
         "blocos",
         "cadernos",
         "certificado",
+        "confronto",
+        "triagem",
         "ponte",
         "pos_artigo",
         "publicar_nota",

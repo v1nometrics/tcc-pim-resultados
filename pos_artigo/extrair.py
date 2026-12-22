@@ -15,7 +15,20 @@ LIMPEZA = "Material de limpeza e velas"
 SEM = "Sem subsetor(Polo)"
 INFO = "Bens de informática"
 TOTAL = "TOTAIS"
-MESES = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
+MESES = [
+    "janeiro",
+    "fevereiro",
+    "março",
+    "abril",
+    "maio",
+    "junho",
+    "julho",
+    "agosto",
+    "setembro",
+    "outubro",
+    "novembro",
+    "dezembro",
+]
 IPCA = "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2266/p/201801-202512/d/v2266%205"
 PTAX = (
     "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/"
@@ -83,17 +96,24 @@ def tabela(texto, tipo, ano, inicio):
 
 def transcrever(pdf, edicao, ano):
     if edicao == "2025-06":
-        # A edição é imagem. As quatro colunas de 2023 foram lidas visualmente.
+        # A edição é imagem. Quatro colunas por ano, lidas visualmente.
         with (DADOS / "junho-2025.csv").open(encoding="utf-8") as f:
-            linhas = list(csv.DictReader(f))
+            linhas = [r for r in csv.DictReader(f) if int(r["ano"]) == ano]
+        if len(linhas) != 27 or {r["linha"] for r in linhas} != {
+            *SETORES,
+            LIMPEZA,
+            INFO,
+            SEM,
+            TOTAL,
+        }:
+            raise ValueError(f"Transcrição incompleta em {edicao}/{ano}.")
         return [{r["linha"]: int(r[c]) for r in linhas if r[c]} for c in CAMPOS]
     inicio = int(edicao[:4]) - 5
     mes = MESES[int(edicao[-2:]) - 1]
     colunas = []
     for tipo, num in zip("IKFL", (102 + ano - inicio, 13, 27, 98)):
-        with closing(pdf[num - 1]) as pg:
-            with closing(pg.get_textpage()) as texto:
-                t = texto.get_text_bounded().replace("\r", "")
+        with closing(pdf[num - 1]) as pg, closing(pg.get_textpage()) as texto:
+            t = texto.get_text_bounded().replace("\r", "")
         if tipo == "K" and (
             f"até {mes}" not in t.lower()
             or "média mensal" not in t
