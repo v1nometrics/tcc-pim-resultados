@@ -200,6 +200,10 @@ A [análise das 253 duplas](ritmo.md) mostra que, na edição de outubro de 2026
 
 **A definição do emprego também importa.** A aceleração da média dos 23 resiste a incluir ou excluir temporários e terceirizados em toda a série. Incluí-los só em 2023 faz o ganho cair de 9,10% para 6,02% entre biênios. A troca é simulada. [Veja as 32 combinações](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#emprego) e [a prova para coberturas intermediárias](ocupacao/README.md).
 
+## As perguntas do TCC com 2024 e 2025
+
+Com o mesmo desenho do TCC, a eficiência técnica média ficou em 0,838 nos dois anos novos, contra 0,840 em 2021–2023 na mesma edição. Treze dos 23 subsetores chegam à fronteira em cada ano, dois deles sem restituição de ICMS. Eletroeletrônico, Têxtil e Duas Rodas continuam na fronteira. Diversos saiu. A escala responde por 86,3% da distância média ao CRS, contra 81,0% no TCC. Em 2024 e 2025, Brinquedos passou a servir de referência de escala para a maioria dos subsetores. Sem ele e sem Couros, a parcela da escala fica em 78,8% e a escala média dos demais deixa de cair. [Leia as respostas e os limites](perguntas.md) · [Protocolo](protocolo_perguntas.md)
+
 ## A divisão do insumo também pode determinar a resposta
 
 O [teste de rateio](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#rateio) mantém o painel de 2018–2023 e distribui um valor hipotético adicional. Se o total adicional igualar o ICMS usado no modelo em cada ano, a média dos 137 escores passa a 75,79% com a divisão pelo investimento e a 91,31% pelo faturamento. A divisão igual ou pelo próprio ICMS preserva os 81,98%. Os dois valores extremos delimitam as misturas convexas das quatro regras com os mesmos coeficientes em cada ano.

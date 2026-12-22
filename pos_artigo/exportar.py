@@ -6,7 +6,7 @@ from fractions import Fraction as Q
 from io import StringIO
 from statistics import geometric_mean, mean
 
-from . import colegas, ocupacao, ritmo
+from . import colegas, ocupacao, perguntas, ritmo
 from .analise import (
     ANTES,
     COUROS,
@@ -391,6 +391,11 @@ def montar():
     dados["grupos"] = colegas.web(membros, grupos, estatisticas, tgr)
     salvar("tabela4", quadro(hist, transicoes(series[HISTORICO])))
     salvar("extensao", (dict(subsetor=n, ano=y, **r) for (n, y), r in series[RECENTE].items()))
+    obs, quadros, por_edicao, trajetos = perguntas.calcular(hist, series[RECENTE])
+    salvar("perguntas", obs)
+    salvar("perguntas_resumo", quadros)
+    salvar("perguntas_edicoes", por_edicao)
+    salvar("perguntas_subsetores", trajetos)
     salvar("pares", pares)
     salvar("influencia_global", sem)
     salvar("janelas", janelas_serie)

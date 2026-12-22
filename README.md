@@ -1,8 +1,8 @@
 # Incentivos fiscais no Polo Industrial de Manaus
 
-[**Edição 2026.1**](https://v1nometrics.github.io/tcc-pim-resultados/edicao-2026-1.html) · [Arquivos e citação](https://github.com/v1nometrics/tcc-pim-resultados/releases/tag/v2026.1) · [Painel de 2021 a 2025 em CSV](docs/painel-2021-2025.csv)
+[**Edição 2026.2**](https://v1nometrics.github.io/tcc-pim-resultados/edicao-2026-2.html) · [Arquivos e citação](https://github.com/v1nometrics/tcc-pim-resultados/releases/tag/v2026.2) · [Painel de 2021 a 2025 em CSV](docs/painel-2021-2025.csv)
 
-O TCC comparou 23 subsetores entre 2018 e 2023. O artigo acompanhou a produtividade ao longo desses seis anos. Dois novos anos de dados permitiram investigar quem puxou o crescimento até 2025. No caminho, surgiu outra pergunta.
+O TCC comparou 23 subsetores entre 2018 e 2023. O artigo acompanhou a produtividade ao longo desses seis anos. Dois novos anos de dados permitiram refazer as perguntas do TCC e investigar quem puxou o crescimento até 2025. No caminho, surgiu outra pergunta.
 
 **Em 33 edições da SUFRAMA, Couros e Similares registra os mesmos 73 empregos em 2023. Faturamento, investimento e ICMS também se repetem. Por que o escore de eficiência passou de 22,95% para 100%?**
 
@@ -16,7 +16,7 @@ TCC de **Vinícius Torres Nóbrega Gomes** em Ciências Econômicas, Universidad
 
 ## Três caminhos para ler a pesquisa
 
-- [Compare o Eletroeletrônico com o Têxtil](https://v1torres.dev/pt-BR/lab/tcc-pim#eficiencia). Ambos atingem eficiência técnica de 1 com retornos variáveis nos seis anos. A eficiência média de escala foi de 95,9% no Têxtil e 14,5% no Eletroeletrônico. No arquivo original, a média do Eletroeletrônico cobria cinco anos e era de 13,8%.
+- [Compare o Eletroeletrônico com o Têxtil](https://v1torres.dev/pt-BR/lab/tcc-pim#eficiencia). Ambos atingem eficiência técnica de 1 com retornos variáveis nos seis anos. A eficiência média de escala foi de 95,9% no Têxtil e 14,5% no Eletroeletrônico. No arquivo original, a média do Eletroeletrônico cobria cinco anos e era de 13,8%. Em 2024 e 2025, os dois continuam na fronteira técnica, e a escala ainda explica a maior parte da distância. [Veja as perguntas do TCC com os anos novos](pos_artigo/perguntas.md).
 - [Explore os três perfis produtivos](https://v1torres.dev/pt-BR/lab/tcc-pim#perfis). Ótico e Mineral Não Metálico atingem a fronteira do cluster em todos os anos. Diante do polo, seus escores médios são 0,383 e 0,341.
 - [Acompanhe a produtividade](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=malmquist_global&ano=2023#dados). Selecione um dos 23 subsetores, altere o ano, copie o link da seleção ou baixe a série completa.
 
