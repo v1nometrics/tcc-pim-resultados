@@ -31,6 +31,8 @@ def build(folder=DATA):
     panel = index(folder / "painel_com_cluster.csv")
     scores = index(folder / "dea_scores.csv")
     changes = index(folder / "malmquist_results.csv", "t1")
+    global_index = index(SITE / "malmquist-global.csv", "t1")
+    require(global_index.keys() == changes.keys(), "Cobertura global")
     names = {name for name, _ in panel}
     expected = {(n, y) for n in names for y in range(2018, 2024)} - {
         ("Couros e Similares", 2018)
@@ -73,18 +75,64 @@ def build(folder=DATA):
                 and math.isclose(change, float(m["EC"]) * float(m["TC"]), rel_tol=1e-7),
                 f"Malmquist de {key}",
             )
-        rows.append(
-            dict(
-                subsetor=n,
-                ano=y,
-                grupo=int(p["cluster"]),
-                faturamento=values[0],
-                icms=values[1],
-                capex=values[2],
-                emprego=int(values[3]),
-                dea=min(v, 1),
-                malmquist=change,
+        g = global_index.get(key)
+        if g:
+            require(
+                int(g["t"]) == y - 1 and int(g["grupo"]) == int(p["cluster"]) + 1,
+                f"Grupo e período globais de {key}",
             )
+            pec, sc, ec, bpc, productivity = (
+                float(g[col]) for col in ("PEC", "SC", "EC", "BPC", "M")
+            )
+            require(
+                all(
+                    math.isfinite(x) and x > 0 for x in (pec, sc, ec, bpc, productivity)
+                )
+                and math.isclose(pec * sc, ec)
+                and math.isclose(ec * bpc, productivity),
+                f"Índices globais de {key}",
+            )
+        # Só a versão publicada da Tabela 7. A etapa 12 reestima as fronteiras em separado.
+        crs = float(s["eff_crs"]) if s["eff_crs"] else None
+        scale = float(s["scale_eff"]) if s["scale_eff"] else None
+        local, tgr = float(s["eff_group"]), float(s["tgr"])
+        require(
+            (crs is None) == (scale is None) == (key == ("Eletroeletrônico", 2020)),
+            f"CRS de {key}",
+        )
+        if crs is not None:
+            require(
+                0 < crs <= v + 1e-8 and math.isclose(crs / v, scale, abs_tol=1e-7),
+                f"Escala de {key}",
+            )
+        require(
+            0 < local <= 1 + 1e-8 and math.isclose(v / local, tgr, abs_tol=1e-7),
+            f"TGR de {key}",
+        )
+        observed = float(p["incentivo_fiscal_real2023"])
+        require(
+            observed == values[1]
+            or (key == ("Madeireiro", 2023) and observed == 0 and values[1] == 1),
+            f"ICMS de {key}",
+        )
+        rows.append(
+            {
+                "subsetor": n,
+                "ano": y,
+                "grupo": int(p["cluster"]),
+                "faturamento": values[0],
+                "icms": observed,
+                "icms_modelo": values[1],
+                "capex": values[2],
+                "emprego": int(values[3]),
+                "dea": min(v, 1),
+                "crs": crs,
+                "escala": scale,
+                "interna": min(local, 1),
+                "tgr": min(tgr, 1),
+                "malmquist": change,
+                "malmquist_global": productivity if g else None,
+            }
         )
     require(
         sum(r["malmquist"] is not None for r in rows) == 91, "Cobertura de Malmquist"

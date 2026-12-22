@@ -5,10 +5,16 @@
     "grupo": 1,
     "faturamento": 1335676472.7608025,
     "icms": 36315877.831888326,
+    "icms_modelo": 36315877.831888326,
     "capex": 371753636.9449243,
     "emprego": 2343,
     "dea": 0.9999999999999998,
-    "malmquist": null
+    "crs": 0.417899539508023,
+    "escala": 0.4178995395080231,
+    "interna": 1,
+    "tgr": 0.9999999999999993,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Bebidas",
@@ -16,10 +22,16 @@
     "grupo": 1,
     "faturamento": 1294536024.236195,
     "icms": 38505600.54058477,
+    "icms_modelo": 38505600.54058477,
     "capex": 321519801.4441661,
     "emprego": 2214,
     "dea": 0.9999999999999998,
-    "malmquist": 1.0645005176139994
+    "crs": 0.4331476917853221,
+    "escala": 0.4331476917853222,
+    "interna": 0.9999999999999991,
+    "tgr": 1.0,
+    "malmquist": 1.0645005176139994,
+    "malmquist_global": 0.9429911796288383
   },
   {
     "subsetor": "Bebidas",
@@ -27,10 +39,16 @@
     "grupo": 1,
     "faturamento": 1174453749.035158,
     "icms": 41739601.93826962,
+    "icms_modelo": 41739601.93826962,
     "capex": 299989358.1882972,
     "emprego": 2056,
     "dea": 0.9999999999999982,
-    "malmquist": 0.917572815579124
+    "crs": 0.3954130872646115,
+    "escala": 0.3954130872646122,
+    "interna": 0.9999999999999998,
+    "tgr": 0.9999999999999984,
+    "malmquist": 0.917572815579124,
+    "malmquist_global": 0.8964715111827145
   },
   {
     "subsetor": "Bebidas",
@@ -38,10 +56,16 @@
     "grupo": 1,
     "faturamento": 1127763909.1750977,
     "icms": 41538109.491873406,
+    "icms_modelo": 41538109.491873406,
     "capex": 295258397.5529435,
     "emprego": 1842,
     "dea": 1.0,
-    "malmquist": 0.8853857724103934
+    "crs": 0.3494295040673467,
+    "escala": 0.3494295040673467,
+    "interna": 0.9999999999999996,
+    "tgr": 1.0,
+    "malmquist": 0.8853857724103934,
+    "malmquist_global": 0.9031110135001539
   },
   {
     "subsetor": "Bebidas",
@@ -49,10 +73,16 @@
     "grupo": 1,
     "faturamento": 1218572427.7060473,
     "icms": 49663527.598174624,
+    "icms_modelo": 49663527.598174624,
     "capex": 321196316.1079664,
     "emprego": 1912,
     "dea": 1,
-    "malmquist": 0.5324833736867538
+    "crs": 0.19019621868624384,
+    "escala": 0.19019621868624376,
+    "interna": 0.9999999999999998,
+    "tgr": 1.0,
+    "malmquist": 0.5324833736867538,
+    "malmquist_global": 0.8910489415531531
   },
   {
     "subsetor": "Bebidas",
@@ -60,10 +90,16 @@
     "grupo": 1,
     "faturamento": 1306763859.0,
     "icms": 58872241.0,
+    "icms_modelo": 58872241.0,
     "capex": 326493284.895,
     "emprego": 1933,
     "dea": 0.899172654997927,
-    "malmquist": 0.7916811502473557
+    "crs": 0.14356131162554,
+    "escala": 0.1596593388684301,
+    "interna": 0.9578736803983317,
+    "tgr": 0.938717362631789,
+    "malmquist": 0.7916811502473557,
+    "malmquist_global": 0.8864439328277138
   },
   {
     "subsetor": "Beneficiamento de Borracha",
@@ -71,10 +107,16 @@
     "grupo": 1,
     "faturamento": 338468018.96131665,
     "icms": 394041460.1840499,
+    "icms_modelo": 394041460.1840499,
     "capex": 108605951.55623348,
     "emprego": 721,
     "dea": 0.7216812306996752,
-    "malmquist": null
+    "crs": 0.14639163712484077,
+    "escala": 0.20284805936121272,
+    "interna": 0.7780151704649151,
+    "tgr": 0.9275927489542695,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Beneficiamento de Borracha",
@@ -82,10 +124,16 @@
     "grupo": 1,
     "faturamento": 372855186.4907671,
     "icms": 29448454.1132989,
+    "icms_modelo": 29448454.1132989,
     "capex": 150148754.9180942,
     "emprego": 797,
     "dea": 0.6386306579211498,
-    "malmquist": 1.1191387672035866
+    "crs": 0.24917768002804971,
+    "escala": 0.3901749421788878,
+    "interna": 0.6425277638046712,
+    "tgr": 0.9939347276443822,
+    "malmquist": 1.1191387672035866,
+    "malmquist_global": 1.714503256818365
   },
   {
     "subsetor": "Beneficiamento de Borracha",
@@ -93,10 +141,16 @@
     "grupo": 1,
     "faturamento": 410796470.9972519,
     "icms": 20300417.90249602,
+    "icms_modelo": 20300417.90249602,
     "capex": 131204593.74877068,
     "emprego": 549,
     "dea": 0.6073207036908749,
-    "malmquist": 0.9020869553368636
+    "crs": 0.22926189096226873,
+    "escala": 0.3774972425095566,
+    "interna": 0.6073207036908748,
+    "tgr": 1.0,
+    "malmquist": 0.9020869553368636,
+    "malmquist_global": 0.9431663168217217
   },
   {
     "subsetor": "Beneficiamento de Borracha",
@@ -104,10 +158,16 @@
     "grupo": 1,
     "faturamento": 590884936.957392,
     "icms": 923483.0688615562,
+    "icms_modelo": 923483.0688615562,
     "capex": 8471723.079149151,
     "emprego": 40,
     "dea": 1.0,
-    "malmquist": null
+    "crs": 1.0,
+    "escala": 1.0,
+    "interna": 1,
+    "tgr": 0.9999999999999976,
+    "malmquist": null,
+    "malmquist_global": 3.509496003355477
   },
   {
     "subsetor": "Beneficiamento de Borracha",
@@ -115,10 +175,16 @@
     "grupo": 1,
     "faturamento": 640313787.0560149,
     "icms": 1588855.710386564,
+    "icms_modelo": 1588855.710386564,
     "capex": 7806078.169502885,
     "emprego": 41,
     "dea": 0.9999999999999993,
-    "malmquist": null
+    "crs": 0.45600067288769885,
+    "escala": 0.45600067288769913,
+    "interna": 1.0,
+    "tgr": 0.9999999999999993,
+    "malmquist": null,
+    "malmquist_global": 0.8150835949411127
   },
   {
     "subsetor": "Beneficiamento de Borracha",
@@ -126,10 +192,16 @@
     "grupo": 1,
     "faturamento": 698503454.0,
     "icms": 2759756.0,
+    "icms_modelo": 2759756.0,
     "capex": 7427784.78,
     "emprego": 41,
     "dea": 1,
-    "malmquist": 0.7340327153553723
+    "crs": 0.2739718122508361,
+    "escala": 0.2739718122508343,
+    "interna": 1,
+    "tgr": 1.0,
+    "malmquist": 0.7340327153553723,
+    "malmquist_global": 0.8648707078664988
   },
   {
     "subsetor": "Brinquedos",
@@ -137,10 +209,16 @@
     "grupo": 0,
     "faturamento": 175872053.28605473,
     "icms": 42659025.58433465,
+    "icms_modelo": 42659025.58433465,
     "capex": 34985315.975219436,
     "emprego": 705,
     "dea": 1,
-    "malmquist": null
+    "crs": 0.3275795680520244,
+    "escala": 0.3275795680520243,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Brinquedos",
@@ -148,10 +226,16 @@
     "grupo": 0,
     "faturamento": 205868876.2625153,
     "icms": 85077825.94663714,
+    "icms_modelo": 85077825.94663714,
     "capex": 33994934.53082484,
     "emprego": 646,
     "dea": 0.9999999999999998,
-    "malmquist": 0.6330780629099908
+    "crs": 0.20738343839126663,
+    "escala": 0.2073834383912667,
+    "interna": 1.0,
+    "tgr": 0.9999999999999998,
+    "malmquist": 0.6330780629099908,
+    "malmquist_global": 0.9430071650174735
   },
   {
     "subsetor": "Brinquedos",
@@ -159,10 +243,16 @@
     "grupo": 0,
     "faturamento": 238665065.0777704,
     "icms": 145805823.1447321,
+    "icms_modelo": 145805823.1447321,
     "capex": 55670630.61536211,
     "emprego": 1515,
     "dea": 1.0,
-    "malmquist": 1.3496684747560774
+    "crs": 0.27989888898321125,
+    "escala": 0.27989888898321125,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": 1.3496684747560774,
+    "malmquist_global": 1.4320829794710592
   },
   {
     "subsetor": "Brinquedos",
@@ -170,10 +260,16 @@
     "grupo": 0,
     "faturamento": 266767138.30054495,
     "icms": 329022766.40250665,
+    "icms_modelo": 329022766.40250665,
     "capex": 91598676.20715664,
     "emprego": 2494,
     "dea": 1.0,
-    "malmquist": 2.025606674755719
+    "crs": 0.5669650577811031,
+    "escala": 0.5669650577811031,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": 2.025606674755719,
+    "malmquist_global": 1.0005084476961528
   },
   {
     "subsetor": "Brinquedos",
@@ -181,10 +277,16 @@
     "grupo": 0,
     "faturamento": 304176141.9052238,
     "icms": 332964755.4932641,
+    "icms_modelo": 332964755.4932641,
     "capex": 109178130.93471,
     "emprego": 2408,
     "dea": 0.9999999999999998,
-    "malmquist": 0.8677268663254301
+    "crs": 0.49197081290441347,
+    "escala": 0.4919708129044136,
+    "interna": 1.0,
+    "tgr": 0.9999999999999998,
+    "malmquist": 0.8677268663254301,
+    "malmquist_global": 0.8100532625752697
   },
   {
     "subsetor": "Brinquedos",
@@ -192,10 +294,16 @@
     "grupo": 0,
     "faturamento": 336461276.0,
     "icms": 64344759.0,
+    "icms_modelo": 64344759.0,
     "capex": 40247816.895,
     "emprego": 554,
     "dea": 0.9999999999999931,
-    "malmquist": 0.43345094724672273
+    "crs": 0.21324521487116166,
+    "escala": 0.21324521487116313,
+    "interna": 1.0,
+    "tgr": 0.9999999999999931,
+    "malmquist": 0.43345094724672273,
+    "malmquist_global": 0.6348715777002203
   },
   {
     "subsetor": "Couros e Similares",
@@ -203,10 +311,16 @@
     "grupo": 1,
     "faturamento": 26822065.821995493,
     "icms": 32693.67259367144,
+    "icms_modelo": 32693.67259367144,
     "capex": 17261461.75673294,
     "emprego": 80,
     "dea": 1,
-    "malmquist": null
+    "crs": 0.6744253801415611,
+    "escala": 0.6744253801415547,
+    "interna": 0.9999999999999989,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Couros e Similares",
@@ -214,10 +328,16 @@
     "grupo": 1,
     "faturamento": 34153577.291222684,
     "icms": 946976.50939754,
+    "icms_modelo": 946976.50939754,
     "capex": 16659631.817040635,
     "emprego": 84,
     "dea": 0.5119679406719833,
-    "malmquist": 0.6721243183173312
+    "crs": 0.4562263691723077,
+    "escala": 0.8911229257314198,
+    "interna": 0.5119679406719836,
+    "tgr": 0.9999999999999993,
+    "malmquist": 0.6721243183173312,
+    "malmquist_global": 0.4138309030812907
   },
   {
     "subsetor": "Couros e Similares",
@@ -225,10 +345,16 @@
     "grupo": 1,
     "faturamento": 65490492.89045743,
     "icms": 2607218.581827042,
+    "icms_modelo": 2607218.581827042,
     "capex": 15500762.561836775,
     "emprego": 90,
     "dea": 0.30055891114127115,
-    "malmquist": 0.6437978885872261
+    "crs": 0.2904590647048921,
+    "escala": 0.9663964498739089,
+    "interna": 0.30055891114127065,
+    "tgr": 1.0,
+    "malmquist": 0.6437978885872261,
+    "malmquist_global": 0.5334627715287809
   },
   {
     "subsetor": "Couros e Similares",
@@ -236,10 +362,16 @@
     "grupo": 1,
     "faturamento": 33797094.12471727,
     "icms": 1998187.848171858,
+    "icms_modelo": 1998187.848171858,
     "capex": 18323373.450942628,
     "emprego": 76,
     "dea": 0.2342327417108287,
-    "malmquist": 0.5315799395452412
+    "crs": 0.14019041893058898,
+    "escala": 0.5985090637057932,
+    "interna": 0.2342327417108287,
+    "tgr": 1.0,
+    "malmquist": 0.5315799395452412,
+    "malmquist_global": 0.9706046713927934
   },
   {
     "subsetor": "Couros e Similares",
@@ -247,10 +379,16 @@
     "grupo": 1,
     "faturamento": 28249407.0,
     "icms": 2362335.0,
+    "icms_modelo": 2362335.0,
     "capex": 15733460.79,
     "emprego": 73,
     "dea": 0.2238192265026256,
-    "malmquist": 1.0260153936454932
+    "crs": 0.1304975955895689,
+    "escala": 0.5830490866611856,
+    "interna": 0.2238192265026256,
+    "tgr": 1.0,
+    "malmquist": 1.0260153936454932,
+    "malmquist_global": 0.8954057607967315
   },
   {
     "subsetor": "Diversos",
@@ -258,10 +396,16 @@
     "grupo": 1,
     "faturamento": 182085805.4651609,
     "icms": 472974.00706626376,
+    "icms_modelo": 472974.00706626376,
     "capex": 28527234.506616324,
     "emprego": 192,
     "dea": 1.0,
-    "malmquist": null
+    "crs": 0.9999999999999998,
+    "escala": 0.9999999999999998,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Diversos",
@@ -269,10 +413,16 @@
     "grupo": 1,
     "faturamento": 270937065.5854673,
     "icms": 224791.5175847333,
+    "icms_modelo": 224791.5175847333,
     "capex": 28441441.4306691,
     "emprego": 227,
     "dea": 0.9999999999999991,
-    "malmquist": null
+    "crs": 1.0000000000000016,
+    "escala": 1.0,
+    "interna": 0.9999999999999998,
+    "tgr": 0.9999999999999993,
+    "malmquist": null,
+    "malmquist_global": 1.4447386864945302
   },
   {
     "subsetor": "Diversos",
@@ -280,10 +430,16 @@
     "grupo": 1,
     "faturamento": 310540951.5266734,
     "icms": 994.0236616839146,
+    "icms_modelo": 994.0236616839146,
     "capex": 13365840.780240566,
     "emprego": 60,
     "dea": 1.0,
-    "malmquist": null
+    "crs": 1.0,
+    "escala": 1.0,
+    "interna": 1,
+    "tgr": 0.9999999999999996,
+    "malmquist": null,
+    "malmquist_global": 1.0457114488170074
   },
   {
     "subsetor": "Diversos",
@@ -291,10 +447,16 @@
     "grupo": 1,
     "faturamento": 399578180.6836308,
     "icms": 3060.952832811122,
+    "icms_modelo": 3060.952832811122,
     "capex": 11066490.17119614,
     "emprego": 48,
     "dea": 1.0,
-    "malmquist": null
+    "crs": 1.0,
+    "escala": 1.0,
+    "interna": 1,
+    "tgr": 0.9999999999999996,
+    "malmquist": null,
+    "malmquist_global": 0.9999999999999987
   },
   {
     "subsetor": "Diversos",
@@ -302,10 +464,16 @@
     "grupo": 1,
     "faturamento": 485429776.4166113,
     "icms": 295023.92484747764,
+    "icms_modelo": 295023.92484747764,
     "capex": 2698559.132442532,
     "emprego": 80,
     "dea": 1.0,
-    "malmquist": null
+    "crs": 1.0,
+    "escala": 1.0,
+    "interna": 0.9999999999999998,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": 1.000000000000007
   },
   {
     "subsetor": "Diversos",
@@ -313,10 +481,16 @@
     "grupo": 1,
     "faturamento": 568982619.0,
     "icms": 503932.0,
+    "icms_modelo": 503932.0,
     "capex": 1657660.68,
     "emprego": 107,
     "dea": 1.0,
-    "malmquist": null
+    "crs": 0.9999999999999998,
+    "escala": 0.9999999999999998,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": 0.9999999999999678
   },
   {
     "subsetor": "Duas Rodas",
@@ -324,10 +498,16 @@
     "grupo": 2,
     "faturamento": 17187340224.705017,
     "icms": 579091399.9938455,
+    "icms_modelo": 579091399.9938455,
     "capex": 6932570739.447536,
     "emprego": 13204,
     "dea": 0.9999999999999998,
-    "malmquist": null
+    "crs": 0.3002532453324224,
+    "escala": 0.3002532453324225,
+    "interna": 1.0,
+    "tgr": 0.9999999999999998,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Duas Rodas",
@@ -335,10 +515,16 @@
     "grupo": 2,
     "faturamento": 19399502578.453453,
     "icms": 713959881.3482268,
+    "icms_modelo": 713959881.3482268,
     "capex": 6526689665.588002,
     "emprego": 14859,
     "dea": 1.0,
-    "malmquist": 0.765909010936548
+    "crs": 0.23185179250524732,
+    "escala": 0.23185179250524732,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": 0.765909010936548,
+    "malmquist_global": 0.9765276441752515
   },
   {
     "subsetor": "Duas Rodas",
@@ -346,10 +532,16 @@
     "grupo": 2,
     "faturamento": 18138969458.38424,
     "icms": 611721359.2491816,
+    "icms_modelo": 611721359.2491816,
     "capex": 6444532059.530924,
     "emprego": 16381,
     "dea": 1.0,
-    "malmquist": 0.7557772021151261
+    "crs": 0.19254164607459556,
+    "escala": 0.19254164607459556,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": 0.7557772021151261,
+    "malmquist_global": 1.243849010016984
   },
   {
     "subsetor": "Duas Rodas",
@@ -357,10 +549,16 @@
     "grupo": 2,
     "faturamento": 22931757208.244648,
     "icms": 808799980.135,
+    "icms_modelo": 808799980.135,
     "capex": 6340036251.246596,
     "emprego": 17354,
     "dea": 0.9999999999999998,
-    "malmquist": 0.8865724609799344
+    "crs": 0.16998857561405323,
+    "escala": 0.16998857561405326,
+    "interna": 1.0,
+    "tgr": 0.9999999999999998,
+    "malmquist": 0.8865724609799344,
+    "malmquist_global": 0.8708805196696792
   },
   {
     "subsetor": "Duas Rodas",
@@ -368,10 +566,16 @@
     "grupo": 2,
     "faturamento": 27322508998.03551,
     "icms": 920085278.2056164,
+    "icms_modelo": 920085278.2056164,
     "capex": 6008487901.942352,
     "emprego": 18371,
     "dea": 0.9999999999999998,
-    "malmquist": 0.857227261796076
+    "crs": 0.14597782045352245,
+    "escala": 0.14597782045352248,
+    "interna": 1.0,
+    "tgr": 0.9999999999999998,
+    "malmquist": 0.857227261796076,
+    "malmquist_global": 0.9805062710573219
   },
   {
     "subsetor": "Duas Rodas",
@@ -379,10 +583,16 @@
     "grupo": 2,
     "faturamento": 30815852461.0,
     "icms": 1120902939.0,
+    "icms_modelo": 1120902939.0,
     "capex": 6057628782.525001,
     "emprego": 20857,
     "dea": 1,
-    "malmquist": 0.575189868986451
+    "crs": 0.08172512163721388,
+    "escala": 0.08172512163721386,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": 0.575189868986451,
+    "malmquist_global": 0.9770508561200317
   },
   {
     "subsetor": "Editorial e Gráfico",
@@ -390,10 +600,16 @@
     "grupo": 1,
     "faturamento": 102952412.61676092,
     "icms": 3565892.94340274,
+    "icms_modelo": 3565892.94340274,
     "capex": 182013106.7705609,
     "emprego": 542,
     "dea": 0.6390149045637036,
-    "malmquist": null
+    "crs": 0.3924664817125466,
+    "escala": 0.6141742217742302,
+    "interna": 0.6390149045637036,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Editorial e Gráfico",
@@ -401,10 +617,16 @@
     "grupo": 1,
     "faturamento": 107047027.194214,
     "icms": 4720634.645735139,
+    "icms_modelo": 4720634.645735139,
     "capex": 266676284.34647992,
     "emprego": 584,
     "dea": 0.5412056433925474,
-    "malmquist": 0.6465171227436717
+    "crs": 0.2524480195116162,
+    "escala": 0.4664548912113072,
+    "interna": 0.5412056433925474,
+    "tgr": 1.0,
+    "malmquist": 0.6465171227436717,
+    "malmquist_global": 0.7634653088435934
   },
   {
     "subsetor": "Editorial e Gráfico",
@@ -412,10 +634,16 @@
     "grupo": 1,
     "faturamento": 71619474.14602599,
     "icms": 4381636.494502712,
+    "icms_modelo": 4381636.494502712,
     "capex": 253289952.70727715,
     "emprego": 775,
     "dea": 0.7196103026189069,
-    "malmquist": 1.4995721264383102
+    "crs": 0.37849835773091567,
+    "escala": 0.525976846570194,
+    "interna": 0.7196103026189068,
+    "tgr": 1.0,
+    "malmquist": 1.4995721264383102,
+    "malmquist_global": 1.4086439660448624
   },
   {
     "subsetor": "Editorial e Gráfico",
@@ -423,10 +651,16 @@
     "grupo": 1,
     "faturamento": 79631912.09811455,
     "icms": 5650268.612464781,
+    "icms_modelo": 5650268.612464781,
     "capex": 235181007.72704336,
     "emprego": 1051,
     "dea": 0.8644188489086028,
-    "malmquist": 1.3789412507261496
+    "crs": 0.521730405752293,
+    "escala": 0.6035620421870936,
+    "interna": 0.8644188489086024,
+    "tgr": 1.0,
+    "malmquist": 1.3789412507261496,
+    "malmquist_global": 1.28469405460284
   },
   {
     "subsetor": "Editorial e Gráfico",
@@ -434,10 +668,16 @@
     "grupo": 1,
     "faturamento": 84151943.3357257,
     "icms": 7836885.01943322,
+    "icms_modelo": 7836885.01943322,
     "capex": 220591737.76314503,
     "emprego": 1139,
     "dea": 0.8202611392909606,
-    "malmquist": 0.7545308445983807
+    "crs": 0.3750961557909006,
+    "escala": 0.4572887070026703,
+    "interna": 0.8202611392909607,
+    "tgr": 0.9999999999999999,
+    "malmquist": 0.7545308445983807,
+    "malmquist_global": 0.9581399835624504
   },
   {
     "subsetor": "Editorial e Gráfico",
@@ -445,10 +685,16 @@
     "grupo": 1,
     "faturamento": 103117037.0,
     "icms": 6521219.0,
+    "icms_modelo": 6521219.0,
     "capex": 116033415.435,
     "emprego": 872,
     "dea": 0.6611307826461453,
-    "malmquist": 1.1035863138505606
+    "crs": 0.4210044308649476,
+    "escala": 0.6367944768505512,
+    "interna": 0.6611307826461453,
+    "tgr": 1.0,
+    "malmquist": 1.1035863138505606,
+    "malmquist_global": 1.1136692807934347
   },
   {
     "subsetor": "Eletroeletrônico",
@@ -456,10 +702,16 @@
     "grupo": 1,
     "faturamento": 61785046631.04352,
     "icms": 5664828661.4982815,
+    "icms_modelo": 5664828661.4982815,
     "capex": 12926318011.822392,
     "emprego": 35566,
     "dea": 1.0,
-    "malmquist": null
+    "crs": 0.2628207666872413,
+    "escala": 0.2628207666872413,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Eletroeletrônico",
@@ -467,10 +719,16 @@
     "grupo": 1,
     "faturamento": 65149316624.06613,
     "icms": 6518719872.462307,
+    "icms_modelo": 6518719872.462307,
     "capex": 13804795206.320154,
     "emprego": 35162,
     "dea": 0.9999999999999987,
-    "malmquist": 0.7282112960055825
+    "crs": 0.19187812379434688,
+    "escala": 0.19187812379434713,
+    "interna": 0.9999999999999993,
+    "tgr": 0.9999999999999993,
+    "malmquist": 0.7282112960055825,
+    "malmquist_global": 0.908503395202743
   },
   {
     "subsetor": "Eletroeletrônico",
@@ -478,10 +736,16 @@
     "grupo": 1,
     "faturamento": 75843649602.76082,
     "icms": 5698179506.291016,
+    "icms_modelo": 5698179506.291016,
     "capex": 14295322496.05625,
     "emprego": 36534,
     "dea": 1.0,
-    "malmquist": null
+    "crs": null,
+    "escala": null,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": 1.045520207137775
   },
   {
     "subsetor": "Eletroeletrônico",
@@ -489,10 +753,16 @@
     "grupo": 1,
     "faturamento": 89897688900.67834,
     "icms": 8338173170.301007,
+    "icms_modelo": 8338173170.301007,
     "capex": 13145226304.794815,
     "emprego": 41168,
     "dea": 0.9999999999999998,
-    "malmquist": null
+    "crs": 0.1225282109061935,
+    "escala": 0.12252821090619352,
+    "interna": 1,
+    "tgr": 0.9999999999999996,
+    "malmquist": null,
+    "malmquist_global": 1.0801104005224453
   },
   {
     "subsetor": "Eletroeletrônico",
@@ -500,10 +770,16 @@
     "grupo": 1,
     "faturamento": 87536303656.81274,
     "icms": 6308354854.460376,
+    "icms_modelo": 6308354854.460376,
     "capex": 14423585089.835876,
     "emprego": 42440,
     "dea": 0.9999999999999998,
-    "malmquist": 0.5851737523982119
+    "crs": 0.07287480433482223,
+    "escala": 0.07287480433482224,
+    "interna": 0.9999999999999998,
+    "tgr": 1.0,
+    "malmquist": 0.5851737523982119,
+    "malmquist_global": 1.0428629824462057
   },
   {
     "subsetor": "Eletroeletrônico",
@@ -511,10 +787,16 @@
     "grupo": 1,
     "faturamento": 75019123089.0,
     "icms": 5778928402.0,
+    "icms_modelo": 5778928402.0,
     "capex": 15315593360.715,
     "emprego": 41052,
     "dea": 1,
-    "malmquist": 0.5900385140174638
+    "crs": 0.04152525916099744,
+    "escala": 0.04152525916099732,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": 0.5900385140174638,
+    "malmquist_global": 0.9425613786106538
   },
   {
     "subsetor": "Isqueiros, Canetas e Barbeadores",
@@ -522,10 +804,16 @@
     "grupo": 2,
     "faturamento": 3210488814.2800775,
     "icms": 103017325.10847524,
+    "icms_modelo": 103017325.10847524,
     "capex": 3336271587.2295,
     "emprego": 2793,
     "dea": 0.9777104668304443,
-    "malmquist": null
+    "crs": 0.14186643319181075,
+    "escala": 0.14510065914678746,
+    "interna": 1.0,
+    "tgr": 0.9777104668304443,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Isqueiros, Canetas e Barbeadores",
@@ -533,10 +821,16 @@
     "grupo": 2,
     "faturamento": 2986000308.3469205,
     "icms": 96372054.3929482,
+    "icms_modelo": 96372054.3929482,
     "capex": 3405208581.430333,
     "emprego": 2562,
     "dea": 0.7918221722802647,
-    "malmquist": 0.6074590960099849
+    "crs": 0.08606972490833201,
+    "escala": 0.10869830111029993,
+    "interna": 0.9999999999999998,
+    "tgr": 0.791822172280265,
+    "malmquist": 0.6074590960099849,
+    "malmquist_global": 0.9368543175244305
   },
   {
     "subsetor": "Isqueiros, Canetas e Barbeadores",
@@ -544,10 +838,16 @@
     "grupo": 2,
     "faturamento": 2972748137.3976974,
     "icms": 59168377.08583574,
+    "icms_modelo": 59168377.08583574,
     "capex": 3503913532.51449,
     "emprego": 2583,
     "dea": 0.9999999999999996,
-    "malmquist": 1.1178521615132144
+    "crs": 0.10031869079723954,
+    "escala": 0.10031869079723958,
+    "interna": 1,
+    "tgr": 0.9999999999999991,
+    "malmquist": 1.1178521615132144,
+    "malmquist_global": 1.2068701176016632
   },
   {
     "subsetor": "Isqueiros, Canetas e Barbeadores",
@@ -555,10 +855,16 @@
     "grupo": 2,
     "faturamento": 2854456975.9282007,
     "icms": 47929571.03070981,
+    "icms_modelo": 47929571.03070981,
     "capex": 3410891969.8396964,
     "emprego": 2489,
     "dea": 1.0,
-    "malmquist": 0.9909844058715268
+    "crs": 0.09946304395221996,
+    "escala": 0.09946304395221996,
+    "interna": 0.9999999999999998,
+    "tgr": 1.0,
+    "malmquist": 0.9909844058715268,
+    "malmquist_global": 1.050329938314042
   },
   {
     "subsetor": "Isqueiros, Canetas e Barbeadores",
@@ -566,10 +872,16 @@
     "grupo": 2,
     "faturamento": 2898227631.998976,
     "icms": 37771729.00309264,
+    "icms_modelo": 37771729.00309264,
     "capex": 3243355614.7289953,
     "emprego": 2565,
     "dea": 1.0,
-    "malmquist": 0.9065142105326951
+    "crs": 0.09167200115952652,
+    "escala": 0.09167200115952652,
+    "interna": 1,
+    "tgr": 0.9999999999999998,
+    "malmquist": 0.9065142105326951,
+    "malmquist_global": 1.143042038677149
   },
   {
     "subsetor": "Isqueiros, Canetas e Barbeadores",
@@ -577,10 +889,16 @@
     "grupo": 2,
     "faturamento": 2873823482.0,
     "icms": 49959246.0,
+    "icms_modelo": 49959246.0,
     "capex": 3344327849.475,
     "emprego": 2603,
     "dea": 1,
-    "malmquist": 1.0087091907076342
+    "crs": 0.09135475784062173,
+    "escala": 0.09135475784062169,
+    "interna": 0.9999999999999998,
+    "tgr": 1.0,
+    "malmquist": 1.0087091907076342,
+    "malmquist_global": 0.9157374450210336
   },
   {
     "subsetor": "Madeireiro",
@@ -588,10 +906,16 @@
     "grupo": 1,
     "faturamento": 77455137.61655116,
     "icms": 209862.25270522767,
+    "icms_modelo": 209862.25270522767,
     "capex": 120164466.76113611,
     "emprego": 695,
     "dea": 1.0,
-    "malmquist": null
+    "crs": 1.0,
+    "escala": 1.0,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Madeireiro",
@@ -599,10 +923,16 @@
     "grupo": 1,
     "faturamento": 79933296.60764383,
     "icms": 11543.527761296707,
+    "icms_modelo": 11543.527761296707,
     "capex": 118036667.85714236,
     "emprego": 772,
     "dea": 1.0,
-    "malmquist": null
+    "crs": 1.0,
+    "escala": 1.0,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": 1.21947136232425
   },
   {
     "subsetor": "Madeireiro",
@@ -610,10 +940,16 @@
     "grupo": 1,
     "faturamento": 91412222.0063138,
     "icms": 25444.77754161004,
+    "icms_modelo": 25444.77754161004,
     "capex": 120193781.1270659,
     "emprego": 809,
     "dea": 1.0,
-    "malmquist": null
+    "crs": 1.0,
+    "escala": 1.0,
+    "interna": 1,
+    "tgr": 0.9999999999999998,
+    "malmquist": null,
+    "malmquist_global": 1.0
   },
   {
     "subsetor": "Madeireiro",
@@ -621,10 +957,16 @@
     "grupo": 1,
     "faturamento": 108119956.6541805,
     "icms": 152082.95000840802,
+    "icms_modelo": 152082.95000840802,
     "capex": 127150272.22529586,
     "emprego": 858,
     "dea": 1.0,
-    "malmquist": null
+    "crs": 1.0,
+    "escala": 1.0,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": 0.9726698804184538
   },
   {
     "subsetor": "Madeireiro",
@@ -632,21 +974,33 @@
     "grupo": 1,
     "faturamento": 100188550.5358958,
     "icms": 38007.208858560705,
+    "icms_modelo": 38007.208858560705,
     "capex": 149619343.54793763,
     "emprego": 924,
     "dea": 1.0,
-    "malmquist": null
+    "crs": 1.0,
+    "escala": 1.0,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": 0.9420610684823476
   },
   {
     "subsetor": "Madeireiro",
     "ano": 2023,
     "grupo": 1,
     "faturamento": 70060691.0,
-    "icms": 1.0,
+    "icms": 0.0,
+    "icms_modelo": 1.0,
     "capex": 159218771.85,
     "emprego": 811,
     "dea": 1.0,
-    "malmquist": null
+    "crs": 1.0,
+    "escala": 1.0,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": 1.091328446570599
   },
   {
     "subsetor": "Mecânico",
@@ -654,10 +1008,16 @@
     "grupo": 1,
     "faturamento": 6555580020.555314,
     "icms": 387380900.1811417,
+    "icms_modelo": 387380900.1811417,
     "capex": 1582246151.0610645,
     "emprego": 5218,
     "dea": 1,
-    "malmquist": null
+    "crs": 0.32438984170652896,
+    "escala": 0.3243898417065289,
+    "interna": 1,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Mecânico",
@@ -665,10 +1025,16 @@
     "grupo": 1,
     "faturamento": 8425935315.993322,
     "icms": 219106255.42002857,
+    "icms_modelo": 219106255.42002857,
     "capex": 1422218013.108699,
     "emprego": 5728,
     "dea": 1,
-    "malmquist": 1.3019127451387353
+    "crs": 0.41517976504163273,
+    "escala": 0.41517976504163245,
+    "interna": 0.9999999999999991,
+    "tgr": 1.0,
+    "malmquist": 1.3019127451387353,
+    "malmquist_global": 1.7489240614388597
   },
   {
     "subsetor": "Mecânico",
@@ -676,10 +1042,16 @@
     "grupo": 1,
     "faturamento": 9741220209.4537,
     "icms": 620997802.2145534,
+    "icms_modelo": 620997802.2145534,
     "capex": 1826215738.219266,
     "emprego": 6058,
     "dea": 0.9999999999999998,
-    "malmquist": 0.3987132468312612
+    "crs": 0.18346707477174504,
+    "escala": 0.18346707477174506,
+    "interna": 0.9999999999999998,
+    "tgr": 1.0,
+    "malmquist": 0.3987132468312612,
+    "malmquist_global": 0.4703851416158921
   },
   {
     "subsetor": "Mecânico",
@@ -687,10 +1059,16 @@
     "grupo": 1,
     "faturamento": 12315223786.02981,
     "icms": 397644237.9940732,
+    "icms_modelo": 397644237.9940732,
     "capex": 1791709678.8914027,
     "emprego": 6717,
     "dea": 1.0,
-    "malmquist": 0.870561894380807
+    "crs": 0.16842914231811715,
+    "escala": 0.16842914231811715,
+    "interna": 0.9999999999999998,
+    "tgr": 1.0,
+    "malmquist": 0.870561894380807,
+    "malmquist_global": 1.495639546678924
   },
   {
     "subsetor": "Mecânico",
@@ -698,10 +1076,16 @@
     "grupo": 1,
     "faturamento": 10478451839.097303,
     "icms": 1331597748.2990606,
+    "icms_modelo": 1331597748.2990606,
     "capex": 1728182908.5231886,
     "emprego": 5818,
     "dea": 0.9847369796520062,
-    "malmquist": 0.4645558140873268
+    "crs": 0.0814086640066423,
+    "escala": 0.0826704649960552,
+    "interna": 0.9999999999999998,
+    "tgr": 0.9847369796520065,
+    "malmquist": 0.4645558140873268,
+    "malmquist_global": 0.5410154899304529
   },
   {
     "subsetor": "Mecânico",
@@ -709,10 +1093,16 @@
     "grupo": 1,
     "faturamento": 10903943057.0,
     "icms": 2560786714.0,
+    "icms_modelo": 2560786714.0,
     "capex": 1571781649.995,
     "emprego": 6056,
     "dea": 1,
-    "malmquist": 0.7332032936053531
+    "crs": 0.059690540385897245,
+    "escala": 0.05969054038589713,
+    "interna": 1,
+    "tgr": 1.0,
+    "malmquist": 0.7332032936053531,
+    "malmquist_global": 1.1111338643619062
   },
   {
     "subsetor": "Metalúrgico",
@@ -720,10 +1110,16 @@
     "grupo": 1,
     "faturamento": 7761142483.764398,
     "icms": 410772947.1608387,
+    "icms_modelo": 410772947.1608387,
     "capex": 2285774584.990022,
     "emprego": 5760,
     "dea": 0.977797213204157,
-    "malmquist": null
+    "crs": 0.31010102312384197,
+    "escala": 0.3171424697639173,
+    "interna": 0.9999999999999998,
+    "tgr": 0.9777972132041572,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Metalúrgico",
@@ -731,10 +1127,16 @@
     "grupo": 1,
     "faturamento": 10292286735.131626,
     "icms": 486431607.33692366,
+    "icms_modelo": 486431607.33692366,
     "capex": 2328945574.0507336,
     "emprego": 6036,
     "dea": 0.9001123333608599,
-    "malmquist": 0.8830846518663905
+    "crs": 0.2753721250438664,
+    "escala": 0.3059308431156316,
+    "interna": 0.950086186376939,
+    "tgr": 0.9474007161322391,
+    "malmquist": 0.8830846518663905,
+    "malmquist_global": 0.915289531045432
   },
   {
     "subsetor": "Metalúrgico",
@@ -742,10 +1144,16 @@
     "grupo": 1,
     "faturamento": 12089423663.960518,
     "icms": 612946598.0137007,
+    "icms_modelo": 612946598.0137007,
     "capex": 2329167680.082234,
     "emprego": 5800,
     "dea": 1,
-    "malmquist": 0.6557996248085904
+    "crs": 0.18702176945959814,
+    "escala": 0.18702176945959811,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": 0.6557996248085904,
+    "malmquist_global": 0.7973621501641915
   },
   {
     "subsetor": "Metalúrgico",
@@ -753,10 +1161,16 @@
     "grupo": 1,
     "faturamento": 15313302841.71568,
     "icms": 677222138.2696756,
+    "icms_modelo": 677222138.2696756,
     "capex": 2397143495.6723404,
     "emprego": 6376,
     "dea": 0.995044585224346,
-    "malmquist": 0.6462221467509184
+    "crs": 0.11375280331232737,
+    "escala": 0.11431930287493629,
+    "interna": 1,
+    "tgr": 0.9950445852243454,
+    "malmquist": 0.6462221467509184,
+    "malmquist_global": 1.0070816216970941
   },
   {
     "subsetor": "Metalúrgico",
@@ -764,10 +1178,16 @@
     "grupo": 1,
     "faturamento": 14407415884.92336,
     "icms": 647533735.3126227,
+    "icms_modelo": 647533735.3126227,
     "capex": 2538328544.717121,
     "emprego": 6658,
     "dea": 0.9999999999999998,
-    "malmquist": 0.6581529352272816
+    "crs": 0.07502001234385262,
+    "escala": 0.07502001234385264,
+    "interna": 1,
+    "tgr": 0.9999999999999996,
+    "malmquist": 0.6581529352272816,
+    "malmquist_global": 1.0730253387322684
   },
   {
     "subsetor": "Metalúrgico",
@@ -775,10 +1195,16 @@
     "grupo": 1,
     "faturamento": 13144769698.0,
     "icms": 670119085.0,
+    "icms_modelo": 670119085.0,
     "capex": 2796954181.065,
     "emprego": 7297,
     "dea": 0.8913927921255759,
-    "malmquist": 0.6510643928590922
+    "crs": 0.04977879634229192,
+    "escala": 0.05584383986726166,
+    "interna": 1,
+    "tgr": 0.8913927921255749,
+    "malmquist": 0.6510643928590922,
+    "malmquist_global": 1.046831240646379
   },
   {
     "subsetor": "Mineral Não Metálico",
@@ -786,10 +1212,16 @@
     "grupo": 2,
     "faturamento": 66594436.69212046,
     "icms": 4765859.555669999,
+    "icms_modelo": 4765859.555669999,
     "capex": 204613683.67889577,
     "emprego": 294,
     "dea": 0.32559904843875626,
-    "malmquist": null
+    "crs": 0.18095186316690373,
+    "escala": 0.5557505896732987,
+    "interna": 1.0,
+    "tgr": 0.32559904843875626,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Mineral Não Metálico",
@@ -797,10 +1229,16 @@
     "grupo": 2,
     "faturamento": 79846092.18663447,
     "icms": 10019075.558803108,
+    "icms_modelo": 10019075.558803108,
     "capex": 219284851.9046108,
     "emprego": 346,
     "dea": 0.28882988447378827,
-    "malmquist": 0.7806129804491
+    "crs": 0.14807895422833367,
+    "escala": 0.5126857094379791,
+    "interna": 1.0,
+    "tgr": 0.28882988447378827,
+    "malmquist": 0.7806129804491,
+    "malmquist_global": 0.7808858367269307
   },
   {
     "subsetor": "Mineral Não Metálico",
@@ -808,10 +1246,16 @@
     "grupo": 2,
     "faturamento": 89047007.69243062,
     "icms": 8212595.021420025,
+    "icms_modelo": 8212595.021420025,
     "capex": 236863651.7315853,
     "emprego": 338,
     "dea": 0.29345229432204506,
-    "malmquist": 1.014902012756225
+    "crs": 0.1515656005518106,
+    "escala": 0.5164914484719518,
+    "interna": 1.0,
+    "tgr": 0.29345229432204506,
+    "malmquist": 1.014902012756225,
+    "malmquist_global": 1.0541895206067862
   },
   {
     "subsetor": "Mineral Não Metálico",
@@ -819,10 +1263,16 @@
     "grupo": 2,
     "faturamento": 123617727.72463958,
     "icms": 15738523.354656491,
+    "icms_modelo": 15738523.354656491,
     "capex": 406777339.43913734,
     "emprego": 353,
     "dea": 0.20754431085300884,
-    "malmquist": 0.5905792622046521
+    "crs": 0.08915862240803633,
+    "escala": 0.4295883709921686,
+    "interna": 1.0,
+    "tgr": 0.20754431085300884,
+    "malmquist": 0.5905792622046521,
+    "malmquist_global": 0.5734853845458305
   },
   {
     "subsetor": "Mineral Não Metálico",
@@ -830,10 +1280,16 @@
     "grupo": 2,
     "faturamento": 377927155.9687947,
     "icms": 17123262.148340978,
+    "icms_modelo": 17123262.148340978,
     "capex": 330262471.01465917,
     "emprego": 406,
     "dea": 0.37218204397391297,
-    "malmquist": 0.8422180764895975
+    "crs": 0.0711524654580364,
+    "escala": 0.19117651324152443,
+    "interna": 0.9999999999999998,
+    "tgr": 0.372182043973913,
+    "malmquist": 0.8422180764895975,
+    "malmquist_global": 1.1938949690927851
   },
   {
     "subsetor": "Mineral Não Metálico",
@@ -841,10 +1297,16 @@
     "grupo": 2,
     "faturamento": 549473524.0,
     "icms": 12416344.0,
+    "icms_modelo": 12416344.0,
     "capex": 347763823.065,
     "emprego": 508,
     "dea": 0.5561153445423163,
-    "malmquist": 1.501969383164904
+    "crs": 0.10637689579931067,
+    "escala": 0.1912856691391226,
+    "interna": 1.0,
+    "tgr": 0.5561153445423163,
+    "malmquist": 1.501969383164904,
+    "malmquist_global": 1.4722829338894192
   },
   {
     "subsetor": "Mobiliário",
@@ -852,10 +1314,16 @@
     "grupo": 1,
     "faturamento": 172314380.0999637,
     "icms": 3413766.467506512,
+    "icms_modelo": 3413766.467506512,
     "capex": 130525187.73543335,
     "emprego": 705,
     "dea": 0.8946333604753764,
-    "malmquist": null
+    "crs": 0.6570238292060253,
+    "escala": 0.7344056886688265,
+    "interna": 0.8946333604753764,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Mobiliário",
@@ -863,10 +1331,16 @@
     "grupo": 1,
     "faturamento": 194015511.7836446,
     "icms": 3393597.849111684,
+    "icms_modelo": 3393597.849111684,
     "capex": 81484123.47846478,
     "emprego": 720,
     "dea": 0.9999999999999998,
-    "malmquist": 1.2565512281873792
+    "crs": 0.8521286260642204,
+    "escala": 0.8521286260642206,
+    "interna": 1,
+    "tgr": 0.9999999999999989,
+    "malmquist": 1.2565512281873792,
+    "malmquist_global": 1.291023458394594
   },
   {
     "subsetor": "Mobiliário",
@@ -874,10 +1348,16 @@
     "grupo": 1,
     "faturamento": 253310507.12669665,
     "icms": 5432784.950602227,
+    "icms_modelo": 5432784.950602227,
     "capex": 130413648.9942853,
     "emprego": 796,
     "dea": 0.9371725781595682,
-    "malmquist": 0.7199089221278994
+    "crs": 0.6148948614282745,
+    "escala": 0.6561170010285758,
+    "interna": 0.9371725781595684,
+    "tgr": 0.9999999999999998,
+    "malmquist": 0.7199089221278994,
+    "malmquist_global": 0.6906642771124057
   },
   {
     "subsetor": "Mobiliário",
@@ -885,10 +1365,16 @@
     "grupo": 1,
     "faturamento": 234386231.5388879,
     "icms": 3864524.960396583,
+    "icms_modelo": 3864524.960396583,
     "capex": 148240128.69315308,
     "emprego": 864,
     "dea": 0.7757693831301101,
-    "malmquist": 1.084521006608695
+    "crs": 0.667757958604297,
+    "escala": 0.8607686422348821,
+    "interna": 0.7757693831301109,
+    "tgr": 0.999999999999999,
+    "malmquist": 1.084521006608695,
+    "malmquist_global": 1.2119563607024453
   },
   {
     "subsetor": "Mobiliário",
@@ -896,10 +1382,16 @@
     "grupo": 1,
     "faturamento": 239808091.89614937,
     "icms": 7456593.284365686,
+    "icms_modelo": 7456593.284365686,
     "capex": 152017233.79827297,
     "emprego": 912,
     "dea": 0.7172632399662916,
-    "malmquist": 0.5840586170509899
+    "crs": 0.3597661959823262,
+    "escala": 0.5015818125563408,
+    "interna": 0.7172632399662909,
+    "tgr": 1.0,
+    "malmquist": 0.5840586170509899,
+    "malmquist_global": 0.7368863248499138
   },
   {
     "subsetor": "Mobiliário",
@@ -907,10 +1399,16 @@
     "grupo": 1,
     "faturamento": 224320448.0,
     "icms": 6601512.0,
+    "icms_modelo": 6601512.0,
     "capex": 153451000.395,
     "emprego": 955,
     "dea": 0.6556277811143026,
-    "malmquist": 1.1311991681542528
+    "crs": 0.40500631701606277,
+    "escala": 0.6177381872496548,
+    "interna": 0.6556277811143026,
+    "tgr": 1.0,
+    "malmquist": 1.1311991681542528,
+    "malmquist_global": 1.120935026239632
   },
   {
     "subsetor": "Naval",
@@ -918,10 +1416,16 @@
     "grupo": 1,
     "faturamento": 318772599.0915397,
     "icms": 30812858.98956973,
+    "icms_modelo": 30812858.98956973,
     "capex": 121603579.46180016,
     "emprego": 796,
     "dea": 0.7385842898626049,
-    "malmquist": null
+    "crs": 0.21011729591284076,
+    "escala": 0.28448654919525546,
+    "interna": 0.7986583593936663,
+    "tgr": 0.9247812674537471,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Naval",
@@ -929,10 +1433,16 @@
     "grupo": 1,
     "faturamento": 196475072.78176555,
     "icms": 3292005.8612932554,
+    "icms_modelo": 3292005.8612932554,
     "capex": 126425971.77541845,
     "emprego": 810,
     "dea": 0.9677257243188996,
-    "malmquist": 3.8753137843485366
+    "crs": 0.6915338030595032,
+    "escala": 0.7145969004246688,
+    "interna": 0.9677257243188994,
+    "tgr": 1.0,
+    "malmquist": 3.8753137843485366,
+    "malmquist_global": 4.467145620509596
   },
   {
     "subsetor": "Naval",
@@ -940,10 +1450,16 @@
     "grupo": 1,
     "faturamento": 261838420.56552023,
     "icms": 66004706.11631066,
+    "icms_modelo": 66004706.11631066,
     "capex": 131467573.76589924,
     "emprego": 1062,
     "dea": 0.7600065831340771,
-    "malmquist": 0.26926120596105624
+    "crs": 0.1738311045726084,
+    "escala": 0.22872315639132018,
+    "interna": 0.9434255708679974,
+    "tgr": 0.8055819203997556,
+    "malmquist": 0.26926120596105624,
+    "malmquist_global": 0.212073292650647
   },
   {
     "subsetor": "Naval",
@@ -951,10 +1467,16 @@
     "grupo": 1,
     "faturamento": 361690056.2769614,
     "icms": 3764265.6106270314,
+    "icms_modelo": 3764265.6106270314,
     "capex": 121578642.44553128,
     "emprego": 1108,
     "dea": 0.9999999999999998,
-    "malmquist": null
+    "crs": 0.9995228717980146,
+    "escala": 0.9995228717980148,
+    "interna": 0.9999999999999998,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": 6.181554074148079
   },
   {
     "subsetor": "Naval",
@@ -962,10 +1484,16 @@
     "grupo": 1,
     "faturamento": 382481726.5912114,
     "icms": 3884621.658210033,
+    "icms_modelo": 3884621.658210033,
     "capex": 96561555.94522676,
     "emprego": 1149,
     "dea": 0.9999999999999998,
-    "malmquist": null
+    "crs": 0.8052240591353133,
+    "escala": 0.8052240591353135,
+    "interna": 0.9999999999999989,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": 1.137762057771116
   },
   {
     "subsetor": "Naval",
@@ -973,10 +1501,16 @@
     "grupo": 1,
     "faturamento": 475884941.0,
     "icms": 2824529.0,
+    "icms_modelo": 2824529.0,
     "capex": 90604804.5,
     "emprego": 1190,
     "dea": 0.9999999999999993,
-    "malmquist": null
+    "crs": 0.9999999999999993,
+    "escala": 1.0,
+    "interna": 0.9999999999999998,
+    "tgr": 0.9999999999999996,
+    "malmquist": null,
+    "malmquist_global": 1.2623916529827781
   },
   {
     "subsetor": "Papel e Papelão",
@@ -984,10 +1518,16 @@
     "grupo": 1,
     "faturamento": 698740933.5269159,
     "icms": 145576294.16616583,
+    "icms_modelo": 145576294.16616583,
     "capex": 894005641.9046305,
     "emprego": 2286,
     "dea": 0.6651397180807368,
-    "malmquist": null
+    "crs": 0.11528097887530676,
+    "escala": 0.1733184408351834,
+    "interna": 0.6886284193994456,
+    "tgr": 0.9658906012923583,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Papel e Papelão",
@@ -995,10 +1535,16 @@
     "grupo": 1,
     "faturamento": 818070723.1405761,
     "icms": 20878737.1383762,
+    "icms_modelo": 20878737.1383762,
     "capex": 982471752.7098324,
     "emprego": 2350,
     "dea": 0.9999999999999998,
-    "malmquist": 2.7202069360063987
+    "crs": 0.26797457799359353,
+    "escala": 0.2679745779935936,
+    "interna": 0.9999999999999998,
+    "tgr": 1.0,
+    "malmquist": 2.7202069360063987,
+    "malmquist_global": 3.31218990542072
   },
   {
     "subsetor": "Papel e Papelão",
@@ -1006,10 +1552,16 @@
     "grupo": 1,
     "faturamento": 852669914.5460398,
     "icms": 22680514.09989198,
+    "icms_modelo": 22680514.09989198,
     "capex": 1042577079.489808,
     "emprego": 2480,
     "dea": 1.0,
-    "malmquist": 1.0692080418313836
+    "crs": 0.2863351986460014,
+    "escala": 0.2863351986460014,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": 1.0692080418313836,
+    "malmquist_global": 0.9792023650213671
   },
   {
     "subsetor": "Papel e Papelão",
@@ -1017,10 +1569,16 @@
     "grupo": 1,
     "faturamento": 1250646307.5611296,
     "icms": 30083652.51663584,
+    "icms_modelo": 30083652.51663584,
     "capex": 877480010.1893046,
     "emprego": 2613,
     "dea": 1.0,
-    "malmquist": 1.1207985449604803
+    "crs": 0.3197730629884248,
+    "escala": 0.3197730629884248,
+    "interna": 0.9999999999999998,
+    "tgr": 1.0,
+    "malmquist": 1.1207985449604803,
+    "malmquist_global": 1.0146480441108248
   },
   {
     "subsetor": "Papel e Papelão",
@@ -1028,10 +1586,16 @@
     "grupo": 1,
     "faturamento": 1293141246.2861023,
     "icms": 28699101.371040873,
+    "icms_modelo": 28699101.371040873,
     "capex": 929968771.3205674,
     "emprego": 2744,
     "dea": 0.9999999999999998,
-    "malmquist": 0.7137432606461983
+    "crs": 0.2312156354066944,
+    "escala": 0.23121563540669446,
+    "interna": 1.0,
+    "tgr": 0.9999999999999998,
+    "malmquist": 0.7137432606461983,
+    "malmquist_global": 1.0526517473747778
   },
   {
     "subsetor": "Papel e Papelão",
@@ -1039,10 +1603,16 @@
     "grupo": 1,
     "faturamento": 1248749987.0,
     "icms": 28720359.0,
+    "icms_modelo": 28720359.0,
     "capex": 455382311.85,
     "emprego": 3018,
     "dea": 1,
-    "malmquist": 1.4629724906312451
+    "crs": 0.3461770504675283,
+    "escala": 0.34617705046752745,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": 1.4629724906312451,
+    "malmquist_global": 1.4730186647285275
   },
   {
     "subsetor": "Produtos Alimentícios",
@@ -1050,10 +1620,16 @@
     "grupo": 1,
     "faturamento": 421994893.29825467,
     "icms": 9622731.519329594,
+    "icms_modelo": 9622731.519329594,
     "capex": 200701698.5934237,
     "emprego": 885,
     "dea": 0.9545584566152298,
-    "malmquist": null
+    "crs": 0.431561728897652,
+    "escala": 0.45210612918136767,
+    "interna": 0.9545584566152305,
+    "tgr": 0.9999999999999992,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Produtos Alimentícios",
@@ -1061,10 +1637,16 @@
     "grupo": 1,
     "faturamento": 573382474.4715341,
     "icms": 27548312.78505502,
+    "icms_modelo": 27548312.78505502,
     "capex": 372201389.881098,
     "emprego": 1114,
     "dea": 0.5896008389474885,
-    "malmquist": 0.5296891368601628
+    "crs": 0.236412206302737,
+    "escala": 0.40096992861265673,
+    "interna": 0.5896008389474885,
+    "tgr": 1.0,
+    "malmquist": 0.5296891368601628,
+    "malmquist_global": 0.5115967168973641
   },
   {
     "subsetor": "Produtos Alimentícios",
@@ -1072,10 +1654,16 @@
     "grupo": 1,
     "faturamento": 868109350.0156893,
     "icms": 65338574.09535756,
+    "icms_modelo": 65338574.09535756,
     "capex": 657461636.9004838,
     "emprego": 1609,
     "dea": 0.5856722406635227,
-    "malmquist": 0.7317606859095985
+    "crs": 0.1716403002221672,
+    "escala": 0.2930654524921851,
+    "interna": 0.6632281928321411,
+    "tgr": 0.8830629442372827,
+    "malmquist": 0.7317606859095985,
+    "malmquist_global": 0.6596094097789287
   },
   {
     "subsetor": "Produtos Alimentícios",
@@ -1083,10 +1671,16 @@
     "grupo": 1,
     "faturamento": 1004992769.2236408,
     "icms": 72137777.16274466,
+    "icms_modelo": 72137777.16274466,
     "capex": 739461304.0579818,
     "emprego": 2340,
     "dea": 0.8467562711779076,
-    "malmquist": 1.271974945869929
+    "crs": 0.21945285377290114,
+    "escala": 0.25916885559952707,
+    "interna": 0.8585741641457082,
+    "tgr": 0.9862354430620918,
+    "malmquist": 1.271974945869929,
+    "malmquist_global": 1.311291453616388
   },
   {
     "subsetor": "Produtos Alimentícios",
@@ -1094,10 +1688,16 @@
     "grupo": 1,
     "faturamento": 1135357263.0185812,
     "icms": 72729255.23738913,
+    "icms_modelo": 72729255.23738913,
     "capex": 683101229.1138862,
     "emprego": 2406,
     "dea": 0.8924201464566912,
-    "malmquist": 0.5585001204134049
+    "crs": 0.12132601924495234,
+    "escala": 0.13595168119710332,
+    "interna": 0.9247220728930373,
+    "tgr": 0.9650685028688804,
+    "malmquist": 0.5585001204134049,
+    "malmquist_global": 1.0412969688837006
   },
   {
     "subsetor": "Produtos Alimentícios",
@@ -1105,10 +1705,16 @@
     "grupo": 1,
     "faturamento": 1180425016.0,
     "icms": 56057254.0,
+    "icms_modelo": 56057254.0,
     "capex": 681547465.3050001,
     "emprego": 2577,
     "dea": 0.7438296204049434,
-    "malmquist": 1.3796910050975366
+    "crs": 0.16613449051093093,
+    "escala": 0.2233501946594796,
+    "interna": 0.80521834206743,
+    "tgr": 0.9237613968096297,
+    "malmquist": 1.3796910050975366,
+    "malmquist_global": 1.301404038484239
   },
   {
     "subsetor": "Químico",
@@ -1116,10 +1722,16 @@
     "grupo": 2,
     "faturamento": 14598472451.032495,
     "icms": 2050745059.5830512,
+    "icms_modelo": 2050745059.5830512,
     "capex": 5541207570.874486,
     "emprego": 3373,
     "dea": 0.5926427321690224,
-    "malmquist": null
+    "crs": 0.16183850602141547,
+    "escala": 0.27307937351918615,
+    "interna": 0.9999999999999998,
+    "tgr": 0.5926427321690225,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Químico",
@@ -1127,10 +1739,16 @@
     "grupo": 2,
     "faturamento": 12136917426.978298,
     "icms": 1622146577.893358,
+    "icms_modelo": 1622146577.893358,
     "capex": 4956177382.486527,
     "emprego": 3148,
     "dea": 0.5446568160256703,
-    "malmquist": 0.7640767195460044
+    "crs": 0.12310520874032391,
+    "escala": 0.22602344286924672,
+    "interna": 0.8270919531638711,
+    "tgr": 0.6585202696534491,
+    "malmquist": 0.7640767195460044,
+    "malmquist_global": 1.070028866392945
   },
   {
     "subsetor": "Químico",
@@ -1138,10 +1756,16 @@
     "grupo": 2,
     "faturamento": 12546378908.615286,
     "icms": 1606441076.4085622,
+    "icms_modelo": 1606441076.4085622,
     "capex": 4785950718.161024,
     "emprego": 3346,
     "dea": 0.5075354216931416,
-    "malmquist": 0.7311969654568979
+    "crs": 0.09040128052232614,
+    "escala": 0.178118170000326,
+    "interna": 0.9357620733998979,
+    "tgr": 0.5423765678481888,
+    "malmquist": 0.7311969654568979,
+    "malmquist_global": 1.095254201437689
   },
   {
     "subsetor": "Químico",
@@ -1149,10 +1773,16 @@
     "grupo": 2,
     "faturamento": 15155787788.564615,
     "icms": 2015072717.4684615,
+    "icms_modelo": 2015072717.4684615,
     "capex": 4532021867.981308,
     "emprego": 3553,
     "dea": 0.5256792194228653,
-    "malmquist": 0.5741491986686572
+    "crs": 0.05306043788896412,
+    "escala": 0.10093691347970406,
+    "interna": 0.9308893867642078,
+    "tgr": 0.5647064268829383,
+    "malmquist": 0.5741491986686572,
+    "malmquist_global": 1.0599270823915763
   },
   {
     "subsetor": "Químico",
@@ -1160,10 +1790,16 @@
     "grupo": 2,
     "faturamento": 18846421528.4834,
     "icms": 1865483213.1719177,
+    "icms_modelo": 1865483213.1719177,
     "capex": 5045426742.200919,
     "emprego": 4504,
     "dea": 0.6300996050879387,
-    "malmquist": 0.4939905314746761
+    "crs": 0.026348824038687445,
+    "escala": 0.041816918826683154,
+    "interna": 0.8243424282859428,
+    "tgr": 0.764366340330324,
+    "malmquist": 0.4939905314746761,
+    "malmquist_global": 1.1808397767997367
   },
   {
     "subsetor": "Químico",
@@ -1171,10 +1807,16 @@
     "grupo": 2,
     "faturamento": 17126534929.0,
     "icms": 1639410160.0,
+    "icms_modelo": 1639410160.0,
     "capex": 7657529750.055,
     "emprego": 4814,
     "dea": 0.47924715209998586,
-    "malmquist": 0.43305513938972207
+    "crs": 0.013205806941455869,
+    "escala": 0.02755531646581538,
+    "interna": 0.555770279296185,
+    "tgr": 0.8623115879944023,
+    "malmquist": 0.43305513938972207,
+    "malmquist_global": 0.9758764519485044
   },
   {
     "subsetor": "Relojoeiro",
@@ -1182,10 +1824,16 @@
     "grupo": 1,
     "faturamento": 1610205375.92866,
     "icms": 50929213.39997577,
+    "icms_modelo": 50929213.39997577,
     "capex": 416415479.590143,
     "emprego": 2112,
     "dea": 1,
-    "malmquist": null
+    "crs": 0.41389912712091415,
+    "escala": 0.41389912712091403,
+    "interna": 0.9999999999999993,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Relojoeiro",
@@ -1193,10 +1841,16 @@
     "grupo": 1,
     "faturamento": 1602624101.1388197,
     "icms": 47855915.521285936,
+    "icms_modelo": 47855915.521285936,
     "capex": 371195316.08015126,
     "emprego": 2134,
     "dea": 0.9389204205256692,
-    "malmquist": 0.8369468164355257
+    "crs": 0.34745233402903136,
+    "escala": 0.37005514677644863,
+    "interna": 0.9389204205256689,
+    "tgr": 1.0,
+    "malmquist": 0.8369468164355257,
+    "malmquist_global": 1.0929359893767598
   },
   {
     "subsetor": "Relojoeiro",
@@ -1204,10 +1858,16 @@
     "grupo": 1,
     "faturamento": 1175479528.2248533,
     "icms": 47458918.23248661,
+    "icms_modelo": 47458918.23248661,
     "capex": 333589605.86097544,
     "emprego": 1803,
     "dea": 0.894219464439356,
-    "malmquist": 0.898384168097155
+    "crs": 0.30980684657979274,
+    "escala": 0.34645504699903923,
+    "interna": 0.9151709553658385,
+    "tgr": 0.9771064730544172,
+    "malmquist": 0.898384168097155,
+    "malmquist_global": 0.8768725285869746
   },
   {
     "subsetor": "Relojoeiro",
@@ -1215,10 +1875,16 @@
     "grupo": 1,
     "faturamento": 1297476699.3449736,
     "icms": 118927059.82426414,
+    "icms_modelo": 118927059.82426414,
     "capex": 333103590.8191737,
     "emprego": 2087,
     "dea": 0.9345946485803407,
-    "malmquist": 0.5746983282145129
+    "crs": 0.17860832532047322,
+    "escala": 0.19110779800823938,
+    "interna": 1,
+    "tgr": 0.9345946485803405,
+    "malmquist": 0.5746983282145129,
+    "malmquist_global": 0.6186591408491603
   },
   {
     "subsetor": "Relojoeiro",
@@ -1226,10 +1892,16 @@
     "grupo": 1,
     "faturamento": 1326090925.4567003,
     "icms": 144322903.64733502,
+    "icms_modelo": 144322903.64733502,
     "capex": 323629911.2607678,
     "emprego": 2436,
     "dea": 1,
-    "malmquist": 0.9545625312922805
+    "crs": 0.17953100642319597,
+    "escala": 0.17953100642319594,
+    "interna": 0.9999999999999998,
+    "tgr": 1.0,
+    "malmquist": 0.9545625312922805,
+    "malmquist_global": 1.1420193569442803
   },
   {
     "subsetor": "Relojoeiro",
@@ -1237,10 +1909,16 @@
     "grupo": 1,
     "faturamento": 1275086390.0,
     "icms": 139405625.0,
+    "icms_modelo": 139405625.0,
     "capex": 316084419.18,
     "emprego": 2417,
     "dea": 1,
-    "malmquist": 0.6612656183901536
+    "crs": 0.11846373471391243,
+    "escala": 0.11846373471391217,
+    "interna": 1,
+    "tgr": 1.0,
+    "malmquist": 0.6612656183901536,
+    "malmquist_global": 1.0186664018532636
   },
   {
     "subsetor": "Termoplástico",
@@ -1248,10 +1926,16 @@
     "grupo": 2,
     "faturamento": 7653793039.07383,
     "icms": 383685746.8490563,
+    "icms_modelo": 383685746.8490563,
     "capex": 7180637376.995844,
     "emprego": 7983,
     "dea": 0.8589495118588625,
-    "malmquist": null
+    "crs": 0.14375741481984422,
+    "escala": 0.167364219706857,
+    "interna": 0.893874680155237,
+    "tgr": 0.960928339204877,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Termoplástico",
@@ -1259,10 +1943,16 @@
     "grupo": 2,
     "faturamento": 8830145477.209984,
     "icms": 452358031.5280669,
+    "icms_modelo": 452358031.5280669,
     "capex": 7175808386.17353,
     "emprego": 8140,
     "dea": 0.8029587286000048,
-    "malmquist": 0.7627096715683882
+    "crs": 0.10874750199961745,
+    "escala": 0.13543348882852757,
+    "interna": 0.8435095810244702,
+    "tgr": 0.951926032215052,
+    "malmquist": 0.7627096715683882,
+    "malmquist_global": 0.9170475507657276
   },
   {
     "subsetor": "Termoplástico",
@@ -1270,10 +1960,16 @@
     "grupo": 2,
     "faturamento": 11009350893.198786,
     "icms": 609913455.5041034,
+    "icms_modelo": 609913455.5041034,
     "capex": 7377826969.633961,
     "emprego": 8769,
     "dea": 0.6086096378881081,
-    "malmquist": 0.9976746986371892
+    "crs": 0.09801490734003296,
+    "escala": 0.16104724808523793,
+    "interna": 0.6086096378881084,
+    "tgr": 0.9999999999999994,
+    "malmquist": 0.9976746986371892,
+    "malmquist_global": 0.8681629249545861
   },
   {
     "subsetor": "Termoplástico",
@@ -1281,10 +1977,16 @@
     "grupo": 2,
     "faturamento": 16274889346.383804,
     "icms": 1062869729.4442568,
+    "icms_modelo": 1062869729.4442568,
     "capex": 8284020999.668183,
     "emprego": 11212,
     "dea": 0.6460483172205164,
-    "malmquist": 0.8651871890592838
+    "crs": 0.08441915826089112,
+    "escala": 0.1306700381545553,
+    "interna": 0.7097096484403953,
+    "tgr": 0.910299470551406,
+    "malmquist": 0.8651871890592838,
+    "malmquist_global": 0.828591009074747
   },
   {
     "subsetor": "Termoplástico",
@@ -1292,10 +1994,16 @@
     "grupo": 2,
     "faturamento": 15947551605.196035,
     "icms": 982095197.3090988,
+    "icms_modelo": 982095197.3090988,
     "capex": 9034665116.800772,
     "emprego": 12827,
     "dea": 0.6878487951177967,
-    "malmquist": 0.5869390231357373
+    "crs": 0.04810882592737256,
+    "escala": 0.06994099032932628,
+    "interna": 0.698220020684775,
+    "tgr": 0.9851461928049461,
+    "malmquist": 0.5869390231357373,
+    "malmquist_global": 1.1745696077681251
   },
   {
     "subsetor": "Termoplástico",
@@ -1303,10 +2011,16 @@
     "grupo": 2,
     "faturamento": 14512834361.0,
     "icms": 966253408.0,
+    "icms_modelo": 966253408.0,
     "capex": 9732737315.205,
     "emprego": 13792,
     "dea": 0.7523844045596679,
-    "malmquist": 1.4643534718799565
+    "crs": 0.0545691944673627,
+    "escala": 0.07252834340618644,
+    "interna": 0.7569274593684617,
+    "tgr": 0.9939980314459932,
+    "malmquist": 1.4643534718799565,
+    "malmquist_global": 1.0698528858228598
   },
   {
     "subsetor": "Têxtil",
@@ -1314,10 +2028,16 @@
     "grupo": 1,
     "faturamento": 129775438.25167926,
     "icms": 3347054.164371792,
+    "icms_modelo": 3347054.164371792,
     "capex": 6095997.178364877,
     "emprego": 375,
     "dea": 1.0,
-    "malmquist": null
+    "crs": 1.0,
+    "escala": 1.0,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Têxtil",
@@ -1325,10 +2045,16 @@
     "grupo": 1,
     "faturamento": 215839016.71818775,
     "icms": 5362972.2357207155,
+    "icms_modelo": 5362972.2357207155,
     "capex": 4507189.454639231,
     "emprego": 413,
     "dea": 1,
-    "malmquist": null
+    "crs": 1.0000000000000016,
+    "escala": 1.0,
+    "interna": 1,
+    "tgr": 0.9999999999999998,
+    "malmquist": null,
+    "malmquist_global": 1.144770602035973
   },
   {
     "subsetor": "Têxtil",
@@ -1336,10 +2062,16 @@
     "grupo": 1,
     "faturamento": 186941983.39865965,
     "icms": 4984675.8654076215,
+    "icms_modelo": 4984675.8654076215,
     "capex": 4360944.295109887,
     "emprego": 424,
     "dea": 1,
-    "malmquist": null
+    "crs": 0.9999999999999998,
+    "escala": 0.9999999999999996,
+    "interna": 1,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": 1.0521380073059776
   },
   {
     "subsetor": "Têxtil",
@@ -1347,10 +2079,16 @@
     "grupo": 1,
     "faturamento": 392448486.587294,
     "icms": 4998845.728862449,
+    "icms_modelo": 4998845.728862449,
     "capex": 9620353.21643543,
     "emprego": 462,
     "dea": 1.0,
-    "malmquist": null
+    "crs": 1.0000000000000002,
+    "escala": 1.0,
+    "interna": 1.0,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": 0.6583367468480389
   },
   {
     "subsetor": "Têxtil",
@@ -1358,10 +2096,16 @@
     "grupo": 1,
     "faturamento": 394812455.21048623,
     "icms": 4806541.74493495,
+    "icms_modelo": 4806541.74493495,
     "capex": 9145392.885883229,
     "emprego": 410,
     "dea": 1.0,
-    "malmquist": null
+    "crs": 1.0,
+    "escala": 1.0,
+    "interna": 0.9999999999999996,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": 0.9305744567521246
   },
   {
     "subsetor": "Têxtil",
@@ -1369,10 +2113,16 @@
     "grupo": 1,
     "faturamento": 319680651.0,
     "icms": 4207662.0,
+    "icms_modelo": 4207662.0,
     "capex": 5568111.315,
     "emprego": 270,
     "dea": 0.9999999999999998,
-    "malmquist": null
+    "crs": 0.7512209891443812,
+    "escala": 0.7512209891443814,
+    "interna": 0.9999999999999947,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": 0.9636095941304845
   },
   {
     "subsetor": "Vestuário e Calçados",
@@ -1380,10 +2130,16 @@
     "grupo": 1,
     "faturamento": 22153458.640918978,
     "icms": 1028494.151611464,
+    "icms_modelo": 1028494.151611464,
     "capex": 126688093.25245404,
     "emprego": 242,
     "dea": 0.3304362749480929,
-    "malmquist": null
+    "crs": 0.2969576248417174,
+    "escala": 0.8986834901475798,
+    "interna": 0.3304362749480929,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Vestuário e Calçados",
@@ -1391,10 +2147,16 @@
     "grupo": 1,
     "faturamento": 20787520.91026441,
     "icms": 796295.159300907,
+    "icms_modelo": 796295.159300907,
     "capex": 121388156.72050534,
     "emprego": 234,
     "dea": 0.2929462839372164,
-    "malmquist": 0.8358687230346417
+    "crs": 0.24927418980938895,
+    "escala": 0.8509211533907454,
+    "interna": 0.29294628393721667,
+    "tgr": 0.999999999999999,
+    "malmquist": 0.8358687230346417,
+    "malmquist_global": 1.050116411357376
   },
   {
     "subsetor": "Vestuário e Calçados",
@@ -1402,10 +2164,16 @@
     "grupo": 1,
     "faturamento": 34748878.62737145,
     "icms": 1161355.1043590368,
+    "icms_modelo": 1161355.1043590368,
     "capex": 115552644.45955132,
     "emprego": 265,
     "dea": 0.3288284328590125,
-    "malmquist": 1.217157970518193
+    "crs": 0.3053740032456003,
+    "escala": 0.9286727445997092,
+    "interna": 0.32882843285901253,
+    "tgr": 0.9999999999999998,
+    "malmquist": 1.217157970518193,
+    "malmquist_global": 1.0905377374342102
   },
   {
     "subsetor": "Vestuário e Calçados",
@@ -1413,10 +2181,16 @@
     "grupo": 1,
     "faturamento": 24446697.56309435,
     "icms": 864514.5783471579,
+    "icms_modelo": 864514.5783471579,
     "capex": 106627599.02452284,
     "emprego": 271,
     "dea": 0.34855759605423964,
-    "malmquist": 1.140226393464568
+    "crs": 0.34824334060589357,
+    "escala": 0.9990984117061182,
+    "interna": 0.34855759605424036,
+    "tgr": 0.9999999999999979,
+    "malmquist": 1.140226393464568,
+    "malmquist_global": 1.1621343728849995
   },
   {
     "subsetor": "Vestuário e Calçados",
@@ -1424,10 +2198,16 @@
     "grupo": 1,
     "faturamento": 37591163.90591344,
     "icms": 1633848.7233060617,
+    "icms_modelo": 1633848.7233060617,
     "capex": 24009231.951446,
     "emprego": 294,
     "dea": 0.8299929319419596,
-    "malmquist": null
+    "crs": 0.5897386281880944,
+    "escala": 0.7105345184184462,
+    "interna": 0.8299929319419596,
+    "tgr": 1.0,
+    "malmquist": null,
+    "malmquist_global": 1.9267688015677162
   },
   {
     "subsetor": "Vestuário e Calçados",
@@ -1435,10 +2215,16 @@
     "grupo": 1,
     "faturamento": 48539377.0,
     "icms": 2155721.0,
+    "icms_modelo": 2155721.0,
     "capex": 24008052.915,
     "emprego": 391,
     "dea": 0.9458833431271639,
-    "malmquist": 1.1321072250625892
+    "crs": 0.6735260104315084,
+    "escala": 0.7120603352679613,
+    "interna": 0.9458833431271639,
+    "tgr": 1.0,
+    "malmquist": 1.1321072250625892,
+    "malmquist_global": 1.0922682549908262
   },
   {
     "subsetor": "Ótico",
@@ -1446,10 +2232,16 @@
     "grupo": 2,
     "faturamento": 456877754.12039053,
     "icms": 45049776.85487764,
+    "icms_modelo": 45049776.85487764,
     "capex": 282838952.7900182,
     "emprego": 630,
     "dea": 0.39857327167813833,
-    "malmquist": null
+    "crs": 0.15565781574806908,
+    "escala": 0.3905375167097711,
+    "interna": 1.0,
+    "tgr": 0.39857327167813833,
+    "malmquist": null,
+    "malmquist_global": null
   },
   {
     "subsetor": "Ótico",
@@ -1457,10 +2249,16 @@
     "grupo": 2,
     "faturamento": 601737125.9877474,
     "icms": 59834633.64036074,
+    "icms_modelo": 59834633.64036074,
     "capex": 279014208.0052805,
     "emprego": 668,
     "dea": 0.3978248695370594,
-    "malmquist": 0.8714480057854231
+    "crs": 0.13288276499418272,
+    "escala": 0.3340232729764121,
+    "interna": 1.0,
+    "tgr": 0.3978248695370594,
+    "malmquist": 0.8714480057854231,
+    "malmquist_global": 0.8555962644408313
   },
   {
     "subsetor": "Ótico",
@@ -1468,10 +2266,16 @@
     "grupo": 2,
     "faturamento": 545214173.5529461,
     "icms": 56950298.08008176,
+    "icms_modelo": 56950298.08008176,
     "capex": 276964889.79588664,
     "emprego": 627,
     "dea": 0.4112468327658938,
-    "malmquist": 0.7595886970895597
+    "crs": 0.10322656700341612,
+    "escala": 0.2510087829957315,
+    "interna": 1.0,
+    "tgr": 0.4112468327658938,
+    "malmquist": 0.7595886970895597,
+    "malmquist_global": 0.9774691118553115
   },
   {
     "subsetor": "Ótico",
@@ -1479,10 +2283,16 @@
     "grupo": 2,
     "faturamento": 556349497.7342917,
     "icms": 59212594.0733178,
+    "icms_modelo": 59212594.0733178,
     "capex": 257283284.0141292,
     "emprego": 541,
     "dea": 0.3493803600795684,
-    "malmquist": 0.8325940121593324
+    "crs": 0.08571846769872965,
+    "escala": 0.2453442651418872,
+    "interna": 1.0,
+    "tgr": 0.3493803600795684,
+    "malmquist": 0.8325940121593324,
+    "malmquist_global": 0.8492484563022786
   },
   {
     "subsetor": "Ótico",
@@ -1490,10 +2300,16 @@
     "grupo": 2,
     "faturamento": 611570456.2050631,
     "icms": 80766657.62204562,
+    "icms_modelo": 80766657.62204562,
     "capex": 240894796.51663995,
     "emprego": 416,
     "dea": 0.37029753763594214,
-    "malmquist": 0.5001448090246069
+    "crs": 0.04557790201176072,
+    "escala": 0.123084539807474,
+    "interna": 1.0,
+    "tgr": 0.37029753763594214,
+    "malmquist": 0.5001448090246069,
+    "malmquist_global": 0.6406932833556216
   },
   {
     "subsetor": "Ótico",
@@ -1501,9 +2317,15 @@
     "grupo": 2,
     "faturamento": 639235464.0,
     "icms": 64780814.0,
+    "icms_modelo": 64780814.0,
     "capex": 232560137.07,
     "emprego": 367,
     "dea": 0.37133801903016017,
-    "malmquist": 0.573386932299838
+    "crs": 0.026410027677788175,
+    "escala": 0.07112125967269499,
+    "interna": 1.0,
+    "tgr": 0.37133801903016017,
+    "malmquist": 0.573386932299838,
+    "malmquist_global": 1.001888061409787
   }
 ]

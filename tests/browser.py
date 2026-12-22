@@ -2,7 +2,9 @@
 
 import sys
 from pathlib import Path
-from playwright.sync_api import sync_playwright, expect
+from urllib.parse import parse_qs, urlparse
+
+from playwright.sync_api import expect, sync_playwright
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chrome" if "--chrome" in sys.argv else None)
@@ -11,7 +13,7 @@ with sync_playwright() as pw:
             viewport={"width": width, "height": 920}, locale="pt-BR"
         )
         errors = []
-        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.on("pageerror", lambda e, failures=errors: failures.append(str(e)))
         page.goto(sys.argv[1])
         expect(page.locator("#value")).to_have_text("173,47 bi")
         expect(page.locator(".row")).to_have_count(23)
@@ -27,14 +29,29 @@ with sync_playwright() as pw:
         expect(page.locator("#metric")).to_have_value("dea")
         page.select_option("#sector", "")
         expect(page.locator(".dot:enabled")).to_have_count(137)
+        expect(page.locator("#metrics")).to_contain_text("0,138")
+        expect(page.locator("#sample")).to_contain_text("sem 2020")
+        page.locator("#pairGap").click()
+        expect(page.locator("#metrics")).to_contain_text("0,341")
+        page.select_option("#highlight", "Ótico")
+        expect(page.locator(".dot.related:enabled")).to_have_count(6)
+        expect(page.locator("#detail")).to_contain_text("TGR 0,383")
         page.locator("#means").click()
+        expect(page.locator(".dot.related:enabled")).to_have_count(1)
+        page.locator('.legend button[data-g="0"]').click()
         expect(page.locator(".dot:enabled")).to_have_count(23)
         page.locator(".dot.g0:enabled").first.click()
         expect(page.locator("#detail")).to_contain_text("Brinquedos")
         page.locator("#annual").click()
         expect(page.locator(".dot:enabled")).to_have_count(137)
-        expect(page.locator("#global tr")).to_have_count(6)
+        expect(page.locator("#global tr")).to_have_count(9)
         expect(page.locator("#global tr").last).to_contain_text("1,016")
+        expect(page.locator("#oldGrid .missing")).to_have_count(23)
+        expect(page.locator("#newGrid i")).to_have_count(114)
+        page.select_option("#period", "Capital intensivo")
+        expect(page.locator("#reading")).to_contain_text("perda de 1,9%")
+        page.select_option("#period", index=0)
+        expect(page.locator("#parts .m")).to_contain_text("1,153")
         page.locator("#series button").first.click()
         expect(page.locator(".row")).to_have_count(22)
         page.select_option("#sector", "Couros e Similares")
@@ -45,13 +62,72 @@ with sync_playwright() as pw:
         page.select_option("#metric", "emprego")
         page.select_option("#sector", "")
         expect(page.locator("#value")).to_have_text("112.555")
+        page.locator("#list summary").click()
         page.locator(".row").first.click()
         with page.expect_download() as dl:
             page.locator("#download").click()
         assert len(Path(dl.value.path()).read_text().splitlines()) == 7
-        for metric in ["icms", "dea", "capex", "malmquist", "faturamento"]:
+        for metric in [
+            "icms",
+            "dea",
+            "capex",
+            "malmquist",
+            "faturamento",
+            "tgr",
+            "interna",
+            "escala",
+            "crs",
+            "malmquist_global",
+        ]:
             page.select_option("#metric", metric)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.select_option("#sector", "")
+        expect(page.locator("#value")).to_have_text("1,037")
+        with page.expect_download() as dl:
+            page.locator("#download").click()
+        csv = Path(dl.value.path()).read_text(encoding="utf-8-sig").splitlines()
+        assert len(csv) == 138 and "malmquist_global" in csv[0]
+        page.select_option("#metric", "escala")
+        page.select_option("#sector", "Eletroeletrônico")
+        page.select_option("#year", "2020")
+        page.context.grant_permissions(["clipboard-read", "clipboard-write"])
+        page.locator("#copy").click()
+        expect(page.locator("#feedback")).to_have_text("Copiado")
+        url = page.evaluate("navigator.clipboard.readText()")
+        assert parse_qs(urlparse(url).query) == {
+            "ano": ["2020"],
+            "indicador": ["escala"],
+            "subsetor": ["Eletroeletrônico"],
+        }
+        page.goto(url)
+        expect(page.locator("#value")).to_have_text("—")
+        expect(page.locator(".row")).to_have_count(22)
+        expect(page.locator("#ranking")).to_be_visible()
+        page.locator("#fontes details").last.locator("summary").click()
+        page.locator("#cite").click()
+        expect(page.locator("#cite")).to_have_text("Copiado")
+        assert "GOMES, Vinícius" in page.evaluate("navigator.clipboard.readText()")
+        page.locator("nav .present").click()
+        expect(page.locator("#profile i")).to_have_count(23)
+        expect(page.locator("#prev")).to_be_disabled()
+        page.locator("#next").click()
+        expect(page.locator("#count")).to_have_text("02 / 08")
+        page.keyboard.press("Home")
+        for i in range(1, 9):
+            expect(page.locator("section:visible")).to_have_count(1)
+            expect(page.locator("section.active")).to_have_id(str(i))
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.keyboard.press("ArrowRight")
+        expect(page.locator("#next")).to_be_disabled()
+        page.keyboard.press("ArrowLeft")
+        expect(page.locator("section.active")).to_have_id("7")
+        page.reload()
+        expect(page.locator("section.active")).to_have_id("7")
+        with page.expect_download() as dl:
+            page.locator("nav a[download]").click()
+        assert Path(dl.value.path()).read_bytes().startswith(b"%PDF-")
+        page.locator("nav a").first.click()
+        expect(page.locator("#value")).to_have_text("173,47 bi")
         assert not errors, errors
         page.route("**/painel.json", lambda route: route.fulfill(status=503))
         page.reload()

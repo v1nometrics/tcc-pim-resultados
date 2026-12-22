@@ -13,24 +13,197 @@ const make = (tag, text = "") => {
   node.textContent = text;
   return node;
 };
+const measures = {
+  dea: "Eficiência técnica · VRS",
+  crs: "Retornos constantes · CRS",
+  escala: "Eficiência de escala",
+  interna: "Dentro do cluster",
+  tgr: "Razão de hiato · TGR",
+};
+function average(rows, key) {
+  const values = rows.map((r) => r[key]).filter(Number.isFinite);
+  return values.length
+    ? values.reduce((a, b) => a + b, 0) / values.length
+    : null;
+}
+function compareProfiles(profiles) {
+  const first = el("first"),
+    second = el("second");
+  for (const n of profiles
+    .map((p) => p.n)
+    .sort((a, b) => a.localeCompare(b, "pt-BR"))) {
+    for (const input of [first, second, el("highlight")])
+      input.add(new Option(n, n));
+  }
+  function show() {
+    const rows = [first, second].map((s) =>
+      data.filter((r) => r.subsetor === s.value),
+    );
+    const metrics = el("metrics");
+    metrics.replaceChildren();
+    for (const [key, label] of Object.entries(measures)) {
+      const row = make("div");
+      row.append(make("span", label));
+      for (const [i, sample] of rows.entries()) {
+        const value = average(sample, key);
+        const bar = make("div"),
+          line = make("i");
+        line.style.width = value * 100 + "%";
+        const text = fmt(value, 3);
+        bar.append(make("b", i === 0 ? "A" : "B"), line, make("span", text));
+        row.append(bar);
+      }
+      metrics.append(row);
+    }
+    const note = rows.map((rs) => {
+      const valid = rs.filter((r) => r.escala !== null).length;
+      return (
+        rs[0].subsetor +
+        " · " +
+        rs.length +
+        " anos" +
+        (valid !== rs.length ? " (CRS e escala em 5 anos, sem 2020)" : "") +
+        (rs[0].grupo === 0
+          ? " · único no cluster, eficiência interna fixada em 1"
+          : "")
+      );
+    });
+    el("sample").textContent =
+      "Médias de 2018 a 2023, de 0 a 1. " + [...new Set(note)].join(". ") + ".";
+  }
+  function pick(a, b) {
+    first.value = a;
+    second.value = b;
+    show();
+  }
+  first.onchange = second.onchange = show;
+  el("pairScale").onclick = () => pick("Eletroeletrônico", "Têxtil");
+  el("pairGap").onclick = () => pick("Duas Rodas", "Mineral Não Metálico");
+  pick("Eletroeletrônico", "Têxtil");
+  const intensive = profiles
+    .filter((r) => r.g === 2)
+    .map((p) => [
+      p.n,
+      average(
+        data.filter((r) => r.subsetor === p.n),
+        "tgr",
+      ),
+    ])
+    .sort((a, b) => b[1] - a[1]);
+  for (const [n, v] of intensive) {
+    const row = make("div"),
+      track = make("i"),
+      line = make("i");
+    line.style.width = v * 100 + "%";
+    track.append(line);
+    row.append(make("span", n), track, make("span", fmt(v, 3)));
+    el("gaps").append(row);
+  }
+}
+function decomposition(series) {
+  const picker = el("period");
+  for (const r of series)
+    picker.add(
+      new Option(
+        r.p === "total" ? "Média por transição · 2018–2023" : r.p,
+        r.p,
+      ),
+    );
+  picker.value = "total";
+  const terms = [
+    ["pec", "Eficiência pura"],
+    ["sc", "Escala"],
+    ["ec", "Eficiência relativa"],
+    ["bpc", "Melhor prática"],
+    ["m", "Produtividade"],
+  ];
+  function update() {
+    const r = series.find((s) => s.p === picker.value);
+    const box = el("parts");
+    box.replaceChildren();
+    for (const [key, label] of terms) {
+      const value = r[key],
+        row = make("div"),
+        track = make("i"),
+        bar = make("i");
+      row.className = key;
+      bar.style.left = 50 + 100 * Math.min(value - 1, 0) + "%";
+      bar.style.width = Math.abs(value - 1) * 100 + "%";
+      track.append(bar);
+      row.append(make("span", label), track, make("span", fmt(value, 3)));
+      box.append(row);
+    }
+    const comment = make(
+      "p",
+      "M = " + fmt(r.ec, 3) + " × " + fmt(r.bpc, 3) + " ≈ " + fmt(r.m, 3),
+    );
+    box.append(comment);
+    const change = (r.m - 1) * 100;
+    el("reading").textContent =
+      (r.p === "total" ? "Polo · 2018–2023" : r.p) +
+      " · " +
+      (change > 0 ? "ganho de " : "perda de ") +
+      fmt(Math.abs(change), 1) +
+      "%" +
+      (r.p.includes("–") ? " no intervalo." : " por transição, em média.");
+  }
+  picker.onchange = update;
+  update();
+  for (const id of ["oldGrid", "newGrid"]) {
+    const grid = el(id);
+    grid.setAttribute("aria-hidden", "true");
+    for (const r of data.filter((r) => r.malmquist_global !== null)) {
+      const tile = make("i");
+      if (id === "oldGrid" && r.malmquist === null) tile.className = "missing";
+      grid.append(tile);
+    }
+  }
+}
+async function copyText(text, feedback) {
+  try {
+    await navigator.clipboard.writeText(text);
+    feedback.textContent = "Copiado";
+  } catch {
+    feedback.textContent = text;
+    const range = document.createRange();
+    range.selectNodeContents(feedback);
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+  }
+}
+el("copy").onclick = () => {
+  const url = new URL(location.href);
+  url.search = new URLSearchParams({
+    indicador: metric.value,
+    ano: year.value,
+    subsetor: sector.value,
+  });
+  url.hash = "dados";
+  copyText(url.href, el("feedback"));
+};
+el("cite").onclick = () => copyText(el("citation").textContent, el("cite"));
+
 let data = [];
 function selected() {
   return data.filter((r) => !sector.value || sector.value === r.subsetor);
 }
 function render() {
+  el("feedback").textContent = "";
   const k = metric.value,
     y = +year.value,
     rows = selected(),
     name = metric.selectedOptions[0].text;
+  const productivity = ["malmquist", "malmquist_global"].includes(k);
   const cash = ["icms", "faturamento", "capex"].includes(k);
   const aggregate = (values) => {
     if (!values.length) return null;
-    if (k === "malmquist")
+    if (productivity)
       return Math.exp(
         values.reduce((s, v) => s + Math.log(v), 0) / values.length,
       );
     return (
-      values.reduce((s, v) => s + v, 0) / (k === "dea" ? values.length : 1)
+      values.reduce((s, v) => s + v, 0) /
+      (Object.hasOwn(measures, k) ? values.length : 1)
     );
   };
   const show = (v, short = false) => {
@@ -39,6 +212,7 @@ function render() {
       return short && k === "emprego" && v >= 10000
         ? fmt(v / 1000, 1) + "k"
         : fmt(v, k === "emprego" ? 0 : 3);
+    if (v < 1000) return fmt(v, 0);
     const scale =
       v >= 1e9 ? [1e9, "bi"] : v >= 1e6 ? [1e6, "mi"] : [1e3, "mil"];
     return fmt(v / scale[0], short ? 1 : 2) + " " + scale[1];
@@ -58,23 +232,26 @@ function render() {
     ? "R$ de 2023"
     : k === "emprego"
       ? "Pessoas ocupadas · média mensal"
-      : k === "dea"
-        ? "Escore DEA-VRS"
+      : measures[k]
+        ? measures[k]
         : "Índice de produtividade";
   el("change").textContent =
     cur.v === null
       ? "Sem observação ou estimativa"
-      : k === "malmquist"
+      : productivity
         ? fmt((cur.v - 1) * 100, 1) + "% de " + (y - 1) + " a " + y
         : prev?.v
           ? fmt((cur.v / prev.v - 1) * 100, 1) + "% em relação a " + (y - 1)
-          : "Primeiro ano disponível";
+          : prev
+            ? "Sem comparação com o ano anterior"
+            : "Primeiro ano disponível";
   el("series").replaceChildren();
   for (const { a, v } of series) {
     const b = make("button", show(v, true)),
       bar = make("i");
     b.setAttribute("aria-pressed", a === y);
     b.title = a + " · " + show(v);
+    b.setAttribute("aria-label", b.title);
     bar.style.height = (v ? Math.max(2, (140 * v) / max) : 0) + "px";
     b.append(bar, String(a));
     b.onclick = () => {
@@ -84,12 +261,11 @@ function render() {
     };
     el("series").append(b);
   }
-  const method =
-    k === "dea"
-      ? "Média aritmética dos escores anuais"
-      : k === "malmquist"
-        ? "Média geométrica dos índices em relação ao ano anterior"
-        : "Soma dos valores observados";
+  const method = Object.hasOwn(measures, k)
+    ? "Média aritmética dos escores anuais"
+    : productivity
+      ? "Média geométrica dos índices em relação ao ano anterior"
+      : "Soma dos valores observados";
   el("note").textContent =
     (sector.value ? "Série do subsetor selecionado" : method) +
     " · " +
@@ -99,10 +275,14 @@ function render() {
     " com valor em " +
     y +
     ". " +
-    (k === "malmquist"
-      ? "A cobertura varia por intervalo."
-      : k === "dea"
-        ? "A fronteira de referência muda a cada ano."
+    (productivity
+      ? k === "malmquist"
+        ? "Registro histórico com uma razão invertida. Para análise, selecione Malmquist global na lista de indicadores."
+        : "Fronteira global reestimada com os seis anos. Cada índice compara dois anos consecutivos."
+      : Object.hasOwn(measures, k)
+        ? ["crs", "escala"].includes(k)
+          ? "Eletroeletrônico não tem escore CRS arquivado em 2020."
+          : "A fronteira de referência muda a cada ano."
         : "Em 2018, Couros e Similares não operou.");
   el("title").textContent = name + " por subsetor · " + y;
   const ranking = data
@@ -164,12 +344,30 @@ async function start() {
     ))
       sector.add(new Option(n, n));
     for (const y of [...years].reverse()) year.add(new Option(y, y));
+    const params = new URLSearchParams(location.search);
+    for (const [input, key] of [
+      [metric, "indicador"],
+      [sector, "subsetor"],
+      [year, "ano"],
+    ]) {
+      if ([...input.options].some((o) => o.value === params.get(key)))
+        input.value = params.get(key);
+    }
+    if (params.has("indicador")) el("list").open = true;
     metric.onchange = sector.onchange = year.onchange = render;
     render();
     el("results").hidden = false;
     el("status").hidden = true;
     el("download").disabled = false;
+    if (location.hash && document.getElementById(location.hash.slice(1)))
+      document.getElementById(location.hash.slice(1)).scrollIntoView();
   } catch {
+    document.body.classList.add("failed");
+    document
+      .querySelectorAll(
+        "select, #copy, .presets button, #modes button, .legend button",
+      )
+      .forEach((n) => (n.disabled = true));
     el("status").textContent =
       "Não foi possível carregar os dados. Recarregue a página ou consulte os CSVs no repositório.";
   }
@@ -216,6 +414,8 @@ function research(extra) {
     };
     el("frontier").append(b);
   }
+  compareProfiles(profiles);
+  decomposition(extra.globalIndex);
   const points = extra.annual.map(([n, y, x, z]) => {
     const b = make("button");
     const profile = profiles.find((p) => p.n === n);
@@ -223,8 +423,50 @@ function research(extra) {
     el("plot").append(b);
     return { b, n, y, x, z };
   });
+  const picker = el("highlight");
+  const legend = [...document.querySelectorAll(".legend button")];
+  function describe(n, y) {
+    const rows = data.filter((r) => r.subsetor === n && (!y || r.ano === y));
+    const profile = [
+      "dependência fiscal atípica",
+      "diversificado",
+      "capital intensivo",
+    ][rows[0].grupo];
+    return [
+      n,
+      y || "média",
+      profile,
+      "VRS " + fmt(average(rows, "dea"), 3),
+      "TGR " + fmt(average(rows, "tgr"), 3),
+    ].join(" · ");
+  }
+  function filter(n = "", g = "") {
+    picker.value = n;
+    for (const b of legend) b.setAttribute("aria-pressed", b.dataset.g === g);
+    for (const p of points) {
+      const active = n
+        ? p.n === n
+        : g !== ""
+          ? p.b.classList.contains("g" + g)
+          : true;
+      p.b.classList.toggle("faint", !active);
+      p.b.classList.toggle("related", Boolean(n) && active);
+      p.b.tabIndex = active ? 0 : -1;
+    }
+    el("detail").textContent = n
+      ? describe(n)
+      : g !== ""
+        ? legend[+g].innerText
+        : "Selecione um ponto para identificar o subsetor.";
+  }
+  picker.onchange = () => filter(picker.value);
+  for (const b of legend)
+    b.onclick = () =>
+      filter("", b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.g);
   function mode(avg) {
     const seen = new Set();
+    const group = legend.find((b) => b.getAttribute("aria-pressed") === "true")
+      ?.dataset.g;
     el("annual").setAttribute("aria-pressed", !avg);
     el("means").setAttribute("aria-pressed", avg);
     el("detail").textContent =
@@ -238,14 +480,7 @@ function research(extra) {
       b.disabled = hide;
       b.classList.remove("related");
       b.classList.toggle("avg", avg);
-      const label =
-        n +
-        " · " +
-        (avg ? "média" : y) +
-        " · " +
-        ["dependência fiscal atípica", "diversificado", "capital intensivo"][
-          profiles.find((p) => p.n === n).g
-        ];
+      const label = describe(n, avg ? null : y);
       b.setAttribute("aria-label", label);
       b.onfocus =
         b.onmouseenter =
@@ -256,6 +491,7 @@ function research(extra) {
               point.b.classList.toggle("related", point.n === n);
           };
     }
+    filter(picker.value, group);
   }
   el("annual").onclick = () => mode(false);
   el("means").onclick = () => mode(true);
@@ -264,7 +500,7 @@ function research(extra) {
     const tr = make("tr");
     for (const cell of [
       r.p === "total" ? "Total" : r.p,
-      ...[r.ec, r.bpc, r.m].map((v) => fmt(v, 3)),
+      ...[r.pec, r.sc, r.ec, r.bpc, r.m].map((v) => fmt(v, 3)),
     ])
       tr.append(make("td", cell));
     el("global").append(tr);

@@ -3,40 +3,71 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Polo Industrial de Manaus · 2018–2023</title>
+    <title>
+      Eficiência no Polo Industrial de Manaus · Vinícius Torres Nóbrega Gomes
+    </title>
     <meta
       name="description"
-      content="Consulte faturamento, emprego, ICMS restituído, investimento e eficiência relativa de 23 subsetores do Polo Industrial de Manaus."
+      content="Compare escala, eficiência e produtividade em 23 subsetores do Polo Industrial de Manaus com dados de 2018 a 2023. Pesquisa de Vinícius Torres Nóbrega Gomes, UFPB."
     />
-    <link rel="icon" href="data:," />
+    <meta name="theme-color" content="#adbfcd" />
+    <meta
+      property="og:title"
+      content="Eficiência no Polo Industrial de Manaus"
+    />
+    <meta
+      property="og:description"
+      content="Por que um subsetor pode estar na fronteira técnica e distante da escala mais produtiva? Explore as 137 observações da pesquisa."
+    />
+    <meta
+      property="og:image"
+      content="https://v1nometrics.github.io/tcc-pim-resultados/painel-1340.png"
+    />
+    <meta property="og:locale" content="pt_BR" />
+    <link rel="icon" href="marca.svg" />
+    <link
+      rel="preload"
+      href="geist-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="style.css" />
     <script defer src="app.js"></script>
   </head>
   <body>
-    <div class="mist">
-      <nav>
-        <a href="https://v1torres.dev/pt-BR/lab/tcc-pim">v1 torres ↗</a
-        ><span>pesquisa / economia</span
-        ><a href="https://github.com/v1nometrics/tcc-pim-resultados"
-          >código e dados ↗</a
+    <a class="skip" href="#comparar">Pular para os resultados</a>
+    <div class="mist" id="inicio">
+      <nav aria-label="Pesquisa">
+        <a href="https://v1torres.dev/pt-BR/lab/tcc-pim"
+          ><img alt="" width="24" height="24" src="marca.svg" />v1 torres ↗</a
+        >
+        <span>pesquisa &nbsp; / &nbsp; economia regional e industrial</span>
+        <a href="apresentacao.html" class="present"
+          >Apresentar <span aria-hidden="true">▶</span></a
         >
       </nav>
       <header>
         <div class="intro">
-          <small>UFPB &nbsp; / &nbsp; 2018 — 2023</small>
+          <small
+            >UFPB &nbsp; / &nbsp; Ciências Econômicas &nbsp; / &nbsp;
+            2026</small
+          >
           <h1>Polo Industrial<br />de Manaus</h1>
           <p>
-            Quais subsetores convertem incentivos fiscais e investimento em
-            faturamento e emprego com maior eficiência?
+            Como os incentivos fiscais e o investimento se traduzem em
+            faturamento e emprego? De 2018 a 2023, seis dos 23 subsetores
+            atingiram a fronteira de eficiência nos seis anos.
           </p>
           <div class="credit">
-            Vinícius Torres Nóbrega Gomes<br />Orientação · Aléssio Tony
-            Cavalcanti de Almeida
+            Vinícius Torres Nóbrega Gomes<br />Orientação · Prof. Dr. Aléssio
+            Tony Cavalcanti de Almeida
           </div>
           <div class="index">
-            <a href="#dados">01 &nbsp; Explorar os dados ↓</a
-            ><a href="#clusters">02 &nbsp; Clusterização ↓</a
-            ><a href="#artigo">03 &nbsp; Do TCC ao artigo ↓</a>
+            <a href="#comparar">01 &nbsp; Eficiência</a
+            ><a href="#clusters">02 &nbsp; Perfis</a
+            ><a href="#artigo">03 &nbsp; Produtividade</a
+            ><a href="#dados">04 &nbsp; Dados</a>
           </div>
         </div>
         <figure>
@@ -60,8 +91,264 @@
       </header>
     </div>
     <main>
+      <section id="comparar">
+        <small>01 / Eficiência e escala</small>
+        <h2>Na fronteira, mas em que escala?</h2>
+        <div class="split">
+          <div>
+            <p class="pull">
+              De 2018 a 2023, o Eletroeletrônico concentrou 47,9% do faturamento
+              do polo. Sua eficiência técnica média foi de 100%. A de escala, de
+              13,8%.
+            </p>
+            <p>
+              A análise envoltória de dados (DEA) compara o faturamento e o
+              emprego de cada subsetor com dois insumos, o investimento e o ICMS
+              restituído. Em 68 das 137 observações, o subsetor atingiu a melhor
+              combinação observada para os recursos disponíveis.
+            </p>
+            <p>
+              Com retornos variáveis (VRS), a comparação admite diferenças de
+              porte. Com retornos constantes (CRS), ela pergunta o que seria
+              possível se a produção pudesse variar na mesma proporção que os
+              insumos.
+            </p>
+            <p class="hint">
+              A eficiência de escala é a razão entre os dois escores, CRS ÷ VRS,
+              calculada ano a ano. Um valor baixo não diz, por si só, se o
+              subsetor deve crescer ou encolher.
+            </p>
+          </div>
+          <div class="compare">
+            <div class="selectors">
+              <label>Subsetor A<select id="first"></select></label
+              ><label>Subsetor B<select id="second"></select></label>
+            </div>
+            <div id="metrics" aria-live="polite"></div>
+            <p class="hint" id="sample"></p>
+            <div class="presets" aria-label="Exemplos">
+              <button id="pairScale">Ver diferença de escala</button
+              ><button id="pairGap">Ver hiato tecnológico</button>
+            </div>
+          </div>
+        </div>
+        <div class="finding">
+          <h3>Onde foi maior a distância à fronteira em 2023?</h3>
+          <div>
+            <p>
+              Os menores escores do ano foram os de Couros e Similares (0,224),
+              Ótico (0,371) e Químico (0,479). O diagnóstico muda quando a
+              comparação fica restrita ao próprio perfil produtivo.
+            </p>
+            <p>
+              Couros e Similares manteve 0,224 dentro do seu cluster. O Ótico
+              chegou a 1. Para o primeiro, há exemplos de desempenho melhor
+              entre os próprios pares. Para o segundo, a distância aparece ao
+              ampliar a comparação para o polo inteiro.
+            </p>
+            <a href="?indicador=dea&amp;ano=2023#dados"
+              >Examinar os 23 escores de 2023 ↓</a
+            >
+          </div>
+        </div>
+        <p class="ref">
+          TCC · pp. 34 e 43–45 · tabela 7 &nbsp; / &nbsp; Artigo · tabela 3 e
+          anexo B
+        </p>
+      </section>
+      <section id="clusters">
+        <small>02 / Perfis produtivos</small>
+        <h2>Três perfis de produção</h2>
+        <div class="split">
+          <div>
+            <p>
+              O método k-means agrupou subsetores parecidos em três aspectos. O
+              primeiro foi o investimento por trabalhador. Os outros dois foram
+              a massa salarial por trabalhador e o ICMS restituído por real
+              faturado.
+            </p>
+            <p>
+              Os cinco critérios de seleção divergiram. O índice de silhueta,
+              que mede a separação entre grupos, favoreceu três clusters
+              (0,501). Brinquedos ficou sozinho pela exposição fiscal atípica.
+            </p>
+            <div class="legend">
+              <button data-g="0">
+                □ &nbsp; Dependência fiscal atípica <span>1</span></button
+              ><button data-g="1">● &nbsp; Diversificado <span>16</span></button
+              ><button data-g="2">
+                ○ &nbsp; Capital intensivo <span>6</span>
+              </button>
+            </div>
+            <p class="hint">
+              O modelo usa as 23 médias por subsetor. Os dois componentes
+              principais representam 91,5% da variância. Os 137 pontos anuais
+              mostram a dispersão em torno dessas médias. A escala vertical é
+              comprimida com arco-seno hiperbólico para acomodar os extremos.
+            </p>
+          </div>
+          <div>
+            <div id="modes">
+              <button aria-pressed="true" id="annual">137 observações</button
+              ><button aria-pressed="false" id="means">23 médias</button>
+            </div>
+            <div id="plot" aria-label="Projeção dos perfis produtivos"></div>
+            <label class="picker"
+              >Destacar subsetor<select id="highlight">
+                <option value="">Todos os subsetores</option>
+              </select></label
+            >
+            <div id="detail" aria-live="polite">
+              Selecione um ponto para identificar o subsetor.
+            </div>
+          </div>
+        </div>
+        <div class="gap">
+          <div>
+            <h3>O que a média do cluster esconde</h3>
+            <p>
+              Ótico e Mineral Não Metálico atingiram a fronteira do próprio
+              cluster em todos os anos. Quando a referência inclui o polo
+              inteiro, a distância aumenta.
+            </p>
+            <p>
+              A razão de hiato tecnológico (TGR) compara a eficiência diante do
+              polo com a eficiência dentro do cluster. Quanto mais perto de 1,
+              mais próximas estão as duas fronteiras.
+            </p>
+          </div>
+          <div>
+            <small>Capital intensivo · TGR médio de 2018 a 2023</small>
+            <div id="gaps"></div>
+          </div>
+        </div>
+        <p class="hint">
+          O artigo informa TGR médio de 0,990 no grupo diversificado e 0,720 no
+          intensivo em capital. Com apenas seis subsetores, a fronteira anual
+          deste último é sensível ao recorte. Ao reunir os anos, o artigo
+          encontra 0,784.
+        </p>
+        <p class="ref">
+          TCC · pp. 40–43 e 51 · figura 16 &nbsp; / &nbsp; Artigo · seções 5.2,
+          5.3 e 6
+        </p>
+      </section>
+      <section id="artigo">
+        <small>03 / Do TCC ao artigo</small>
+        <h2>A produtividade caiu ou cresceu?</h2>
+        <p class="lead">
+          Com fronteiras de anos vizinhos, o TCC encontrou queda. Ao medir todos
+          os anos contra uma única fronteira, o artigo encontrou um pequeno
+          avanço. Ao conferir o código original, encontramos também uma razão
+          invertida no cálculo da mudança tecnológica.
+        </p>
+        <div class="versions">
+          <div>
+            <small>TCC · cálculo histórico</small><strong>−16,6%</strong>
+            <div id="oldGrid" class="tiles"></div>
+            <p>91 de 114 transições · M = 0,834</p>
+            <p>
+              Para 23 pares de anos, o cálculo original ficou sem índice.
+              Diversos, Madeireiro e Têxtil ficaram fora da média em todos os
+              intervalos.
+            </p>
+          </div>
+          <div>
+            <small>Artigo · fronteira global</small><strong>+1,6%</strong>
+            <div id="newGrid" class="tiles"></div>
+            <p>114 de 114 transições · M = 1,016</p>
+            <p>
+              A fronteira global reúne as 137 observações. Isso permite comparar
+              cada subsetor com a mesma referência ao longo dos seis anos.
+            </p>
+          </div>
+        </div>
+        <p class="hint">
+          Cada marca representa uma transição anual. Marcas vazias indicam
+          índices ausentes. As taxas são médias geométricas por transição,
+          calculadas primeiro por subsetor. Não correspondem à variação
+          acumulada nos seis anos.
+        </p>
+        <div class="finding">
+          <h3>O que muda ao refazer a conta?</h3>
+          <div>
+            <p>
+              Nos mesmos 91 pares e com as mesmas distâncias do TCC, corrigir o
+              sentido de uma razão já muda o índice de 0,834 para
+              <strong>1,007</strong>. Por isso, a queda de 16,6% deve ser lida
+              como registro do cálculo original.
+            </p>
+            <p>
+              Aplicando a fronteira global só a esses pares, obtemos 0,978. Com
+              os 114 pares, o índice chega a <strong>1,016</strong>. A
+              comparação muda com a fórmula, a fronteira e a cobertura. Esses
+              passos não isolam o efeito de cada escolha.
+            </p>
+            <a
+              href="https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/verificacao/transicoes.md"
+              >Conferir fórmulas e resultados ↗</a
+            >
+          </div>
+        </div>
+        <div class="split breakdown">
+          <div>
+            <h3>O que moveu o índice global?</h3>
+            <p>
+              A melhor prática de cada ano se aproximou da fronteira global. Ao
+              mesmo tempo, os subsetores perderam posição em relação à melhor
+              prática do próprio ano.
+            </p>
+            <p>
+              Na média, a eficiência pura quase não mudou. A escala explica a
+              maior parte da perda de posição relativa. O índice global avançou
+              3,5% no grupo diversificado e recuou 1,9% no intensivo em capital.
+              Em Brinquedos, único integrante do perfil de dependência fiscal
+              atípica, a queda foi de 7,0%.
+            </p>
+            <label
+              >Intervalo ou perfil produtivo<select id="period"></select
+            ></label>
+          </div>
+          <div class="formula">
+            <p id="reading" aria-live="polite"></p>
+            <div id="parts" aria-live="polite"></div>
+            <p class="hint">
+              Abaixo de 1 há perda. Acima de 1 há ganho. Produtos de números
+              arredondados podem diferir do índice original.
+            </p>
+          </div>
+        </div>
+        <details class="rank">
+          <summary>Ver a tabela completa por intervalo e perfil</summary>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Período ou grupo</th>
+                  <th>PEC</th>
+                  <th>SC</th>
+                  <th>EC</th>
+                  <th>BPC</th>
+                  <th>M</th>
+                </tr>
+              </thead>
+              <tbody id="global"></tbody>
+            </table>
+          </div>
+          <p>
+            PEC mede a mudança de eficiência pura e SC a mudança de escala. O
+            produto das duas é EC, a mudança de eficiência relativa. Multiplicar
+            EC pelo deslocamento da melhor prática (BPC) dá o índice de
+            produtividade (M).
+          </p>
+        </details>
+        <p class="ref">
+          TCC · pp. 47–50 · tabelas 8 e 9 &nbsp; / &nbsp; Artigo · seção 5.4 ·
+          tabela 4 &nbsp; / &nbsp; Reprodução · etapas 10 e 12
+        </p>
+      </section>
       <section id="dados">
-        <small>01 / dados do TCC</small>
+        <small>04 / Dados por subsetor</small>
         <h2>Seis anos, 137 observações</h2>
         <p class="lead">
           Cada subsetor tem o mesmo peso na média da capa (81,8%). Quando cada
@@ -76,7 +363,12 @@
               <option value="icms">ICMS restituído</option>
               <option value="capex">Investimento (CAPEX)</option>
               <option value="dea">Eficiência DEA-VRS</option>
-              <option value="malmquist">Malmquist · TCC</option>
+              <option value="escala">Eficiência de escala</option>
+              <option value="crs">DEA · retornos constantes</option>
+              <option value="tgr">Razão de hiato (TGR)</option>
+              <option value="interna">DEA · dentro do cluster</option>
+              <option value="malmquist_global">Malmquist · global</option>
+              <option value="malmquist">Malmquist · TCC original</option>
             </select></label
           >
           <label
@@ -98,125 +390,214 @@
             <div id="series" aria-label="Série anual"></div>
           </div>
           <p id="note"></p>
-          <div class="heading">
-            <h2 id="title"></h2>
-            <span id="coverage"></span>
+          <details class="rank" id="list">
+            <summary>Comparar todos os subsetores</summary>
+            <div class="heading">
+              <h2 id="title"></h2>
+              <span id="coverage"></span>
+            </div>
+            <div id="ranking"></div>
+          </details>
+          <div class="share">
+            <button id="copy">Copiar link desta seleção ↗</button
+            ><span id="feedback" role="status"></span>
           </div>
-          <div id="ranking"></div>
         </section>
       </section>
-      <section id="clusters">
-        <small>02 / perfis produtivos</small>
-        <h2>Clusterização por k-means</h2>
+      <section id="leitura">
+        <small>Conclusões / Política industrial</small>
+        <h2>Uma meta para todo o polo?</h2>
         <div class="split">
+          <p class="pull">
+            As diferenças entre subsetores sugerem que as contrapartidas dos
+            incentivos precisam levar em conta o perfil produtivo.
+          </p>
           <div>
             <p>
-              O k-means é um modelo de aprendizado de máquina não
-              supervisionado. A clusterização usou três razões calculadas por
-              subsetor. Entraram no modelo o investimento por trabalhador, a
-              massa salarial por trabalhador e o ICMS restituído por real
-              faturado.
+              No Eletroeletrônico e em Duas Rodas, a distância entre os escores
+              sugere investigar porte e gargalos de fornecedores. Em Ótico,
+              Químico e Mineral Não Metálico, vale examinar o acesso à
+              tecnologia e aos processos dos demais subsetores.
             </p>
             <p>
-              Os cinco critérios de seleção divergiram. A silhueta desempatou a
-              escolha de três clusters. Brinquedos ficou sozinho pela exposição
-              fiscal atípica.
+              A pesquisa compara desempenhos observados. Sem um cenário
+              equivalente sem incentivo, ela não estima quantos empregos a
+              política criou, nem quanto se arrecadaria se fosse retirada.
             </p>
-            <div class="legend">
-              □ &nbsp; Dependência fiscal atípica · 1<br />● &nbsp;
-              Diversificado · 16<br />○ &nbsp; Capital intensivo · 6
-            </div>
-            <p class="hint">
-              A projeção em dois componentes principais simplifica as três
-              variáveis. A escala vertical é comprimida com arco-seno
-              hiperbólico para acomodar os extremos.
-            </p>
-          </div>
-          <div>
-            <div id="modes">
-              <button aria-pressed="true" id="annual">137 observações</button
-              ><button aria-pressed="false" id="means">23 médias</button>
-            </div>
-            <div id="plot" aria-label="Projeção dos perfis produtivos"></div>
-            <div id="detail" aria-live="polite">
-              Selecione um ponto para identificar o subsetor.
-            </div>
           </div>
         </div>
+        <p class="ref">
+          TCC · conclusão, pp. 59–61 &nbsp; / &nbsp; Artigo · discussão e
+          recomendações, seções 6 e 7
+        </p>
       </section>
-      <section id="artigo">
-        <small>03 / do TCC ao artigo</small>
-        <h2>Quando a fronteira muda</h2>
-        <div class="split">
-          <div>
-            <p>
-              No TCC, as fronteiras de anos adjacentes permitiram calcular 91
-              das 114 transições. A média geométrica dos índices médios por
-              subsetor foi 0,834.
-            </p>
-            <p>
-              O artigo reuniu todos os anos em uma fronteira global. Com as 114
-              transições, a produtividade cresceu 1,6% por transição. Mudaram a
-              referência e a cobertura da amostra.
-            </p>
-            <p>
-              O artigo também retirou a regressão de segundo estágio. Os
-              regressores compartilhavam componentes com as variáveis da própria
-              fronteira.
-            </p>
-            <a href="https://v1torres.dev/pt-BR/lab/tcc-pim"
-              >Ler o estudo completo ↗</a
+      <section id="fontes">
+        <small>Fontes e documentação</small>
+        <h2>Como conferir a pesquisa</h2>
+        <details>
+          <summary>Qual valor do incentivo entra na análise?</summary>
+          <p>
+            Em 2023, o artigo identificou R$ 20,66 bilhões em gastos tributários
+            federais explicitamente ligados à Zona Franca e R$ 13,62 bilhões em
+            ICMS restituído ao polo. A soma de R$ 34,28 bilhões é um piso de
+            benefícios identificáveis. Os dois componentes têm abrangências
+            distintas.
+          </p>
+          <p>
+            O único insumo fiscal da DEA é o ICMS restituído por subsetor. Os R$
+            13,24 bilhões da base de 2023 vêm da série anterior à revisão da
+            SUFRAMA de agosto de 2026, preservada nas estimações. A parcela
+            federal não entra no modelo.
+          </p>
+          <p>
+            Para Madeireiro em 2023, a série registra ICMS zero. A rotina
+            original usa R$ 1 apenas no modelo para manter o insumo positivo. O
+            CSV distingue o valor observado (<code>icms</code>) do usado na
+            estimação (<code>icms_modelo</code>).
+          </p>
+          <p class="ref">
+            TCC · p. 34 &nbsp; / &nbsp; Artigo · tabela 1 e nota de fonte
+          </p>
+        </details>
+        <details>
+          <summary>Os três grupos são estáveis?</summary>
+          <p>
+            O agrupamento depende das variáveis escolhidas. Ao retirar a razão
+            entre ICMS e faturamento, o artigo encontrou outra composição.
+            Ótico, Químico e Mineral Não Metálico deixaram de formar um trio no
+            mesmo grupo. Os perfis ajudam a organizar a comparação, mas as
+            fronteiras entre eles são incertas.
+          </p>
+          <p>
+            Para Isqueiros, Canetas e Barbeadores, usamos o TGR de 0,962
+            calculado na base anual e confirmado na p. 51 do TCC e no anexo B do
+            artigo. A tabela 7 do TCC registra 0,985. A média direta dos 36
+            valores de TGR do grupo intensivo é 0,7194, arredondada a 0,72 nos
+            textos.
+          </p>
+          <p class="ref">
+            TCC · pp. 40–45 e 51 &nbsp; / &nbsp; Artigo · seção 6 e anexo B
+          </p>
+        </details>
+        <details>
+          <summary>O que aconteceu com a hipótese sobre automação?</summary>
+          <p>
+            O TCC investigou se mais investimento por trabalhador estaria
+            associado a ganhos relativos de faturamento e perdas de emprego. Nas
+            regressões separadas, os coeficientes foram negativos nos dois casos
+            (−0,127 e −0,180). A hipótese de sinais opostos não se confirmou.
+          </p>
+          <p>
+            Esses coeficientes descrevem associações com escores de eficiência.
+            Não medem postos de trabalho eliminados pela automação.
+          </p>
+          <p class="ref">TCC · pp. 14 e 53–54 · tabelas 11 e 12</p>
+        </details>
+        <details>
+          <summary>Por que a regressão saiu do artigo?</summary>
+          <p>
+            O TCC estimou uma regressão truncada com 2.000 replicações de
+            bootstrap. Parte dos regressores reutiliza componentes dos insumos e
+            produtos da DEA. Essa dependência compromete a hipótese de
+            separabilidade necessária à interpretação do segundo estágio.
+          </p>
+          <p>
+            Uma nova execução manteve os sinais e as classificações de
+            significância, mas alterou as magnitudes e os intervalos. A
+            <a
+              href="https://github.com/v1nometrics/tcc-pim-resultados/tree/projeto-dedicado-tcc/verificacao"
+              >comparação com a tabela original</a
             >
-          </div>
-          <div>
-            <div class="pair">
-              <b>Malmquist global</b><span>artigo · 114/114</span>
-            </div>
-            <table>
-              <thead>
-                <tr>
-                  <th>Período</th>
-                  <th>EC</th>
-                  <th>BPC</th>
-                  <th>M</th>
-                </tr>
-              </thead>
-              <tbody id="global"></tbody>
-            </table>
-            <p class="hint">
-              EC mede a mudança de eficiência e BPC o deslocamento da melhor
-              prática. O produto dos dois dá o índice M. Valores arredondados.
-              Acima de 1 há ganho de produtividade.
-            </p>
-          </div>
+            documenta a diferença.
+          </p>
+          <p class="ref">TCC · pp. 52–54 &nbsp; / &nbsp; Artigo · seção 6</p>
+        </details>
+        <details>
+          <summary>Como interpretar os dados</summary>
+          <p>
+            O painel reúne 137 observações de 23 subsetores. Couros e Similares
+            não operou em 2018. Bens de Informática está agregado a
+            Eletroeletrônico. Os valores monetários estão em reais de 2023 e o
+            emprego corresponde à média mensal de pessoas ocupadas.
+          </p>
+          <p>
+            A DEA compara cada subsetor à fronteira anual, com retornos
+            variáveis de escala e orientação a produtos. Os insumos são ICMS
+            restituído e CAPEX. Os produtos são faturamento e emprego. Um escore
+            1 indica posição na fronteira observada.
+          </p>
+          <p>
+            Na seção 04, o índice de Malmquist do TCC compara anos consecutivos.
+            A série original conserva a razão invertida e tem 91 estimativas.
+            Para analisar a produtividade, use o Malmquist global, reestimado
+            para os 114 pares. Nos dois casos, o ano indica o fim do intervalo.
+            Traços indicam ausência de estimativa ou de observação.
+          </p>
+          <p>
+            O ICMS restituído representa a dimensão estadual do incentivo. Os
+            resultados são descritivos e não identificam o efeito causal da
+            política fiscal.
+          </p>
+        </details>
+        <details>
+          <summary>Como reproduzir o índice global?</summary>
+          <p>
+            A
+            <a
+              href="https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/scripts/12_malmquist_global.py"
+              >etapa 12</a
+            >
+            reestima a fronteira global e as fronteiras anuais pelo método de
+            programação linear. Os cálculos usam a base processada e mantêm os
+            valores originais do TCC em separado.
+          </p>
+          <p>
+            O cálculo histórico do TCC restringia o fator de expansão a pelo
+            menos 1 até nas comparações entre anos. Essa escolha e a escala
+            numérica dos insumos afetam a disponibilidade dos índices. As 23
+            lacunas são da implementação original.
+          </p>
+          <p>
+            <a href="malmquist-global.csv" download
+              >Baixar as 114 transições e seus componentes (CSV) ↓</a
+            >
+          </p>
+          <p>
+            Na coluna <code>grupo</code> deste arquivo, os códigos 1, 2 e 3 do
+            artigo correspondem a 0, 1 e 2 do TCC. O CSV da seção 04 conserva a
+            numeração do TCC e distingue os índices
+            <code>malmquist</code> (original) e
+            <code>malmquist_global</code> (reestimado).
+          </p>
+        </details>
+        <details>
+          <summary>Como citar e localizar os resultados</summary>
+          <p id="citation">
+            GOMES, Vinícius Torres Nóbrega.
+            <em
+              >Eficiência de conversão de incentivos fiscais no Polo Industrial
+              de Manaus (2018–2023): evidências setoriais.</em
+            >
+            2026. Trabalho de Conclusão de Curso (Bacharelado em Ciências
+            Econômicas) — Universidade Federal da Paraíba, João Pessoa, 2026.
+          </p>
+          <button id="cite">Copiar referência</button>
+          <p>
+            Os números de página seguem a numeração impressa do TCC. As
+            referências ao artigo indicam a revisão metodológica posterior.
+            <a href="https://v1torres.dev/pt-BR/lab/tcc-pim"
+              >Leia a análise no portfólio ↗</a
+            >
+          </p>
+        </details>
+        <div class="links">
+          <a href="apresentacao.html">Apresentar a pesquisa ↗</a
+          ><a href="pesquisa-pim.pdf" download>Baixar síntese em PDF ↓</a
+          ><a href="https://github.com/v1nometrics/tcc-pim-resultados"
+            >Código e reprodução ↗</a
+          ><a href="#inicio">Voltar ao início ↑</a>
         </div>
       </section>
-      <details open>
-        <summary>Como interpretar os dados</summary>
-        <p>
-          O painel reúne 137 observações de 23 subsetores. Couros e Similares
-          não operou em 2018. Bens de Informática está agregado a
-          Eletroeletrônico. Os valores monetários estão em reais de 2023 e o
-          emprego corresponde à média mensal de pessoas ocupadas.
-        </p>
-        <p>
-          A DEA compara cada subsetor à fronteira anual, com retornos variáveis
-          de escala e orientação a produtos. Os insumos são ICMS restituído e
-          CAPEX. Os produtos são faturamento e emprego. Um escore 1 indica
-          posição na fronteira observada.
-        </p>
-        <p>
-          Na seção 01, o índice de Malmquist do TCC compara anos consecutivos.
-          Valores acima de 1 indicam ganho de produtividade. Há 91 estimativas
-          em 114 transições possíveis no painel. Traços indicam ausência de
-          estimativa ou de observação.
-        </p>
-        <p>
-          O ICMS restituído representa a dimensão estadual do incentivo. Os
-          resultados são descritivos e não identificam o efeito causal da
-          política fiscal.
-        </p>
-      </details>
       <footer>
         Fontes · SUFRAMA, IBGE e Banco Central do Brasil
         <a

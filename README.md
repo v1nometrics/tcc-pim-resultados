@@ -1,20 +1,26 @@
-# Eficiência relativa no Polo Industrial de Manaus
+# Incentivos fiscais no Polo Industrial de Manaus
 
-**Como os subsetores industriais da Zona Franca de Manaus combinam investimento e incentivos estaduais para gerar faturamento e emprego?**
+**O Eletroeletrônico concentrou 47,9% do faturamento do polo e atingiu a fronteira técnica nos seis anos da pesquisa. Por que sua eficiência média de escala foi de apenas 13,8%?**
 
-Este repositório reúne dados, código e materiais do trabalho de conclusão de curso de **Vinícius Torres Nóbrega Gomes**, em Ciências Econômicas na Universidade Federal da Paraíba, sob orientação do Prof. Dr. Aléssio Tony Cavalcanti de Almeida.
+[Explorar os resultados](https://v1nometrics.github.io/tcc-pim-resultados/) · [Apresentar em tela cheia](https://v1nometrics.github.io/tcc-pim-resultados/apresentacao.html) · [Baixar a síntese em PDF](https://v1nometrics.github.io/tcc-pim-resultados/pesquisa-pim.pdf) · [Reproduzir os cálculos](#reprodução)
 
-[Explorar o painel interativo](https://v1nometrics.github.io/tcc-pim-resultados/) · [Ler a metodologia](TCC%20ESCRITO%20%28PDF%29/DOCX%29/METODOLOGIA_ZFM_TCC1.pdf) · [Consultar o acervo](ACERVO.md) · [Reproduzir os cálculos](#reprodução)
+[![Painel do Polo Industrial de Manaus com a eficiência média dos 23 subsetores](docs/painel-1340.png)](https://v1nometrics.github.io/tcc-pim-resultados/)
 
-[![Painel do Polo Industrial de Manaus com os escores de eficiência dos 23 subsetores](docs/painel-1340.png)](https://v1nometrics.github.io/tcc-pim-resultados/)
+TCC de **Vinícius Torres Nóbrega Gomes** em Ciências Econômicas, Universidade Federal da Paraíba, 2026. Orientação do Prof. Dr. Aléssio Tony Cavalcanti de Almeida. A pesquisa compara o faturamento e o emprego gerados com o investimento e o ICMS restituído a cada subsetor entre 2018 e 2023.
 
-A capa mostra a eficiência média de cada subsetor. Selecione uma linha para abrir a série anual e alterne entre as 137 observações e as 23 médias na visualização dos clusters.
+## Três caminhos para ler a pesquisa
+
+- [Compare o Eletroeletrônico com o Têxtil](https://v1nometrics.github.io/tcc-pim-resultados/#comparar). Ambos atingem eficiência técnica de 1 com retornos variáveis. A eficiência média de escala do Têxtil chega a 0,959, ante 0,138 do Eletroeletrônico. Para este último, há cinco anos com escore de escala no acervo, pois falta o de 2020.
+- [Explore os três perfis produtivos](https://v1nometrics.github.io/tcc-pim-resultados/#clusters). Ótico e Mineral Não Metálico atingem a fronteira do grupo em todos os anos. Diante do polo, seus escores médios são 0,383 e 0,341.
+- [Acompanhe a produtividade](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=malmquist_global&ano=2023#dados). Selecione um dos 23 subsetores, altere o ano, copie o link da seleção ou baixe a série completa.
 
 ## Do TCC ao artigo
 
-O [estudo no portfólio](https://v1torres.dev/pt-BR/lab/tcc-pim) apresenta a revisão metodológica. No TCC, o Malmquist com fronteiras contemporâneas cobriu 91 das 114 transições (M = 0,834, média geométrica das médias geométricas por subsetor). Com a fronteira global, o artigo recuperou as 114 transições (M = 1,016). A regressão de segundo estágio pertence ao TCC e foi retirada do artigo.
+**O índice global reproduzido é 1,016, um ganho médio de 1,6% por transição.** A [etapa 12](scripts/12_malmquist_global.py) reestima as fronteiras a partir dos insumos e produtos. Os 45 valores da tabela 4 do artigo coincidem a três casas decimais. Os [114 pares anuais](docs/malmquist-global.csv) incluem os componentes da produtividade.
 
-O [arquivo complementar](docs/pesquisa.json) preserva as coordenadas da projeção e os índices agregados do artigo publicados no portfólio (v1dev, revisão `ae1ea6a`, arquivos `pim-obs.json` e `pim-dea.json`). O CSV exportado pelo painel continua vinculado ao TCC. Os scripts deste repositório não reestimam a fronteira global.
+O TCC registrou 0,834 em 91 pares. A [auditoria das transições](verificacao/transicoes.md) encontrou uma razão invertida no cálculo da mudança tecnológica da etapa 10. Corrigindo só essa razão, o índice já passa a 1,007. Com a fronteira global nos mesmos pares, resulta em 0,978. A diferença entre o TCC e o artigo envolve fórmula, fronteira e cobertura. O código e os valores históricos continuam disponíveis para conferência.
+
+O [estudo no portfólio](https://v1torres.dev/pt-BR/lab/tcc-pim) apresenta a evolução da pesquisa. O [arquivo complementar](docs/pesquisa.json) preserva as coordenadas da projeção e os índices por período do portfólio (v1dev, revisão `ae1ea6a`, arquivos `pim-obs.json` e `pim-dea.json`). Acrescentamos as médias dos três grupos calculadas pela etapa 12. O [guia de consulta](PESQUISA.md) identifica as versões, divergências e fontes para cada medida.
 
 ## O que os dados mostram
 
@@ -40,7 +46,7 @@ A amostra tem **137 observações de 23 subsetores**. Couros e Similares não op
 | K-means | Os cinco critérios divergiram. A silhueta selecionou três grupos, com 1, 16 e 6 subsetores. Brinquedos ficou isolado. | [Validação](outputs/tables/tab_kmeans_validation.csv) · [Grupos](data/processed/subsetor_cluster_map.csv) |
 | DEA-VRS | A fronteira anual compara faturamento e emprego dados o CAPEX e o ICMS restituído. A média simples dos 137 escores foi 0,821. | [Escores](data/processed/dea_scores.csv) · [Fronteira](outputs/figures/fig_frontier_scatter.png) |
 | Metafronteira | O grupo unitário recebe eficiência de grupo igual a 1 por convenção do código. Não há comparação interna nesse grupo. | [Razão de hiato tecnológico](outputs/tables/tab_metafrontier_tgr.csv) |
-| Malmquist | Há 91 estimativas em 114 pares de anos consecutivos. A composição varia por período. Valores ausentes ficam fora da média geométrica. | [Índices e componentes](data/processed/malmquist_results.csv) |
+| Malmquist original | O índice da etapa 10 preserva a razão invertida. Para análise, consulte a [reestimativa global](docs/malmquist-global.csv) e a [auditoria](verificacao/transicoes.md). | [Índices e componentes](data/processed/malmquist_results.csv) |
 | Segundo estágio | Regressão truncada com 2.000 replicações de bootstrap. Os coeficientes representam associações condicionais. | [Estimativas e intervalos](outputs/tables/tab_simar_wilson.csv) |
 
 A [classificação ambiental](outputs/tables/tabela_anexo_classificacao_ambiental.md) complementa a análise. A classificação por atividade não mede diretamente emissões ou impactos de cada estabelecimento.
@@ -58,7 +64,7 @@ python3 -m unittest discover -s tests -v
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Abra [localhost](http://127.0.0.1:8000/). O botão **Baixar CSV** exporta os seis indicadores para todos os anos do subsetor escolhido. Sem filtro, exporta as 137 linhas. O arquivo usa ponto e vírgula e vírgula decimal.
+Abra [localhost](http://127.0.0.1:8000/). O botão **Baixar CSV** exporta os 11 indicadores e o ICMS do modelo para todos os anos do subsetor escolhido. Sem filtro, exporta as 137 linhas. O arquivo usa ponto e vírgula e vírgula decimal. Na exportação, `malmquist` corresponde ao cálculo histórico e `malmquist_global` à etapa 12.
 
 Para recalcular a partir dos insumos arquivados, instale [uv](https://docs.astral.sh/uv/) e execute em outro terminal.
 
@@ -66,6 +72,9 @@ Para recalcular a partir dos insumos arquivados, instale [uv](https://docs.astra
 uv venv --python 3.13
 uv pip install -r requirements.txt
 .venv/bin/python scripts/reproduzir.py .repro/rapida --rapido
+.venv/bin/python scripts/12_malmquist_global.py .repro/global --dados .repro/rapida/data/processed
+.venv/bin/python scripts/auditar_transicoes.py .repro/auditoria --check
+.venv/bin/python -m unittest discover -s tests -v
 .venv/bin/python scripts/reproduzir.py .repro/completa
 ```
 
@@ -73,8 +82,19 @@ Cada execução exige uma pasta nova. O modo rápido executa as etapas 06 a 10. 
 
 A reprodução começa nos [extratos arquivados](data/raw/), sem consultar APIs. As taxas anuais de câmbio foram recuperadas pela razão entre CAPEX em reais e em dólares no painel original. A execução direta da etapa 06 consulta o Banco Central e pode produzir diferenças. Os scripts 00 a 04 documentam a exploração e a coleta. As planilhas originais e os relatórios estão em [DADOS](DADOS/).
 
+### Verificar o site e gerar o PDF
+
+Com o servidor local acima ativo, execute os comandos a seguir. A apresentação em HTML e o PDF compartilham texto e gráficos. A impressão usa as fontes locais e o formato 16∶9.
+
+```sh
+uv pip install playwright
+.venv/bin/playwright install chromium
+.venv/bin/python tests/browser.py http://127.0.0.1:8000/
+.venv/bin/python scripts/exportar_pdf.py
+```
+
 ## Pesquisa e continuidade com IA
 
-O [guia de consulta](PESQUISA.md) indica quais arquivos abrir para conferir um resultado, localizar uma referência ou retomar a redação. O [documento mestre](DOCUMENTO_MESTRE_TCC.md) contém registros de versões e decisões de trabalho. Consulte a metodologia e as tabelas correspondentes antes de citar uma conclusão.
+O [guia de consulta](PESQUISA.md) indica quais arquivos abrir para conferir um resultado, localizar uma referência ou retomar a redação. O [índice do acervo](ACERVO.md) associa as obras aos textos pesquisáveis. O [documento mestre](DOCUMENTO_MESTRE_TCC.md) contém registros de versões e decisões de trabalho. Consulte a metodologia e as tabelas correspondentes antes de citar uma conclusão.
 
 Os textos e referências de terceiros mantêm sua autoria original. A presença de uma obra no acervo não concede licença para redistribuição.

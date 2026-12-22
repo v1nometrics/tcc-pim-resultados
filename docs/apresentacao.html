@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Incentivos fiscais no Polo Industrial de Manaus · Vinícius Torres Nóbrega
+      Gomes
+    </title>
+    <meta
+      name="description"
+      content="Uma síntese visual do TCC sobre eficiência de conversão de incentivos fiscais no Polo Industrial de Manaus, de 2018 a 2023, e da revisão do índice de produtividade."
+    />
+    <link rel="icon" href="marca.svg" />
+    <link rel="stylesheet" href="apresentacao.css" />
+    <script defer src="apresentacao.js"></script>
+  </head>
+  <body>
+    <nav aria-label="Apresentação">
+      <a href="./">← Painel</a>
+      <a href="pesquisa-pim.pdf" download>PDF ↓</a>
+      <button id="full" hidden>Tela cheia</button>
+      <button id="prev" aria-label="Anterior">←</button>
+      <output id="count" aria-live="polite"></output>
+      <button id="next" aria-label="Próximo">→</button>
+    </nav>
+    <main>
+      <section class="blue" id="1">
+        <header>
+          <span>UFPB &nbsp; / &nbsp; Ciências Econômicas</span
+          ><span>2018 — 2023</span>
+        </header>
+        <article>
+          <div>
+            <h1>Polo Industrial<br />de Manaus</h1>
+            <p>
+              Como os subsetores convertem investimento e ICMS restituído em
+              faturamento e emprego?
+            </p>
+          </div>
+          <figure class="ink cover">
+            <figcaption>Na fronteira técnica em todos os anos</figcaption>
+            <strong>6 <em>/ 23</em></strong>
+            <div id="profile" aria-hidden="true"></div>
+            <small>Eficiência média por subsetor · DEA–VRS</small>
+          </figure>
+        </article>
+        <footer>
+          <span
+            >Vinícius Torres Nóbrega Gomes<br />Orientação · Prof. Dr. Aléssio
+            Tony Cavalcanti de Almeida</span
+          ><span>João Pessoa &nbsp; / &nbsp; 2026</span>
+        </footer>
+      </section>
+      <section id="2">
+        <header>
+          <span>01 &nbsp; / &nbsp; A pergunta</span
+          ><span>Desenho da pesquisa</span>
+        </header>
+        <article>
+          <div>
+            <h2>O que entra<br />na conta?</h2>
+            <p>
+              A cada ano, a análise envoltória de dados (DEA) compara o que os
+              subsetores produziram com os recursos de que dispunham.
+            </p>
+            <p class="aside">
+              A fronteira reúne os melhores resultados observados para
+              diferentes combinações de insumos. Atingi-la corresponde a um
+              escore de 1.
+            </p>
+          </div>
+          <figure class="ledger">
+            <figcaption>
+              Polo Industrial de Manaus &nbsp; / &nbsp; 2023
+            </figcaption>
+            <h3>Insumos</h3>
+            <div>Investimento <b>R$ 49,45 bi</b></div>
+            <div>ICMS restituído <b>R$ 13,24 bi</b></div>
+            <h3>Produtos</h3>
+            <div>Faturamento <b>R$ 173,47 bi</b></div>
+            <div>Emprego médio mensal <b>112.555</b></div>
+            <small
+              >Valores da base de estimação em reais de 2023. O gasto tributário
+              federal fica fora da DEA.</small
+            >
+          </figure>
+        </article>
+        <footer>
+          <span
+            >SUFRAMA &nbsp; / &nbsp; TCC · p. 34 e base de estimação · Artigo ·
+            tabela 1</span
+          ><span>137 observações em seis anos</span>
+        </footer>
+      </section>
+      <section class="ink" id="3">
+        <header>
+          <span>02 &nbsp; / &nbsp; Eficiência de escala</span
+          ><span>2018 — 2023</span>
+        </header>
+        <article>
+          <div>
+            <h2>Seis anos<br />na fronteira.</h2>
+            <p>
+              O Eletroeletrônico concentrou 47,9% do faturamento do polo. Assim
+              como o Têxtil, atingiu a fronteira técnica em todos os anos.
+            </p>
+            <p class="aside">
+              A diferença aparece quando exigimos que os produtos cresçam na
+              mesma proporção que os insumos. A eficiência de escala é a razão
+              entre os escores com retornos constantes e variáveis.
+            </p>
+          </div>
+          <figure>
+            <figcaption>Escores médios &nbsp; / &nbsp; de 0 a 1</figcaption>
+            <h3>Eletroeletrônico</h3>
+            <div class="bars">
+              <div>Técnica · VRS <data value="1">1,000</data></div>
+              <div>Escala <data value="0.138">0,138</data></div>
+            </div>
+            <h3>Têxtil</h3>
+            <div class="bars">
+              <div>Técnica · VRS <data value="1">1,000</data></div>
+              <div>Escala <data value="0.959">0,959</data></div>
+            </div>
+            <small
+              >Escala do Eletroeletrônico calculada sobre cinco anos. O escore
+              CRS de 2020 está ausente no TCC.</small
+            >
+          </figure>
+        </article>
+        <footer>
+          <span>TCC · pp. 34 e 45 · tabela 7</span
+          ><span>Escala = CRS ÷ VRS em cada ano</span>
+        </footer>
+      </section>
+      <section id="4">
+        <header>
+          <span>03 &nbsp; / &nbsp; Perfis produtivos</span
+          ><span>2018 — 2023</span>
+        </header>
+        <article>
+          <div>
+            <h2>Quem serve de referência?</h2>
+            <p>
+              Investimento e salários por trabalhador, além de ICMS por real
+              faturado, distinguem três grupos. Há 16 subsetores diversificados,
+              seis intensivos em capital e um caso isolado, Brinquedos.
+            </p>
+            <p class="aside">
+              A razão de hiato tecnológico (TGR) compara a eficiência no polo à
+              eficiência no grupo. Em Ótico e Mineral Não Metálico, a distância
+              é grande mesmo com escore interno igual a 1.
+            </p>
+          </div>
+          <figure>
+            <figcaption>
+              Intensivos em capital &nbsp; / &nbsp; TGR médio
+            </figcaption>
+            <div class="bars long">
+              <div>Duas Rodas <data value="1">1,000</data></div>
+              <div>Termoplástico <data value="0.967">0,967</data></div>
+              <div>Isqueiros¹ <data value="0.962">0,962</data></div>
+              <div>Químico <data value="0.664">0,664</data></div>
+              <div>Ótico <data value="0.383">0,383</data></div>
+              <div>Mineral Não Metálico <data value="0.341">0,341</data></div>
+            </div>
+            <small
+              >¹ Isqueiros, Canetas e Barbeadores. O artigo informa média de
+              0,720 com fronteiras anuais e 0,784 com os anos reunidos.</small
+            >
+          </figure>
+        </article>
+        <footer>
+          <span>TCC · pp. 40–45 e 51 · Artigo · anexo B e seção 6</span
+          ><span>TGR de 1 indica fronteiras coincidentes no ponto</span>
+        </footer>
+      </section>
+      <section class="blue" id="5">
+        <header>
+          <span>04 &nbsp; / &nbsp; Diagnóstico setorial</span><span>2023</span>
+        </header>
+        <article>
+          <div>
+            <h2>O que muda dentro do grupo?</h2>
+            <p>
+              Os três menores escores de 2023 contam histórias diferentes.
+              Couros e Similares continua distante dos próprios pares. O Ótico
+              alcança a fronteira do grupo.
+            </p>
+            <p class="aside">
+              No Químico, mudar a referência reduz a distância só em parte. A
+              comparação ajuda a escolher onde investigar processos e
+              tecnologia.
+            </p>
+          </div>
+          <figure class="ink panel">
+            <figcaption>Eficiência técnica &nbsp; / &nbsp; DEA–VRS</figcaption>
+            <table>
+              <thead>
+                <tr>
+                  <th>Subsetor</th>
+                  <th>No polo</th>
+                  <th>No grupo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Couros e Similares</th>
+                  <td>0,224</td>
+                  <td>0,224</td>
+                </tr>
+                <tr>
+                  <th>Ótico</th>
+                  <td>0,371</td>
+                  <td>1,000</td>
+                </tr>
+                <tr>
+                  <th>Químico</th>
+                  <td>0,479</td>
+                  <td>0,556</td>
+                </tr>
+              </tbody>
+            </table>
+            <small
+              >O grupo dos intensivos em capital tem apenas seis subsetores.
+              Essa amostra pequena limita a comparação interna.</small
+            >
+          </figure>
+        </article>
+        <footer>
+          <span>TCC · tabela 7 · Escores anuais de 2023 · Artigo · anexo B</span
+          ><a
+            href="https://v1nometrics.github.io/tcc-pim-resultados/?indicador=dea&amp;ano=2023#dados"
+            >Examinar os 23 subsetores ↗</a
+          >
+        </footer>
+      </section>
+      <section id="6">
+        <header>
+          <span>05 &nbsp; / &nbsp; Do TCC ao artigo</span
+          ><span>Índice de Malmquist</span>
+        </header>
+        <article>
+          <div>
+            <h2>A produtividade caiu?</h2>
+            <p>
+              O TCC apontou queda de 16,6%. Uma revisão do código mostrou uma
+              razão invertida no cálculo da mudança tecnológica. Só a correção
+              dessa razão já muda o sinal.
+            </p>
+            <p class="aside">
+              O artigo usa uma referência comum aos seis anos. A média global
+              indica ganho de 1,6% por transição. O resultado depende da
+              fórmula, da fronteira e dos pares incluídos.
+            </p>
+          </div>
+          <figure>
+            <figcaption>
+              Conferência &nbsp; / &nbsp; média geométrica por subsetor¹
+            </figcaption>
+            <table>
+              <thead>
+                <tr>
+                  <th>Referência</th>
+                  <th>Pares</th>
+                  <th>Índice</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>TCC original</th>
+                  <td>91</td>
+                  <td>0,834</td>
+                </tr>
+                <tr>
+                  <th>Razão corrigida</th>
+                  <td>91</td>
+                  <td>1,007</td>
+                </tr>
+                <tr>
+                  <th>Global, mesmos pares</th>
+                  <td>91</td>
+                  <td>0,978</td>
+                </tr>
+                <tr>
+                  <th>Global, painel completo</th>
+                  <td>114</td>
+                  <td>1,016</td>
+                </tr>
+              </tbody>
+            </table>
+            <small
+              >¹ Média geométrica das médias geométricas de cada subsetor. Os
+              passos intermediários são verificações do código feitas para esta
+              síntese.</small
+            >
+          </figure>
+        </article>
+        <footer>
+          <span>TCC · tabelas 8 e 9 · Artigo · tabela 4</span
+          ><a
+            href="https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/verificacao/transicoes.md"
+            >Verificar fórmulas e amostras ↗</a
+          >
+        </footer>
+      </section>
+      <section class="ink" id="7">
+        <header>
+          <span>06 &nbsp; / &nbsp; Produtividade global</span
+          ><span>114 transições</span>
+        </header>
+        <article>
+          <div>
+            <h2>Dois movimentos opostos.</h2>
+            <p>
+              As melhores práticas de cada ano se aproximaram da fronteira
+              global (1,160). Os subsetores perderam posição em relação às
+              melhores práticas anuais (0,876).
+            </p>
+            <p class="aside">
+              A maior parte dessa perda relativa veio da escala (0,879). A
+              eficiência técnica pura pouco mudou (0,997).
+            </p>
+          </div>
+          <figure>
+            <figcaption>
+              Produtividade &nbsp; / &nbsp; variação por intervalo
+            </figcaption>
+            <div class="bars diverge">
+              <div>2018–19 <data value="0.153">+15,3%</data></div>
+              <div>2019–20 <data value="-0.130">−13,0%</data></div>
+              <div>2020–21 <data value="0.084">+8,4%</data></div>
+              <div>2021–22 <data value="-0.015">−1,5%</data></div>
+              <div>2022–23 <data value="0.037">+3,7%</data></div>
+            </div>
+            <div class="equation">0,876 × 1,160 ≈ 1,016</div>
+            <small
+              >Os índices foram arredondados. O ganho médio de 1,6% por
+              transição difere da variação acumulada no período.</small
+            >
+          </figure>
+        </article>
+        <footer>
+          <span>Artigo · seção 5.4 · tabela 4</span
+          ><span>Fronteira global &nbsp; / &nbsp; 137 observações</span>
+        </footer>
+      </section>
+      <section class="blue" id="8">
+        <header>
+          <span>07 &nbsp; / &nbsp; Implicações</span
+          ><span>Política industrial</span>
+        </header>
+        <article>
+          <div>
+            <h2>Uma meta para todo o polo?</h2>
+            <p>
+              A pesquisa sugere acompanhar as contrapartidas dos incentivos por
+              perfil produtivo. Um mesmo escore pode esconder desafios
+              diferentes.
+            </p>
+            <p class="aside">
+              Sem um cenário comparável sem incentivos, não é possível
+              determinar quantos empregos a política criou ou quanto se
+              arrecadaria com sua retirada.
+            </p>
+          </div>
+          <figure class="closing">
+            <figcaption>Questões para avaliação</figcaption>
+            <h3>Escala</h3>
+            <p>
+              O porte e os gargalos de fornecedores limitam o Eletroeletrônico e
+              Duas Rodas?
+            </p>
+            <h3>Tecnologia</h3>
+            <p>
+              Que processos distinguem Ótico, Químico e Mineral Não Metálico dos
+              demais subsetores?
+            </p>
+            <a href="https://v1nometrics.github.io/tcc-pim-resultados/"
+              >Explorar dados e métodos ↗</a
+            >
+          </figure>
+        </article>
+        <footer>
+          <span
+            >Vinícius Torres Nóbrega Gomes · UFPB · 2026<br />TCC · pp. 59–61 ·
+            Artigo · seções 6 e 7</span
+          ><a href="https://github.com/v1nometrics/tcc-pim-resultados"
+            >github.com/v1nometrics/tcc-pim-resultados</a
+          >
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>
