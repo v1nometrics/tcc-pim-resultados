@@ -36,8 +36,10 @@ with sync_playwright() as pw:
             assert page.locator(".line").evaluate_all(
                 "els => els.every(el => el.offsetHeight >= 36)"
             )
-        expect(page.locator("#score")).to_have_text("81,8%")
-        expect(page.locator("#count")).to_have_text("6/23")
+        expect(page.locator("#score")).to_have_text("81,7%")
+        expect(page.locator("#count")).to_have_text("5/23")
+        expect(page.locator("#base")).to_have_value("verificada")
+        expect(page.locator("header a[href*='revisoes.html']").first).to_be_visible()
         page.locator(".line").filter(has_text="Eletroeletrônico").click()
         expect(page.locator("#sector")).to_have_value("Eletroeletrônico")
         expect(page.locator("#metric")).to_have_value("dea")
@@ -89,7 +91,7 @@ with sync_playwright() as pw:
             page.select_option("#metric", metric)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.select_option("#sector", "")
-        expect(page.locator("#value")).to_have_text("1,037")
+        expect(page.locator("#value")).to_have_text("1,038")
         with page.expect_download() as dl:
             page.locator("#download").click()
         csv = Path(dl.value.path()).read_text(encoding="utf-8-sig").splitlines()
@@ -110,7 +112,7 @@ with sync_playwright() as pw:
         expect(page.locator("#note")).to_contain_text("22 de 22 pares")
         page.select_option("#metric", "crs")
         page.select_option("#year", "2020")
-        expect(page.locator("#note")).to_contain_text("22 de 23 subsetores")
+        expect(page.locator("#note")).to_contain_text("23 de 23 subsetores")
         page.select_option("#year", "2023")
         page.select_option("#metric", "icms")
         page.select_option("#sector", "Madeireiro")
@@ -129,8 +131,8 @@ with sync_playwright() as pw:
             "subsetor": ["Eletroeletrônico"],
         }
         page.goto(url)
-        expect(page.locator("#value")).to_have_text("—")
-        expect(page.locator(".row")).to_have_count(22)
+        expect(page.locator("#value")).to_have_text("0,176")
+        expect(page.locator(".row")).to_have_count(23)
         expect(page.locator("#ranking")).to_be_visible()
         page.locator("#fontes details").last.locator("summary").click()
         page.locator("#cite").click()
@@ -139,7 +141,7 @@ with sync_playwright() as pw:
         page.locator("nav .present").click()
         expect(page.locator("#profile i")).to_have_count(23)
         expect(page.locator("#profile-note")).to_have_text(
-            "Uma barra por subsetor · média de 81,8%"
+            "Uma barra por subsetor · média de 81,7%"
         )
         expect(page.locator("#jump option")).to_have_count(8)
         if width == 1340 and page.evaluate("document.fullscreenEnabled"):
@@ -177,8 +179,12 @@ with sync_playwright() as pw:
         expect(page.locator("#sector")).to_have_value("Eletroeletrônico")
         expect(page.locator("#year")).to_have_value("2020")
         expect(page.locator("#metric")).to_have_value("escala")
+        expect(page.locator("#value")).to_have_text("0,176")
+        expect(page.locator("#note")).to_contain_text("14,5%")
+        page.select_option("#base","arquivo")
         expect(page.locator("#value")).to_have_text("—")
         expect(page.locator("#note")).to_contain_text("13,8%")
+        expect(page.locator(".row")).to_have_count(22)
         for lang, prefix in [("es", "/es"), ("en", ""), ("fr", "/pt-BR")]:
             page.goto(sys.argv[1] + "?lang=" + lang + "&indicador=tgr&ano=2021#dados")
             target = "https://v1torres.dev" + prefix + "/lab/tcc-pim#perfis"
@@ -191,20 +197,20 @@ with sync_playwright() as pw:
         page.goto(sys.argv[1])
         expect(page.locator("#value")).to_have_text("173,47 bi")
         assert not errors, errors
-        page.route("**/painel.json", lambda route: route.fulfill(status=503))
+        page.route("**/painel-verificado.json", lambda route: route.fulfill(status=503))
         page.reload()
         expect(page.locator("#status")).to_contain_text("Não foi possível")
         expect(page.locator("#files")).to_be_visible()
         expect(page.locator(".tools")).to_be_hidden()
-        page.unroute("**/painel.json")
+        page.unroute("**/painel-verificado.json")
         page.locator("#retry").click()
         expect(page.locator("#value")).to_have_text("173,47 bi")
         expect(page.locator("#files")).to_be_hidden()
-        page.route("**/painel.json", lambda route: route.fulfill(json=[]))
+        page.route("**/painel-verificado.json", lambda route: route.fulfill(json=[]))
         page.locator("nav .present").click()
         expect(page.locator("#profile")).to_contain_text("Gráfico indisponível")
         expect(page.locator("#profile-note")).to_have_text(
-            "Média dos 23 subsetores · 81,8%"
+            "Média dos 23 subsetores · 81,7%"
         )
         page.locator("#back").click()
         expect(page.locator("#retry")).to_be_visible()

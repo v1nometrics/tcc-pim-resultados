@@ -26,6 +26,7 @@ jobs:
           trap 'kill $!' EXIT
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8792/ >/dev/null
           python tests/browser.py http://127.0.0.1:8792/
+          python tests/revisoes_browser.py http://127.0.0.1:8792/
   reproducao:
     runs-on: ubuntu-latest
     timeout-minutes: 30

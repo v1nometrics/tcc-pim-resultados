@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>
+      Quem mudou a fronteira de Couros? Revisões e eficiência no Polo Industrial
+      de Manaus
+    </title>
+    <meta name="author" content="Vinícius Torres Nóbrega Gomes" />
+    <link rel="stylesheet" href="nota.css" />
+  </head>
+  <body>
+    <section class="cover">
+      <header>
+        <span>Nota de pesquisa &nbsp; / &nbsp; Economia regional</span
+        ><span>22 dez. 2026</span>
+      </header>
+      <article>
+        <h1>Quem mudou a<br />fronteira de Couros?</h1>
+        <p class="subtitle">
+          Revisões e eficiência no Polo Industrial de Manaus
+        </p>
+        <p class="author mono">
+          <span class="by">Vinícius Torres Nóbrega Gomes</span> &nbsp; / &nbsp;
+          <a href="https://v1torres.dev/pt-BR/lab/tcc-pim">v1torres.dev</a>
+        </p>
+        <figure class="ink">
+          <div id="traza">
+            <div>
+              <div class="number"><small>Outubro de 2024</small>22,95%</div>
+              <div class="number"><small>Novembro de 2024</small>100%</div>
+            </div>
+            <div id="serie"></div>
+          </div>
+          <figcaption>
+            01 &nbsp; / &nbsp; Eficiência técnica de Couros e Similares em 2023.
+            Cada ponto é um cálculo com uma edição distinta da SUFRAMA, na ordem
+            dos cadernos.
+          </figcaption>
+        </figure>
+        <p class="intro">
+          O mesmo ano. Os mesmos 73 empregos. Nem o faturamento, nem os dois
+          insumos mudaram. Como o subsetor passou a integrar a fronteira de
+          eficiência?
+        </p>
+        <p>
+          Em outubro, o subsetor Diversos ainda servia de referência. Na edição
+          seguinte, uma revisão do ICMS o colocou fora do alcance de Couros. Na
+          nova tabela, nenhuma combinação dos demais subsetores cabia nos dois
+          limites de insumos de Couros. Seu escore chegou a 100% sem que fosse
+          preciso produzir um real a mais.
+        </p>
+        <p>
+          A pergunta surgiu ao refazer os cálculos do meu TCC e do artigo que
+          veio depois. Reuni 33 edições, testei o que se repete em outros anos e
+          construí uma maneira de conferir quando uma revisão exige voltar à
+          conta.
+        </p>
+        <p class="linkrow">
+          <a
+            href="https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html"
+            >Abrir o experimento ↗</a
+          ><a
+            href="https://v1nometrics.github.io/tcc-pim-resultados/reproducao-pim.zip"
+            >Baixar dados e código ↗</a
+          >
+        </p>
+      </article>
+      <footer>
+        <span>Polo Industrial de Manaus &nbsp; / &nbsp; 2018–2025</span
+        ><span>01 / 10</span>
+      </footer>
+    </section>
+    <section>
+      <header>
+        <span>Origem dos números</span
+        ><span>SUFRAMA &nbsp; / &nbsp; Indicadores de desempenho</span>
+      </header>
+      <article>
+        <h2>Um ano, duas edições</h2>
+        <p class="intro">
+          2023 é o ano em que as fábricas produziram. Outubro e novembro de 2024
+          identificam dois cadernos que voltaram a informar os resultados de
+          2023.
+        </p>
+        <p>
+          Procurei o ano de 2023 em todas as edições de dezembro de 2023 a
+          outubro de 2026. A linha de Couros se repetiu 33 vezes. Já os escores
+          que calculei com a análise envoltória de dados (DEA) ficaram abaixo de
+          23% nas primeiras onze edições e chegaram a 100% nas 22 seguintes.
+        </p>
+        <table>
+          <caption>
+            01 &nbsp; / &nbsp; Couros e Similares em 2023 · valores nominais da
+            fonte
+          </caption>
+          <thead>
+            <tr>
+              <th>Variável</th>
+              <th>Out. 2024</th>
+              <th>Nov. 2024</th>
+              <th>Pág.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">I &nbsp; ICMS restituído, R$</th>
+              <td>2.362.335</td>
+              <td>2.362.335</td>
+              <td>106</td>
+            </tr>
+            <tr>
+              <th scope="row">K &nbsp; Investimento, US$</th>
+              <td>3.149.842</td>
+              <td>3.149.842</td>
+              <td>13</td>
+            </tr>
+            <tr>
+              <th scope="row">F &nbsp; Faturamento, R$</th>
+              <td>28.249.407</td>
+              <td>28.249.407</td>
+              <td>27</td>
+            </tr>
+            <tr>
+              <th scope="row">L &nbsp; Pessoas ocupadas</th>
+              <td>73</td>
+              <td>73</td>
+              <td>98</td>
+            </tr>
+            <tr class="strong">
+              <th scope="row">Escore VRS calculado</th>
+              <td>22,95%</td>
+              <td>100,00%</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="notes">
+          I e F são totais anuais. K e L são médias mensais. O emprego inclui
+          pessoal efetivo, temporário e terceirizado. O investimento segue a
+          medida da SUFRAMA. Somá-lo doze vezes mudaria seu significado.
+        </p>
+        <h3>O total de ICMS ficou igual</h3>
+        <p>
+          Mudaram 22 das 92 células dos 23 subsetores. O ICMS restituído de
+          Diversos passou de R$ 503.932 para R$ 13.080.142. O do Mecânico caiu
+          pelos mesmos R$ 12.576.210. O total publicado permaneceu em R$
+          13.264.688.821. Os movimentos dessas duas linhas também se compensam
+          em investimento e emprego.
+        </p>
+        <p>
+          A SUFRAMA prevê
+          <a
+            href="https://www.gov.br/suframa/pt-br/acesso-a-informacao/faq/indicadores-industriais/como-retificar-informacoes-referentes-a"
+            >retificações</a
+          >. Os cadernos não identificam as empresas envolvidas nem explicam o
+          lançamento. Seria indevido concluir que houve transferência de
+          recursos.
+        </p>
+        <h3>O que entra na comparação</h3>
+        <p>
+          Mantive os 23 subsetores do trabalho. Somei o faturamento de Bens de
+          Informática ao do Eletroeletrônico para compatibilizar as colunas.
+          Ficaram de fora a linha sem subsetor e Material de limpeza e velas,
+          sem receita separada. Em 2018 falta ICMS identificável de Couros. O
+          painel daquele ano tem 22 linhas.
+        </p>
+        <p class="ref">
+          Fonte &nbsp; / &nbsp;
+          <a
+            href="https://www.gov.br/suframa/pt-br/centrais-de-conteudo/indicadores/2024/IndicaOUT24#page=106"
+            >Outubro de 2024</a
+          >
+          ·
+          <a
+            href="https://www.gov.br/suframa/pt-br/centrais-de-conteudo/indicadores/2024/IndicaNOV24#page=106"
+            >Novembro de 2024</a
+          >
+          ·
+          <a
+            href="https://v1nometrics.github.io/tcc-pim-resultados/revisoes-2023.csv"
+            >759 linhas de 2023</a
+          >
+        </p>
+      </article>
+      <footer>
+        <a
+          href="https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#edicoes"
+          >Comparar as 33 edições ↗</a
+        ><span>02 / 10</span>
+      </footer>
+    </section>
+    <section>
+      <header>
+        <span>A geometria da comparação</span
+        ><span>Couros &nbsp; / &nbsp; Ano-base 2023</span>
+      </header>
+      <article>
+        <h2>O último real que ainda cabe</h2>
+        <p class="intro">
+          Quanto mais seria possível faturar e empregar, na mesma proporção, com
+          o ICMS e o investimento de Couros?
+        </p>
+        <p>
+          Com retornos variáveis de escala (VRS), as referências formam médias
+          ponderadas. Os pesos são não negativos e somam um. Chame de φ a maior
+          expansão possível dos dois produtos e de θ seu inverso. Se só o
+          próprio subsetor couber nos limites, θ será um, qualquer que seja o
+          nível positivo dos produtos.
+        </p>
+        <h3>Uma célula decide o resultado</h3>
+        <p>
+          Com o ICMS antigo, Diversos sozinho usa menos dos dois insumos e
+          entrega mais dos dois produtos. Isso vale até com o maior investimento
+          e os menores produtos entre as duas edições. Com o ICMS novo, Couros é
+          o único mínimo de <strong>5I + K</strong>. Seu valor é 14.961.517. O
+          de qualquer concorrente é no mínimo 15.285.824, mesmo escolhendo cada
+          insumo a seu favor. Os pesos separam pontos nas unidades da tabela,
+          sem interpretação cambial.
+        </p>
+        <p>
+          Qualquer mistura que inclua outra linha excede ao menos um limite de
+          Couros. O argumento cobre as 4.194.304 combinações das células
+          revistas. São possibilidades matemáticas, algumas incompatíveis com os
+          totais observados.
+        </p>
+        <figure class="ink">
+          <div class="plane">
+            <div id="geometria"></div>
+            <div>
+              <div class="number"><small>+ R$ 2.110.665</small>26,56%</div>
+              <div class="number"><small>+ R$ 2.110.666</small>100%</div>
+            </div>
+          </div>
+          <figcaption>
+            02 &nbsp; / &nbsp; Simulação com a edição de outubro. A linha une
+            Diversos a Vestuário e Calçados. A área azul satisfaz os dois
+            limites de Couros. Na primeira parcela, a mistura ainda cabe por
+            cinco centavos de ICMS.
+          </figcaption>
+        </figure>
+        <p>
+          Somei a parcela ao ICMS de Diversos e retirei o mesmo valor do
+          Mecânico, mantendo as outras células. O limite é R$ 2.110.665,11,
+          aproximadamente. Um real a mais basta para atravessá-lo. A revisão
+          efetiva foi maior e envolveu outros campos.
+        </p>
+        <p class="notes">
+          Sem a restrição de ICMS, o VRS de Couros é 19,19% nas duas edições.
+          Esse teste muda a pergunta econômica. A prova algébrica e a fração
+          exata do limiar estão na
+          <a
+            href="https://github.com/v1nometrics/tcc-pim-resultados/tree/projeto-dedicado-tcc/pos_artigo"
+            >memória de cálculo</a
+          >.
+        </p>
+      </article>
+      <footer>
+        <a
+          href="https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#limiar"
+          >Testar os 88 valores simulados ↗</a
+        ><span>03 / 10</span>
+      </footer>
+    </section>
+    <section class="compact">
+      <header>
+        <span>Uma hipótese e seu limite</span
+        ><span>32 passagens &nbsp; / &nbsp; 160 comparações anuais</span>
+      </header>
+      <article>
+        <h2>A regra funciona em outros anos?</h2>
+        <p class="intro">
+          No ano-base de 2023, houve 736 comparações de um subsetor entre
+          cadernos consecutivos. Em 591, os quatro números da própria linha
+          permaneceram iguais. O escore VRS mudou em 103.
+        </p>
+        <p>
+          Seis mudanças ultrapassaram um ponto percentual. Cinco vieram de
+          quatro passagens com revisões de ICMS que se compensavam. Ao somar os
+          integrantes de cada grupo em uma linha, as cinco caíram abaixo do
+          corte.
+        </p>
+        <h3>A regra que levei aos outros anos</h3>
+        <p>
+          Procurei grupos mínimos com duas ou mais linhas. Em cada linha, o ICMS
+          deveria mudar. Na soma, o ICMS e o emprego deveriam ficar iguais, com
+          variação de até um dólar no investimento. Não usei o faturamento nem o
+          escore para escolher o grupo. Fixei o
+          <a
+            href="https://github.com/v1nometrics/tcc-pim-resultados/blob/733e960d3467f257b3007969d5b1ece4f3b1b22b/pos_artigo/protocolo.md"
+            >protocolo</a
+          >
+          após examinar 2023, antes de ampliar a busca.
+        </p>
+        <table>
+          <caption>
+            02 &nbsp; / &nbsp; Mudanças acima de 1 p.p. por comparação de linha
+            intacta
+          </caption>
+          <thead>
+            <tr>
+              <th>Amostra</th>
+              <th>Com grupo</th>
+              <th>Sem grupo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">2023, origem da regra</th>
+              <td>5 de 77</td>
+              <td>1 de 514</td>
+            </tr>
+            <tr>
+              <th scope="row">Demais anos</th>
+              <td>15 de 298</td>
+              <td>13 de 2.304</td>
+            </tr>
+            <tr class="strong">
+              <th scope="row">Demais anos e outras datas¹</th>
+              <td>0 de 104</td>
+              <td>7 de 2.189</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="notes">
+          ¹ Excluí também as passagens para novembro de 2024, agosto e dezembro
+          de 2025 e junho de 2026. A terceira linha é um subconjunto da segunda.
+          Os anos de 2019 a 2025 têm ao menos duas edições. Para 2018 há uma só.
+        </p>
+        <figure class="ink">
+          <div class="result">
+            <b>20 de 34</b> mudanças grandes<br />vieram da mesma passagem.
+          </div>
+          <div class="strip" aria-hidden="true">
+            <i style="width: 58.8235%; background: #96d3ff"></i
+            ><i style="flex: 1; background: #415566"></i>
+          </div>
+          <div class="bar-key">
+            <span>Maio → junho de 2026</span><span>Demais passagens</span>
+          </div>
+        </figure>
+        <p>
+          Um caderno pode revisar vários anos de uma vez. Retiradas as datas que
+          inspiraram a regra, ela deixou passar as sete mudanças restantes. A
+          compensação é uma pista fraca para decidir o que reestimar.
+        </p>
+        <p class="notes">
+          A agregação altera a escala das unidades. Para 2020, o bloco de out. a
+          nov. de 2024 preserva a alta de 48,80 pontos em Couros. As observações
+          compartilham referências e datas. Esta é uma verificação
+          retrospectiva.
+        </p>
+      </article>
+      <footer>
+        <a
+          href="https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/resultados/mudancas.csv"
+          >Consultar as 34 mudanças ↗</a
+        ><span>04 / 10</span>
+      </footer>
+    </section>
+    <section>
+      <header>
+        <span>Como auditar uma revisão</span
+        ><span>DEA &nbsp; / &nbsp; VRS orientado a produtos</span>
+      </header>
+      <article>
+        <h2>Quando refazer a conta?</h2>
+        <p class="intro">
+          A regra contábil falhou fora das datas de origem. Tentei então
+          combinar a prova do resultado anterior com a nova tabela.
+        </p>
+        <p>
+          Para a mesma linha, nas mesmas unidades e com a mesma cobertura, a
+          solução anterior fornece dois limites. O primeiro vem da produção que
+          ainda consigo reproduzir. O segundo vem de um teto válido para todas
+          as referências novas.
+        </p>
+        <h3>01 &nbsp; A combinação que ainda cabe</h3>
+        <p>
+          Aplique os pesos antigos às linhas novas. Se a mistura couber nos dois
+          insumos, divida o faturamento e o emprego que ela entrega pelos
+          respectivos valores da unidade avaliada. Tome a menor razão, com piso
+          de um. Se a mistura não couber, use um. Esse número, B, é uma expansão
+          viável porque a própria unidade está presente.
+        </p>
+        <h3>02 &nbsp; O novo teto</h3>
+        <p>
+          Conserve os preços duais a, b, c e d dos dois insumos e dos dois
+          produtos. São pesos não negativos com cF + dL = 1 na linha avaliada.
+          Desloque o plano até cobrir todas as novas linhas j. A soma dos pesos
+          da mistura é um, portanto o intercepto entra uma única vez no limite
+          H.
+        </p>
+        <figure class="ink algo">
+          <div>u′ = maxⱼ (cF′ⱼ + dL′ⱼ − aI′ⱼ − bK′ⱼ)</div>
+          <div>H = aI + bK + u′ &nbsp; &nbsp; &nbsp; 1 ≤ B ≤ φ′ ≤ H</div>
+          <div style="color: var(--sky)">1/H ≤ novo escore θ′ ≤ 1/B</div>
+        </figure>
+        <p>
+          Se todo o intervalo ficar dentro de um ponto do escore anterior, uma
+          mudança maior está descartada. A conta usa frações exatas. Não há
+          probabilidade associada ao intervalo. Quando há vários ótimos, a
+          solução escolhida pode influir na largura.
+        </p>
+        <table class="small-table">
+          <caption>
+            03 &nbsp; / &nbsp; Triagem com margem de um ponto percentual
+          </caption>
+          <thead>
+            <tr>
+              <th>Linhas intactas</th>
+              <th>Total</th>
+              <th>Na margem¹</th>
+              <th>Em aberto</th>
+              <th>Acima²</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Todas</th>
+              <td>3.193</td>
+              <td>2.979</td>
+              <td>214</td>
+              <td>34</td>
+            </tr>
+            <tr class="strong">
+              <th scope="row">Só tabelas revistas</th>
+              <td>2.112</td>
+              <td>1.898</td>
+              <td>214</td>
+              <td>34</td>
+            </tr>
+            <tr>
+              <th scope="row">Apenas 2023</th>
+              <td>591</td>
+              <td>539</td>
+              <td>52</td>
+              <td>6</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="notes">
+          ¹ Garantia antes da nova otimização. A primeira linha inclui 47
+          tabelas idênticas. ² Casos em aberto que passaram da margem. Reestimei
+          todos os escores para conferir os intervalos. Em 2.720 comparações, os
+          dois limites já coincidiam com o escore anterior.
+        </p>
+      </article>
+      <footer>
+        <a
+          href="https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#triagem"
+          >Escolher outra margem ↗</a
+        ><span>05 / 10</span>
+      </footer>
+    </section>
+    <section class="compact">
+      <header>
+        <span>O que muda no TCC</span
+        ><span>2018–2023 &nbsp; / &nbsp; Mesma base</span>
+      </header>
+      <article>
+        <h2>Brinquedos e uma conta à mão</h2>
+        <p class="intro">
+          Para mostrar que o escore de Brinquedos em 2023 deveria ser menor que
+          um, bastam duas linhas do caderno de dezembro de 2023.
+        </p>
+        <p>
+          Faça uma média com 60% de Têxtil e 40% de Naval. Ela entrega mais
+          faturamento e mais empregos com menos dos dois insumos. Como a
+          combinação cabe nos limites e aumenta os dois produtos ao mesmo tempo,
+          a expansão possível é maior que um.
+        </p>
+        <table>
+          <caption>
+            04 &nbsp; / &nbsp; Um contraexemplo para o escore registrado no TCC
+          </caption>
+          <thead>
+            <tr>
+              <th>2023</th>
+              <th>Brinquedos</th>
+              <th>60% Têxtil + 40% Naval</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">ICMS, R$</th>
+              <td>64.344.759</td>
+              <td>3.654.408,80</td>
+            </tr>
+            <tr>
+              <th scope="row">Investimento, US$</th>
+              <td>8.057.621</td>
+              <td>7.924.482,20</td>
+            </tr>
+            <tr>
+              <th scope="row">Faturamento, R$</th>
+              <td>336.461.276</td>
+              <td>382.162.367</td>
+            </tr>
+            <tr>
+              <th scope="row">Emprego médio</th>
+              <td>554</td>
+              <td>638</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          A mistura prova que a classificação antiga não se sustenta. O ótimo
+          também emprega Diversos e leva o escore a 86,28%. Para cada ótimo, o
+          pacote fornece uma combinação viável e um teto de igual valor. A
+          igualdade prova que nenhuma combinação admissível vai além.
+        </p>
+        <table class="small-table">
+          <caption>
+            05 &nbsp; / &nbsp; Recálculo sobre os decimais do painel original
+          </caption>
+          <thead>
+            <tr>
+              <th>Indicador</th>
+              <th>Arquivo</th>
+              <th>Recálculo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Observações com VRS igual a um</th>
+              <td>68 de 137</td>
+              <td>67 de 137</td>
+            </tr>
+            <tr class="strong">
+              <th scope="row">Na fronteira nos seis anos</th>
+              <td>6 de 23</td>
+              <td>5 de 23</td>
+            </tr>
+            <tr>
+              <th scope="row">Média das 23 médias de VRS</th>
+              <td>81,8%</td>
+              <td>81,7%</td>
+            </tr>
+            <tr>
+              <th scope="row">Eletroeletrônico, CRS em 2020</th>
+              <td>ausente</td>
+              <td>17,64%</td>
+            </tr>
+            <tr>
+              <th scope="row">Duas Rodas, CRS em 2022</th>
+              <td>14,60%</td>
+              <td>9,79%</td>
+            </tr>
+            <tr>
+              <th scope="row">Escala média do Eletroeletrônico</th>
+              <td>13,8%¹</td>
+              <td>14,5%</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="notes">
+          ¹ Cinco anos no arquivo, seis no recálculo. A média de todas as 137
+          observações VRS é 82,0% no recálculo. Ela dá menos peso a Couros, que
+          entra em cinco anos.
+        </p>
+        <h3>O que mede a escala</h3>
+        <p>
+          Com retornos constantes (CRS), os pesos podem somar mais ou menos que
+          um. Em 2023 o CRS do Eletroeletrônico, 4,15%, usa quase 9.240 vezes a
+          linha de Diversos. A razão CRS/VRS mede a distância sob essa
+          extrapolação. A viabilidade de replicar uma operação desse porte é
+          outra questão.
+        </p>
+      </article>
+      <footer>
+        <a
+          href="https://v1nometrics.github.io/tcc-pim-resultados/?ano=2023&amp;subsetor=Brinquedos&amp;indicador=dea#dados"
+          >Alternar entre o arquivo e o recálculo ↗</a
+        ><span>06 / 10</span>
+      </footer>
+    </section>
+    <section>
+      <header>
+        <span>Do TCC ao artigo</span
+        ><span>2018–2023 &nbsp; / &nbsp; Índice de Malmquist</span>
+      </header>
+      <article>
+        <h2>A produtividade caiu?</h2>
+        <p class="intro">
+          O TCC registrou queda de 16,6% por transição. O artigo chegou a uma
+          alta de 1,6%. A mudança de sinal começa no código.
+        </p>
+        <p>
+          Na etapa 10, uma razão do componente tecnológico saiu invertida para a
+          orientação a produtos. Corrigir essa razão nas expansões salvas já
+          muda o sinal. Depois, substituir a fronteira de anos adjacentes por
+          uma global e ampliar o conjunto de pares são duas decisões distintas.
+        </p>
+        <table class="small-table">
+          <caption>
+            06 &nbsp; / &nbsp; Uma sequência possível de conferência
+          </caption>
+          <thead>
+            <tr>
+              <th>Estimativa</th>
+              <th>Subsetores</th>
+              <th>Pares</th>
+              <th>Índice M</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">TCC, tabela 8</th>
+              <td>20</td>
+              <td>91</td>
+              <td>0,834065</td>
+            </tr>
+            <tr>
+              <th scope="row">Razão corrigida no arquivo</th>
+              <td>20</td>
+              <td>91</td>
+              <td>1,007131</td>
+            </tr>
+            <tr>
+              <th scope="row">Global, etapa 12, mesmos pares</th>
+              <td>20</td>
+              <td>91</td>
+              <td>0,977532</td>
+            </tr>
+            <tr>
+              <th scope="row">Global, etapa 12, todos os pares</th>
+              <td>23</td>
+              <td>114</td>
+              <td>1,016209</td>
+            </tr>
+            <tr class="strong">
+              <th scope="row">Global, reestimação em frações</th>
+              <td>23</td>
+              <td>114</td>
+              <td>1,016234</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="notes">
+          A ordem dos passos importa. Nos dois cálculos da etapa 12, a fronteira
+          é a mesma. O filtro dos 91 pares vem depois da estimação. A
+          <a
+            href="https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/verificacao/transicoes.md"
+            >auditoria do código</a
+          >
+          documenta as 23 ausências e a influência da unidade monetária e das
+          restrições nas comparações entre anos.
+        </p>
+        <h3>Como cheguei aos 1,6%</h3>
+        <p>
+          Para cada subsetor, dividi o escore global CRS de um ano pelo
+          anterior. A referência reúne os seis anos. Fiz a média geométrica das
+          transições dentro de cada subsetor e depois entre os 23 subsetores,
+          com peso igual. O resultado é uma média por transição anual.
+        </p>
+        <figure class="ink">
+          <div class="result">
+            0,8759 &nbsp;×&nbsp; 1,1602 &nbsp;≈&nbsp; <b>1,0162</b>
+          </div>
+          <figcaption>
+            03 &nbsp; / &nbsp; A posição média em relação à melhor prática de
+            cada ano piorou. As fronteiras anuais se aproximaram da global. O
+            produto recompõe o índice.
+          </figcaption>
+        </figure>
+        <p>
+          A eficiência de escala respondeu pela maior parte da perda relativa.
+          Seu componente de mudança de 2021 para 2022 passou de 0,667 para 0,656
+          no recálculo. O índice agregado continua em 1,016 quando arredondado a
+          três casas.
+        </p>
+        <p>
+          Retirar Naval reduz M a 0,99748 mesmo com a fronteira mantida. A
+          composição da média já basta para inverter o sinal. Retirar Diversos e
+          reconstruir a referência eleva M a 1,03879.
+        </p>
+      </article>
+      <footer>
+        <a
+          href="https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/resultados/tabela4.csv"
+          >Conferir a tabela 4, célula a célula ↗</a
+        ><span>07 / 10</span>
+      </footer>
+    </section>
+    <section class="compact">
+      <header>
+        <span>O papel da referência</span
+        ><span>2019–2023 &nbsp; / &nbsp; Mesmos 92 pares</span>
+      </header>
+      <article>
+        <h2>Duas linhas mudam o sinal</h2>
+        <p class="intro">
+          Desta vez fixei os cinco anos completos comuns aos cadernos de
+          dezembro de 2023 e de 2024. Mantive os 23 subsetores, os preços, o
+          câmbio e os zeros originais. Troquei a edição da fonte.
+        </p>
+        <table>
+          <caption>
+            07 &nbsp; / &nbsp; Produtividade média por transição, M
+          </caption>
+          <thead>
+            <tr>
+              <th>Edição</th>
+              <th>Referência própria</th>
+              <th>Conjunta</th>
+              <th>Própria sem ICMS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Dez. 2023</th>
+              <td>0,990654</td>
+              <td>0,990654</td>
+              <td>1,095089</td>
+            </tr>
+            <tr>
+              <th scope="row">Dez. 2024</th>
+              <td>1,019448</td>
+              <td>0,978452</td>
+              <td>1,118220</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          A fronteira própria usa as 115 linhas de cada edição. A conjunta usa
+          as 230 linhas de ambas. Na primeira coluna, a leitura passa de queda
+          de 0,93% a alta de 1,94%. Na segunda, as duas estimativas indicam
+          queda. A terceira indica alta em ambas ao retirar a restrição de ICMS.
+        </p>
+        <figure class="ink">
+          <div class="result">
+            −1,2394 &nbsp;+&nbsp; 4,1045 &nbsp;=&nbsp; <b>+2,8651</b>
+          </div>
+          <figcaption>
+            04 &nbsp; / &nbsp; Pontos logarítmicos. Variação dos dados com
+            referência comum, mais o efeito aritmético de trocar as referências,
+            igual à diferença total entre as duas estimativas próprias. O
+            resultado depende da referência comum escolhida.
+          </figcaption>
+        </figure>
+        <h3>Um papel para o penúltimo ano</h3>
+        <p>
+          Só a troca da série de Diversos inverteu o sinal nos dois sentidos.
+          Variei a edição de cada um de seus cinco anos e a dos demais
+          subsetores em bloco. Duas combinações são observadas. As outras 62
+          podem quebrar os totais.
+        </p>
+        <table class="small-table">
+          <caption>
+            08 &nbsp; / &nbsp; Versão usada para Diversos em 2022 e 2023
+          </caption>
+          <thead>
+            <tr>
+              <th>2022 / 2023</th>
+              <th>Menor M</th>
+              <th>Maior M</th>
+              <th>Com alta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Antiga / antiga</th>
+              <td>0,989075</td>
+              <td>0,991817</td>
+              <td>0 de 16</td>
+            </tr>
+            <tr>
+              <th scope="row">Antiga / nova</th>
+              <td>0,996199</td>
+              <td>1,000230</td>
+              <td>4 de 16</td>
+            </tr>
+            <tr>
+              <th scope="row">Nova / antiga</th>
+              <td>0,988718</td>
+              <td>0,991458</td>
+              <td>0 de 16</td>
+            </tr>
+            <tr class="strong">
+              <th scope="row">Nova / nova</th>
+              <td>1,018724</td>
+              <td>1,021216</td>
+              <td>16 de 16</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Atualizar só essas duas linhas eleva M de 0,990654 a 1,020132. Na
+          multiplicação das razões anuais, os escores intermediários se
+          cancelam. Mesmo assim 2022 importa, pois ajuda a definir a fronteira
+          que avalia 2019 e 2023.
+        </p>
+      </article>
+      <footer>
+        <a
+          href="https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html?cenario=000011#produtividade"
+          >Testar a substituição das duas linhas ↗</a
+        ><span>08 / 10</span>
+      </footer>
+    </section>
+    <section>
+      <header>
+        <span>O que levar para a avaliação</span
+        ><span>2021–2025 &nbsp; / &nbsp; Outubro de 2026</span>
+      </header>
+      <article>
+        <h2>O que eu conferiria antes de fixar uma meta</h2>
+        <p class="intro">
+          Até 2025, último ano completo do caderno de outubro de 2026, a
+          produtividade média cresceu na nova janela. Posso dizer que o polo
+          acelerou?
+        </p>
+        <figure class="ink double two">
+          <div>
+            <div class="mono">2018–2023 &nbsp; / &nbsp; 114 pares</div>
+            <div class="result">+1,62%</div>
+            <p class="notes">
+              Base original do estudo.<br />Edição de dezembro de 2023.
+            </p>
+          </div>
+          <div>
+            <div class="mono">2021–2025 &nbsp; / &nbsp; 92 pares</div>
+            <div class="result">+6,80%</div>
+            <p class="notes">
+              Cinco anos completos.<br />Edição de outubro de 2026.
+            </p>
+          </div>
+        </figure>
+        <p>
+          As duas médias por transição cobrem anos, edições e referências
+          diferentes. A diferença entre elas não mede aceleração. Na segunda, o
+          índice foi 1,067964. Retirando um subsetor por vez e reconstruindo a
+          fronteira, variou de 1,04673 a 1,08201. Esse intervalo descreve 23
+          exercícios de sensibilidade.
+        </p>
+        <h3>Antes de comparar, confira o grupo</h3>
+        <p>
+          Fernandes, Minori e Morais já discutiam a dificuldade de distinguir os
+          subsetores eficientes do polo. Gouvêa investigou 11 subsetores de 2018
+          a 2022. Bolognese identificou três agrupamentos em outro desenho. As
+          diferenças de unidade, período e orientação ajudam a entender por que
+          não basta cotejar as listas de eficientes.
+        </p>
+        <p>
+          Mantive os grupos históricos do TCC. Entre os seis intensivos em
+          capital, a razão média entre o VRS do polo e o do grupo foi 0,719,
+          ante 0,720 no manuscrito. No grupo formado só por Brinquedos, a
+          eficiência interna é um por construção. A comparação dentro desse
+          grupo não informa desempenho relativo a outros produtores.
+        </p>
+        <h3>Antes de premiar a posição, confira a referência</h3>
+        <p>
+          Se Material de limpeza e velas pudesse entrar como linha independente,
+          com faturamento não negativo e sem dupla contagem, uma mistura com
+          Têxtil limitaria o VRS de Couros a 62,57% nas duas edições. Falta a
+          receita separada para incluí-la. Um escore de 100% também pode revelar
+          uma lacuna de cobertura.
+        </p>
+        <p>
+          Eu pediria o histórico de retificações e a correspondência entre
+          empresas e subsetores antes de interpretar o salto. Para medir
+          empregos adicionais atribuíveis à política, faltaria construir um
+          cenário comparável sem o incentivo.
+        </p>
+      </article>
+      <footer>
+        <a
+          href="https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/resultados/janelas.csv"
+          >Comparar janelas e tratamentos do zero ↗</a
+        ><span>09 / 10</span>
+      </footer>
+    </section>
+    <section>
+      <header>
+        <span>Como reproduzir e citar</span><span>Versão de 22 dez. 2026</span>
+      </header>
+      <article>
+        <h2>O caminho de volta aos dados</h2>
+        <p class="intro">
+          Guarde sempre o ano, a edição do caderno, o universo de subsetores e a
+          hipótese de escala. São quatro partes do resultado.
+        </p>
+        <h3>Dados e controles</h3>
+        <p>
+          Em 22/12/2026, 35 endereços da SUFRAMA devolveram 33 arquivos
+          distintos. Abril e maio de 2026 coincidiam, assim como setembro e
+          outubro. Uma edição identifica o período de cobertura. Os
+          <a
+            href="https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/dados/fontes.csv"
+            >códigos SHA-256</a
+          >
+          identificam as cópias consultadas.
+        </p>
+        <p>
+          Os 168 cortes anuais reúnem 3.863 observações. As somas conferem com
+          os 672 totais de origem, antes das exclusões. A edição de junho de
+          2025 foi transcrita da imagem. Para comparar anos, usei o nível médio
+          anual do <a href="https://sidra.ibge.gov.br/tabela/1737">IPCA</a> em
+          reais de 2023 e o ponto médio diário de compra e venda da
+          <a
+            href="https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/documentacao"
+            >PTAX</a
+          >, em média anual. Contei uma vez a cotação duplicada de 23/04/2025.
+          Na reprodução histórica preservei o R$ 1 usado para o ICMS zero de
+          Madeireiro em 2023. Nos demais exercícios mantive o zero.
+        </p>
+        <h3>Conferência sem conexão</h3>
+        <p>
+          Descompacte o
+          <a
+            href="https://v1nometrics.github.io/tcc-pim-resultados/reproducao-pim.zip"
+            >pacote</a
+          >
+          e execute na raiz com Python 3.11 ou superior. A primeira linha valida
+          8.482 ótimos e 5.244 projeções de extremos. A segunda recalcula tudo.
+          A
+          <a
+            href="https://github.com/v1nometrics/tcc-pim-resultados/tree/projeto-dedicado-tcc/pos_artigo"
+            >documentação</a
+          >
+          explica como refazer a coleta.
+        </p>
+        <div class="proof mono">
+          python -m pos_artigo --provas<br />python -m pos_artigo --check
+        </div>
+        <h3>Referências para a leitura</h3>
+        <dl>
+          <div>
+            <dt>Manaus</dt>
+            <dd>
+              Fernandes, Minori e Morais, aplicação de DEA ao PIM, p. 7 do PDF
+              consultado. Gouvêa, eficiência e alocação na ZFM, p. 18.
+              Bolognese, análise de clusters da ZFM, tabela 3. Os dois últimos
+              são trabalhos da UFAM de 2024.
+              <a
+                href="https://github.com/v1nometrics/tcc-pim-resultados/tree/projeto-dedicado-tcc/REFERENCIAS%20(PDF)"
+                >Acervo</a
+              >.
+            </dd>
+          </div>
+          <div>
+            <dt>Fronteiras</dt>
+            <dd>
+              <a href="https://doi.org/10.1016/0377-2217(78)90138-8"
+                >Charnes, Cooper e Rhodes (1978)</a
+              >, retornos constantes.
+              <a href="https://doi.org/10.1287/mnsc.30.9.1078"
+                >Banker, Charnes e Cooper (1984)</a
+              >, convexidade.
+              <a href="https://doi.org/10.1007/s00181-007-0119-4"
+                >O’Donnell, Rao e Battese (2008)</a
+              >, metafronteiras.
+            </dd>
+          </div>
+          <div>
+            <dt>Revisões</dt>
+            <dd>
+              <a href="https://doi.org/10.1016/S0304-4076(01)00072-0"
+                >Croushore e Stark (2001)</a
+              >, edições estatísticas.
+              <a href="https://doi.org/10.1016/S0377-2217(97)00103-3"
+                >Seiford e Zhu (1998)</a
+              >, estabilidade.
+              <a href="https://doi.org/10.1016/S0377-2217(98)00153-2"
+                >Pastor, Ruiz e Sirvent (1999)</a
+              >, influência.
+            </dd>
+          </div>
+          <div>
+            <dt>Produtividade</dt>
+            <dd>
+              <a href="https://doi.org/10.1016/j.econlet.2005.02.013"
+                >Pastor e Lovell (2005)</a
+              >, índice global. A reunião de edições para decompor a revisão é
+              uma escolha desta nota.
+            </dd>
+          </div>
+        </dl>
+        <p class="ref endnote">
+          GOMES, Vinícius Torres Nóbrega.
+          <em
+            >Quem mudou a fronteira de Couros? Revisões e eficiência no Polo
+            Industrial de Manaus.</em
+          >
+          Nota de pesquisa, 22 dez. 2026.
+        </p>
+      </article>
+      <footer>
+        <a href="https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html"
+          >Página da nota, dados e fontes ↗</a
+        ><span>10 / 10</span>
+      </footer>
+    </section>
+  </body>
+</html>

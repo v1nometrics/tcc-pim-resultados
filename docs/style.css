@@ -758,3 +758,76 @@ h2 {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.discovery {
+  display: block;
+  max-width: 32rem;
+  padding: 18px 0 16px;
+  margin-top: 34px;
+  border-block: 1px solid #10182065;
+  text-decoration: none;
+}
+.discovery .flag,
+.discovery .go,
+.versions a {
+  font:
+    13px/1.45 Mono,
+    monospace;
+  letter-spacing: -0.03em;
+}
+.discovery strong {
+  display: block;
+  font-size: clamp(28px, 2.6vw, 42px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.04;
+  margin: 12px 0;
+}
+.discovery:hover .go,
+.discovery:focus-visible .go {
+  text-decoration: underline;
+}
+.discovery .go span {
+  display: inline-block;
+  margin-left: 4px;
+}
+.discovery:hover .go span {
+  transform: translateX(4px);
+}
+.intro .credit {
+  margin: 28px 0 22px;
+}
+.versions {
+  display: grid;
+  grid-template-columns: minmax(245px, 1fr) 3fr;
+  gap: 28px;
+  align-items: center;
+  border-block: 1px solid #10182060;
+  margin-block: 30px 18px;
+  padding: 20px 0;
+}
+.versions p {
+  margin: 0 0 6px;
+  max-width: 76ch;
+}
+body:not(.ready) .versions {
+  display: none;
+}
+.resources {
+  margin-bottom: 26px;
+}
+@media (max-width: 740px) {
+  .versions {
+    display: block;
+  }
+  .versions p {
+    margin-top: 12px;
+  }
+  .discovery {
+    margin-top: 24px;
+  }
+}
+@media (max-width: 430px) {
+  .discovery .flag {
+    font-size: 11px;
+  }
+}

@@ -18,7 +18,7 @@
     />
     <meta
       property="og:image"
-      content="https://v1nometrics.github.io/tcc-pim-resultados/painel-1340.png?v=20261222"
+      content="https://v1nometrics.github.io/tcc-pim-resultados/painel-1340.png?v=20261222r"
     />
     <meta
       property="og:image:alt"
@@ -43,9 +43,9 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css?v=20261222b" />
-    <script defer src="pesquisa-nav.js?v=20261222"></script>
-    <script defer src="app.js?v=20261222b"></script>
+    <link rel="stylesheet" href="style.css?v=20261222r" />
+    <script defer src="pesquisa-nav.js?v=20261222r"></script>
+    <script defer src="app.js?v=20261222r"></script>
   </head>
   <body>
     <a class="skip" href="#dados">Pular para os dados</a>
@@ -70,13 +70,22 @@
           >
           <h1>Polo Industrial<br />de Manaus</h1>
           <p>
-            Consulte 11 indicadores de 23 subsetores entre 2018 e 2023. Compare
-            os anos e baixe os dados em CSV. Para entender por que a escolha dos
-            pares muda o resultado, leia o
+            Compare 11 indicadores de 23 subsetores entre 2018 e 2023. A
+            pergunta por trás dos números está no
             <a href="https://v1torres.dev/pt-BR/lab/tcc-pim"
               >estudo completo ↗</a
             >.
           </p>
+          <a class="discovery" href="revisoes.html">
+            <span class="flag"
+              >Depois do artigo &nbsp; / &nbsp; 33 edições da SUFRAMA</span
+            >
+            <strong>Os mesmos 73 empregos.<br />De 22,95% a 100%.</strong>
+            <span class="go"
+              >Investigar o caso de Couros
+              <span aria-hidden="true">→</span></span
+            >
+          </a>
           <div class="credit">
             Vinícius Torres Nóbrega Gomes<br />Orientação · Prof. Dr. Aléssio
             Tony Cavalcanti de Almeida
@@ -94,7 +103,7 @@
               ><span>na fronteira</span>
             </div>
             <div class="pair big">
-              <span id="score">81,8%</span><span id="count">6/23</span>
+              <span id="score">81,7%</span><span id="count">5/23</span>
             </div>
             <div class="pair axis">
               <span>DEA-VRS · média 2018–2023</span><span>100%</span>
@@ -102,8 +111,10 @@
             <div id="frontier"></div>
           </div>
           <figcaption>
-            Cada linha mostra a eficiência média de um subsetor. Selecione uma
-            para consultar a série anual.
+            <span id="edicao-capa"
+              >Cálculo verificado · 67 de 137 escores iguais a 1.</span
+            >
+            Selecione um subsetor para consultar a série.
           </figcaption>
         </figure>
       </header>
@@ -112,18 +123,33 @@
       <section id="dados">
         <small>01 / Dados por subsetor</small>
         <h2>Seis anos, 137 observações</h2>
-        <p class="lead">
-          Cada subsetor tem o mesmo peso na média da capa (81,8%). Quando cada
-          observação anual recebe o mesmo peso, a média é 82,1%. Couros e
-          Similares só aparece a partir de 2019.
+        <p class="lead" id="resumo-base">
+          A média de eficiência técnica é 81,7% com peso igual para cada
+          subsetor e 82,0% com peso igual para cada observação. Couros e
+          Similares entra em 2019.
         </p>
+        <div class="versions">
+          <label
+            >Versão dos cálculos<select id="base">
+              <option value="verificada">Reestimação verificada</option>
+              <option value="arquivo">Arquivo do TCC e do artigo</option>
+            </select></label
+          >
+          <div>
+            <p id="aviso-base" role="status">
+              Mesmas 137 observações. A reestimação recupera o ano de 2020 do
+              Eletroeletrônico e corrige escores de Brinquedos e Duas Rodas.
+            </p>
+            <a href="revisoes.html#metodo">Conferir as correções →</a>
+          </div>
+        </div>
         <div class="tools">
           <label
             >Indicador<select id="metric">
               <option value="faturamento">Faturamento</option>
               <option value="emprego">Emprego</option>
               <option value="icms">ICMS restituído</option>
-              <option value="capex">Investimento (CAPEX)</option>
+              <option value="capex">Investimento médio mensal</option>
               <option value="dea">Eficiência DEA-VRS</option>
               <option value="escala">Eficiência de escala</option>
               <option value="crs">DEA · retornos constantes</option>
@@ -143,8 +169,13 @@
         </div>
         <p role="status" id="status" hidden>Carregando dados…</p>
         <div class="links" id="files">
-          <a href="painel.json" download>Painel completo (JSON) ↓</a>
-          <a href="malmquist-global.csv" download>114 transições (CSV) ↓</a>
+          <a href="painel-verificado.json" download
+            >Painel verificado (JSON) ↓</a
+          >
+          <a href="painel.json" download>Arquivo original (JSON) ↓</a>
+          <a href="malmquist-global.csv" download
+            >114 transições do artigo (CSV) ↓</a
+          >
           <a href="pesquisa-pim.pdf">Síntese em PDF ↗</a>
         </div>
         <section hidden id="results">
@@ -187,6 +218,36 @@
       <section id="fontes">
         <small>02 / Fontes e reprodução</small>
         <h2>Como conferir os números</h2>
+        <div class="links resources">
+          <a href="revisoes.html">Experimento de 2023 →</a>
+          <a href="revisoes.pdf" download>Nota técnica (PDF) ↓</a>
+          <a href="reproducao-pim.zip" download
+            >Dados, código e provas (ZIP) ↓</a
+          >
+        </div>
+        <details>
+          <summary>O que mudou depois do artigo?</summary>
+          <p>
+            As colunas observadas são as mesmas nas duas versões do painel. No
+            arquivo, 68 de 137 observações chegam a 1 em eficiência técnica. Na
+            reestimação com frações exatas, são 67. O caso que muda é o de
+            Brinquedos em 2023, que obteve 0,863. O CRS de Duas Rodas em 2022
+            passa de 0,146 a 0,098. O índice global do período permanece em
+            1,016 na terceira casa decimal.
+          </p>
+          <p>
+            Há ainda uma mudança na própria fonte. Para ver o que os cadernos
+            posteriores da SUFRAMA informam sobre o mesmo ano,
+            <a href="revisoes.html#edicoes">compare as 33 edições de 2023</a>. A
+            nota também traz uma extensão até 2025, em separado.
+          </p>
+          <p class="ref">
+            <a
+              href="https://github.com/v1nometrics/tcc-pim-resultados/tree/projeto-dedicado-tcc/pos_artigo"
+              >Método e reprodução independente ↗</a
+            >
+          </p>
+        </details>
         <details>
           <summary>Qual valor do incentivo entra na análise?</summary>
           <p>
@@ -213,7 +274,7 @@
           </p>
         </details>
         <details>
-          <summary>Por que falta um escore em 2020?</summary>
+          <summary>Por que há uma lacuna em 2020 no arquivo?</summary>
           <p>
             O cálculo original com retornos constantes (CRS) falhou para o
             Eletroeletrônico em 2020. A eficiência de escala é CRS dividido por
@@ -223,8 +284,8 @@
           <p>
             Na reprodução posterior, expressar os valores em milhares de reais
             resolveu o problema numérico. O escore recuperado foi 0,176 e a
-            média dos seis anos passou a 14,5%. O painel conserva os valores dos
-            documentos para permitir a conferência.
+            média dos seis anos passou a 14,5%. Selecione a versão do arquivo
+            para consultar a série com a lacuna.
           </p>
           <p class="ref">
             TCC · tabela 7, p. 45 &nbsp; / &nbsp; Artigo · anexo B &nbsp; /
@@ -302,15 +363,16 @@
           <summary>Como interpretar os dados</summary>
           <p>
             O painel reúne 137 observações de 23 subsetores. Couros e Similares
-            não operou em 2018. Bens de Informática está agregado a
-            Eletroeletrônico. Os valores monetários estão em reais de 2023 e o
+            não tem ICMS identificado em 2018. Bens de Informática está agregado
+            a Eletroeletrônico. Os valores monetários estão em reais de 2023 e o
             emprego corresponde à média mensal de pessoas ocupadas.
           </p>
           <p>
             A DEA compara cada subsetor à fronteira anual, com retornos
             variáveis de escala e orientação a produtos. Os insumos são ICMS
-            restituído e CAPEX. Os produtos são faturamento e emprego. Um escore
-            1 indica posição na fronteira observada.
+            restituído e investimento produtivo médio mensal. Os produtos são
+            faturamento e emprego. Um escore 1 indica posição na fronteira
+            observada.
           </p>
           <p>
             Na seção de dados, o índice de Malmquist do TCC compara anos
@@ -323,7 +385,9 @@
             A seção 4.3 do TCC descreve a winsorização nos percentis 1 e 99. A
             seção 4.1 do artigo relata variações de até 0,14 nos escores e
             preserva os extremos. Para conferir as séries aqui exibidas, use os
-            dados processados e a etapa 09, sem aparar as caudas.
+            dados processados sem aparar as caudas. A etapa 09 corresponde ao
+            arquivo. A versão verificada resolve os problemas em frações e
+            confere cada limite de insumo e produto.
           </p>
           <p>
             O ICMS restituído representa a dimensão estadual do incentivo. Os
@@ -351,7 +415,7 @@
           </p>
           <p>
             <a href="malmquist-global.csv" download
-              >Baixar as 114 transições e seus componentes (CSV) ↓</a
+              >Baixar as 114 transições da etapa 12 (CSV) ↓</a
             >
           </p>
           <p>
@@ -359,7 +423,10 @@
             artigo correspondem a 0, 1 e 2 do TCC. O CSV da seção 01 conserva a
             numeração do TCC e distingue os índices
             <code>malmquist</code> (original) e
-            <code>malmquist_global</code> (reestimado).
+            <code>malmquist_global</code> (da versão selecionada). O ZIP contém
+            os 114 pares verificados e os 92 da extensão em
+            <code>pos_artigo/resultados/pares.csv</code>, identificados pela
+            edição.
           </p>
         </details>
         <details>

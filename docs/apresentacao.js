@@ -3,7 +3,7 @@ const el = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const back = new URL(el("back").href);
 if (studyLocale !== "pt-BR") back.searchParams.set("lang", studyLocale);
-for (const key of ["indicador", "ano", "subsetor"]) {
+for (const key of ["indicador", "ano", "subsetor", "base"]) {
   if (params.has(key)) {
     back.searchParams.set(key, params.get(key));
     back.hash = "dados";
@@ -122,7 +122,7 @@ for (const label of document.querySelectorAll("data")) {
   label.before(bar);
 }
 async function cover() {
-  const response = await fetch("./painel.json");
+  const response = await fetch("./painel-verificado.json");
   if (!response.ok) throw Error();
   const rows = await response.json();
   if (!rows.length || !rows.every((row) => Number.isFinite(row.dea)))

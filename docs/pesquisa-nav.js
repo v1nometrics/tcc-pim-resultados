@@ -1,4 +1,4 @@
-// O painel e os slides são em português. Só o estudo alterna de idioma.
+// As páginas de dados são em português. Conserve o idioma da leitura na volta.
 const researchLang = new URLSearchParams(location.search).get("lang");
 const studyLocale = ["en", "es"].includes(researchLang)
   ? researchLang
@@ -15,11 +15,20 @@ for (const link of document.querySelectorAll("a[href]")) {
     link.hreflang = studyLocale;
   } else if (
     studyLocale !== "pt-BR" &&
-    link.origin === "https://v1nometrics.github.io" &&
-    link.pathname === "/tcc-pim-resultados/"
+    !link.getAttribute("href").startsWith("#")
   ) {
     const url = new URL(link.href);
-    url.searchParams.set("lang", studyLocale);
-    link.href = url.href;
+    const raiz = new URL("./", location.href);
+    const paginas = ["", "index.html", "revisoes.html", "apresentacao.html"];
+    if (
+      paginas.some((nome) =>
+        [raiz.href, "https://v1nometrics.github.io/tcc-pim-resultados/"].some(
+          (inicio) => link.origin + link.pathname === inicio + nome,
+        ),
+      )
+    ) {
+      url.searchParams.set("lang", studyLocale);
+      link.href = url.href;
+    }
   }
 }

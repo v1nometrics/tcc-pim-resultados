@@ -2,6 +2,11 @@ const el = (id) => document.getElementById(id);
 const metric = el("metric"),
   sector = el("sector"),
   year = el("year");
+const base = el("base");
+let versao =
+  new URLSearchParams(location.search).get("base") === "arquivo"
+    ? "arquivo"
+    : "verificada";
 const years = [2018, 2019, 2020, 2021, 2022, 2023];
 const fmt = (x, n) =>
   x.toLocaleString("pt-BR", {
@@ -39,6 +44,7 @@ function selection() {
     subsetor: sector.value,
   });
   if (studyLocale !== "pt-BR") params.set("lang", studyLocale);
+  if (versao === "arquivo") params.set("base", versao);
   return params;
 }
 el("copy").onclick = () => {
@@ -89,6 +95,7 @@ function render(updateUrl = true) {
   const params = new URLSearchParams(location.search);
   const openSelection =
     updateUrl ||
+    versao === "arquivo" ||
     ["indicador", "ano", "subsetor"].some((key) => params.has(key));
   for (const link of document.querySelectorAll("a[data-slides]"))
     link.search = openSelection
@@ -221,10 +228,18 @@ function render(updateUrl = true) {
     (!sector.value || sector.value === "Eletroeletrônico")
   ) {
     detail =
-      "Falta o escore CRS do Eletroeletrônico em 2020. A média de escala desse subsetor cobre cinco anos (13,8%). Com o ano recuperado depois, fica em 14,5%.";
+      versao === "verificada"
+        ? "O CRS de 2020 do Eletroeletrônico é 0,176 na reestimação. A eficiência média de escala foi de 14,5% nos seis anos."
+        : "Falta o escore CRS do Eletroeletrônico em 2020. A média de escala desse subsetor cobre cinco anos (13,8%). Com o ano recuperado depois, fica em 14,5%.";
   } else if (["interna", "tgr"].includes(k) && sector.value === "Brinquedos") {
     detail =
       "Brinquedos é o único subsetor do seu cluster. O escore interno é 1 por convenção.";
+  } else if (sector.value === "Brinquedos" && y === 2023 && k === "dea") {
+    detail =
+      "Em 2023, Brinquedos marcou 1 no arquivo e 0,863 na reestimação. Uma combinação de Têxtil e Naval supera o resultado com menos insumos.";
+  } else if (k === "capex") {
+    detail =
+      "Investimento produtivo médio mensal em US$, convertido pela PTAX média anual e corrigido pelo IPCA médio para reais de 2023.";
   } else if (k === "icms" && y === 2023) {
     detail =
       sector.value === "Madeireiro"
@@ -293,7 +308,23 @@ function render(updateUrl = true) {
 }
 el("download").onclick = () => {
   const rows = selected(),
-    keys = Object.keys(rows[0]);
+    keys = [
+      "subsetor",
+      "ano",
+      "grupo",
+      "faturamento",
+      "icms",
+      "icms_modelo",
+      "capex",
+      "emprego",
+      "dea",
+      "crs",
+      "escala",
+      "interna",
+      "tgr",
+      "malmquist",
+      "malmquist_global",
+    ];
   const csv = [
     keys.join(";"),
     ...rows.map((r) =>
@@ -308,19 +339,70 @@ el("download").onclick = () => {
   link.href = URL.createObjectURL(
     new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" }),
   );
-  link.download = "pim-2018-2023.csv";
+  link.download = "pim-2018-2023-" + versao + ".csv";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+const legendas = {
+  verificada: [
+    "Cálculo verificado · 67 de 137 escores iguais a 1.",
+    "81,7%",
+    "82,0%",
+    el("aviso-base").textContent,
+  ],
+  arquivo: [
+    "Arquivo · 68 de 137 escores iguais a 1.",
+    "81,8%",
+    "82,1%",
+    "A DEA reproduz a etapa 09 do TCC e o índice global reproduz a etapa 12 do artigo. A lacuna do Eletroeletrônico em 2020 está preservada.",
+  ],
+};
+async function carregar(nome) {
+  const res = await fetch(
+    nome === "arquivo" ? "./painel.json" : "./painel-verificado.json",
+  );
+  if (!res.ok) throw Error();
+  const linhas = await res.json();
+  if (
+    !Array.isArray(linhas) ||
+    linhas.length !== 137 ||
+    !linhas.every((r) => Number.isFinite(r.dea) && years.includes(r.ano)) ||
+    new Set(linhas.map((r) => r.subsetor + r.ano)).size !== 137
+  )
+    throw Error();
+  data = linhas;
+  versao = nome;
+  base.value = nome;
+  const [titulo, media, anual, mensagem] = legendas[nome];
+  el("edicao-capa").textContent = titulo;
+  el("resumo-base").textContent =
+    "A média de eficiência técnica é " +
+    media +
+    " com peso igual para cada subsetor e " +
+    anual +
+    " com peso igual para cada observação. Couros e Similares entra em 2019.";
+  el("aviso-base").textContent = mensagem;
+  el("frontier").replaceChildren();
+  research();
+}
+base.onchange = async () => {
+  base.disabled = true;
+  el("aviso-base").textContent = "Carregando versão…";
+  try {
+    await carregar(base.value);
+    render();
+  } catch {
+    base.value = versao;
+    el("aviso-base").textContent =
+      "Não foi possível trocar de versão. Mantivemos os dados anteriores. Tente de novo.";
+  } finally {
+    base.disabled = false;
+  }
 };
 async function start() {
   el("status").hidden = false;
   try {
-    const res = await fetch("./painel.json");
-    if (!res.ok) throw Error();
-    data = await res.json();
-    if (!data.length || !data.every((row) => Number.isFinite(row.dea)))
-      throw Error();
-    research();
+    await carregar(versao);
     for (const n of [...new Set(data.map((r) => r.subsetor))].sort((a, b) =>
       a.localeCompare(b, "pt-BR"),
     ))

@@ -221,7 +221,7 @@ em {
   flex: 1;
   background: var(--blue);
 }
-#profile i:nth-child(-n + 6) {
+#profile i:nth-child(-n + 5) {
   background: var(--sky);
 }
 .ledger div {
@@ -623,5 +623,34 @@ noscript {
   }
   .picker {
     font-size: 11px;
+  }
+}
+
+.edition-change {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 2.4cqw 0;
+  font:
+    500 4.65cqw/1 Geist,
+    sans-serif;
+  letter-spacing: -0.06em;
+}
+.edition-change span:nth-child(2) {
+  font-size: 0.62em;
+}
+.edition-change span:last-child {
+  color: var(--sky);
+}
+.couros small {
+  margin-top: 2.1cqw;
+}
+@media screen and (max-width: 850px), screen and (max-height: 490px) {
+  .edition-change {
+    font-size: clamp(35px, 8.75vw, 57px);
+    margin: 24px 0;
+  }
+  .couros small {
+    margin-top: 24px;
   }
 }

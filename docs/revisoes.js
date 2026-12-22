@@ -1,0 +1,427 @@
+"use strict";
+
+const get = (id) => document.getElementById(id);
+const query = new URLSearchParams(location.search);
+const campos = ["ICMS (R$)", "Investimento (US$)", "Receita (R$)", "Emprego"];
+const modelos = { vrs: 4, crs: 5, escala: 6 };
+const exemplos = {
+  couros: ["Couros e Similares", "vrs", "2024-10", "2024-11"],
+  diversos: ["Diversos", "vrs", "2024-10", "2024-11"],
+  junho: ["Diversos", "vrs", "2026-05", "2026-06"],
+  eletro: ["Eletroeletrônico", "escala", "2023-12", "2026-10"],
+};
+const seletores = ["setor", "modelo", "de", "ate"].map(get);
+const trocas = [...document.querySelectorAll("#trocas input")];
+const texto = (valor, casas = 0) =>
+  valor.toLocaleString("pt-BR", {
+    minimumFractionDigits: casas,
+    maximumFractionDigits: casas,
+  });
+const percentual = (valor) => texto(100 * valor, 2) + "%";
+const assinado = (valor) =>
+  (valor < -1e-10 ? "−" : valor > 1e-10 ? "+" : "") + texto(Math.abs(valor), 2);
+const edicao = (e) =>
+  [
+    "jan.",
+    "fev.",
+    "mar.",
+    "abr.",
+    "mai.",
+    "jun.",
+    "jul.",
+    "ago.",
+    "set.",
+    "out.",
+    "nov.",
+    "dez.",
+  ][Number(e.slice(-2)) - 1] +
+  " " +
+  e.slice(0, 4);
+const curta = (e) => edicao(e).slice(0, 5) + e.slice(2, 4);
+const codigo = () => trocas.map((el) => Number(el.checked)).join("");
+let tabela;
+let edicoes;
+
+function exigir(condicao) {
+  if (!condicao) throw Error("Base de edições indisponível ou incompleta.");
+}
+
+function conferir({ valores, setores, fontes, pontos, cenarios, triagem }) {
+  const chaves = Object.keys(valores).sort();
+  exigir(
+    chaves.length === 33 &&
+      setores.length === 23 &&
+      new Set(setores).size === 23,
+  );
+  exigir(
+    chaves.every((e) => {
+      const fonte = new URL(fontes[e]);
+      return (
+        /^20[0-9]{2}-(0[1-9]|1[0-2])$/.test(e) &&
+        fonte.origin === "https://www.gov.br" &&
+        fonte.pathname.startsWith("/suframa/") &&
+        valores[e].length === 23 &&
+        valores[e].every(
+          (v) =>
+            v.length === 7 &&
+            v.every(
+              (x, j) =>
+                Number.isFinite(x) &&
+                x >= 0 &&
+                (j < 4 ? Number.isInteger(x) : x <= 1 && x > 0),
+            ),
+        )
+      );
+    }),
+  );
+  exigir(
+    pontos.length === 88 &&
+      pontos.every(
+        (p, i) =>
+          p.length === 3 &&
+          p.every(Number.isFinite) &&
+          (!i || p[0] > pontos[i - 1][0]),
+      ) &&
+      pontos.some((p) => p[0] === 2110665) &&
+      pontos.some((p) => p[0] === 2110666),
+  );
+  exigir(
+    Object.keys(cenarios).length === 64 &&
+      Object.entries(cenarios).every(
+        ([k, v]) => /^[01]{6}$/.test(k) && Number.isFinite(v) && v > 0,
+      ),
+  );
+  for (const grupo of get("escopo").options)
+    for (const corte of get("corte").options) {
+      const [n, fechadas, casos] = triagem[grupo.value][corte.value];
+      exigir(
+        [n, fechadas, casos].every((k) => Number.isSafeInteger(k) && k >= 0) &&
+          n > 0 &&
+          fechadas + casos <= n,
+      );
+    }
+  return chaves;
+}
+
+function atualizarUrl(hash) {
+  const url = new URL(location.href);
+  const [nome, modelo, de, ate] = seletores.map((el) => el.value);
+  const params = new URLSearchParams({ subsetor: nome, modelo, de, ate });
+  if (studyLocale !== "pt-BR") params.set("lang", studyLocale);
+  params.set("cenario", codigo());
+  if (get("escopo").value !== "todas")
+    params.set("escopo", get("escopo").value);
+  if (get("corte").value !== "1") params.set("corte", get("corte").value);
+  params.set(
+    "delta",
+    String(tabela.pontos[Number(get("deslocamento").value)][0]),
+  );
+  url.search = params;
+  if (hash) url.hash = hash;
+  history.replaceState(null, "", url);
+  get("copiado").textContent = "";
+  get("resposta").textContent = "";
+  return url.href;
+}
+
+async function copiar(hash, id) {
+  const url = atualizarUrl(hash);
+  try {
+    await navigator.clipboard.writeText(url);
+    get(id).textContent = "Link copiado";
+  } catch {
+    const campo = document.createElement("input");
+    campo.readOnly = true;
+    campo.value = url;
+    campo.setAttribute("aria-label", "Link para copiar");
+    get(id).replaceChildren(campo);
+    campo.select();
+  }
+}
+
+function origens(e, linha, j) {
+  const pagina = [107 - (Number(e.slice(0, 4)) - 2023), 13, 27, 98][j];
+  const a = document.createElement("a");
+  a.href = tabela.fontes[e] + "#page=" + pagina;
+  a.textContent = texto(linha[j]);
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.setAttribute(
+    "aria-label",
+    a.textContent +
+      " · " +
+      campos[j] +
+      " · " +
+      edicao(e) +
+      ", PDF, página " +
+      pagina +
+      " em nova aba",
+  );
+  a.title = "Fonte · página " + pagina;
+  return a;
+}
+
+function comparar() {
+  const [nome, modelo, de, ate] = seletores.map((el) => el.value);
+  const n = tabela.setores.indexOf(nome),
+    j = modelos[modelo];
+  const [a, b] = [de, ate].map((e) => tabela.valores[e][n]);
+  get("rotulo-de").textContent = edicao(de);
+  get("rotulo-ate").textContent = edicao(ate);
+  get("v-de").textContent = percentual(a[j]);
+  get("v-ate").textContent = percentual(b[j]);
+  const mudanca = 100 * (b[j] - a[j]);
+  get("mudanca").textContent =
+    (Math.abs(mudanca) < 0.005 && mudanca !== 0
+      ? (mudanca < 0 ? "↓" : "↑") + " <0,01"
+      : assinado(mudanca)) + " p.p.";
+  get("unidade").textContent =
+    nome + " · " + (modelo === "escala" ? "Escala" : modelo.toUpperCase());
+  get("percorrer").value = String(edicoes.indexOf(ate));
+  get("percorrer").setAttribute("aria-valuetext", edicao(ate));
+  get("serie").replaceChildren(
+    ...edicoes.map((e) => {
+      const bar = document.createElement("i");
+      bar.style.height = percentualCSS(tabela.valores[e][n][j]);
+      if (e === de) bar.classList.add("origem");
+      if (e === ate) bar.classList.add("destacado");
+      return bar;
+    }),
+  );
+  get("data-de").textContent = curta(de);
+  get("data-ate").textContent = curta(ate);
+  const iguais = campos.filter((_, key) => a[key] === b[key]).length;
+  get("linha").textContent = iguais + " de 4 iguais";
+  const corpo = get("originais").querySelector("tbody");
+  corpo.replaceChildren();
+  campos.forEach((titulo, key) => {
+    const tr = corpo.insertRow();
+    const th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = titulo;
+    tr.append(th);
+    tr.insertCell().append(origens(de, a, key));
+    tr.insertCell().append(origens(ate, b, key));
+    if (a[key] !== b[key]) tr.className = "revisto";
+  });
+  const url = new URL("./", location.href);
+  url.search = new URLSearchParams({
+    ano: "2023",
+    indicador: modelo === "vrs" ? "dea" : modelo,
+    subsetor: nome,
+  });
+  if (studyLocale !== "pt-BR") url.searchParams.set("lang", studyLocale);
+  url.hash = "dados";
+  get("ver-ano").href = url.href;
+  for (const btn of document.querySelectorAll("[data-exemplo]")) {
+    const atual = exemplos[btn.dataset.exemplo].every(
+      (valor, i) => valor === seletores[i].value,
+    );
+    btn.setAttribute("aria-pressed", String(atual));
+  }
+}
+
+function escolher(opcao) {
+  seletores.forEach((sel, i) => {
+    const valor = opcao[i];
+    sel.value = [...sel.options].some((o) => o.value === valor)
+      ? valor
+      : exemplos.couros[i];
+  });
+  comparar();
+}
+
+function percentualCSS(valor) {
+  return 100 * valor + "%";
+}
+
+function plano(delta) {
+  const entrada = (nome) =>
+    tabela.valores["2024-10"][tabela.setores.indexOf(nome)];
+  const [ic, kc] = entrada("Couros e Similares");
+  const [iv, kv] = entrada("Vestuário e Calçados");
+  const [origem, kd] = entrada("Diversos");
+  const id = origem + delta;
+  // Igualar K da mistura ao de Couros. O numerador ainda cabe em um inteiro exato.
+  const folga = ((ic - iv) * (kv - kd) - (id - iv) * (kv - kc)) / (kv - kd);
+  const max = id > 4000000 ? 14000000 : 4000000;
+  const x = (i) => 37 + (453 * i) / max,
+    y = (k) => 239 - (200 * k) / 5000000;
+  function attr(id, attrs) {
+    for (const [k, v] of Object.entries(attrs))
+      get(id).setAttribute(k, String(v));
+  }
+  get("meio-icms").textContent = String(max / 2000000);
+  get("max-icms").textContent = String(max / 1000000);
+  attr("orcamento", { width: x(ic) - 37, height: 239 - y(kc), y: y(kc) });
+  attr("segmento", { x1: x(iv), y1: y(kv), x2: x(id), y2: y(kd) });
+  attr("p-vest", { cx: x(iv), cy: y(kv) });
+  attr("p-div", { cx: x(id), cy: y(kd) });
+  attr("p-couros", { cx: x(ic), cy: y(kc) });
+  attr("p-mix", { cx: x(ic - folga), cy: y(kc) });
+  attr("t-vest", { x: x(iv) + 12, y: y(kv) + 1 });
+  attr("t-div", {
+    x: x(id) > 380 ? x(id) - 10 : x(id) + 10,
+    y: y(kd) + 22,
+    "text-anchor": x(id) > 380 ? "end" : "start",
+  });
+  attr("t-couros", { x: x(ic) + 18, y: y(kc) - 11 });
+  get("folga").textContent =
+    "Com o mesmo investimento de Couros, a mistura fica R$ " +
+    texto(Math.abs(folga), 2) +
+    (folga < 0 ? " acima" : " abaixo") +
+    " do limite de ICMS.";
+}
+
+function simular(i) {
+  const [delta, vrs, crs] = tabela.pontos[i];
+  plano(delta);
+  const valor = "R$ " + texto(delta);
+  get("deslocamento").value = String(i);
+  get("deslocamento").setAttribute("aria-valuetext", valor);
+  get("delta").textContent = valor;
+  get("v-sim").textContent = percentual(vrs);
+  get("c-sim").textContent = percentual(crs);
+  get("b-vrs").style.width = percentualCSS(vrs);
+  get("b-crs").style.width = percentualCSS(crs);
+  for (const [id, d] of [
+    ["antes-limiar", 2110665],
+    ["depois-limiar", 2110666],
+    ["zerar", 0],
+  ])
+    get(id).setAttribute("aria-pressed", String(delta === d));
+}
+
+function produtividade(escolha) {
+  trocas.forEach((el, i) => {
+    el.checked = escolha[i] === "1";
+  });
+  const m = tabela.cenarios[escolha];
+  const real = escolha === "000000" || escolha === "111111";
+  get("tipo-dados").textContent = real
+    ? "Edição de dezembro de " + (escolha === "000000" ? "2023" : "2024")
+    : "Simulação · " +
+      trocas.filter((el) => el.checked).length +
+      " de 6 blocos atualizados";
+  get("indice").textContent = texto(m, 6);
+  get("sentido").textContent =
+    assinado((m - 1) * 100) + "% por transição anual";
+  get("nivel").style.width = percentualCSS(Math.abs(m - 1) / 0.05);
+  get("nivel").classList.toggle("negativo", m < 1);
+  for (const b of document.querySelectorAll("[data-cenario]"))
+    b.setAttribute("aria-pressed", String(b.dataset.cenario === escolha));
+}
+
+function filtrar() {
+  const escopo = get("escopo").value;
+  const [total, seguras, casos] = tabela.triagem[escopo][get("corte").value];
+  const abertas = total - seguras;
+  get("dispensa").textContent = texto(seguras);
+  get("abertas").textContent = texto(abertas);
+  get("superam").textContent = texto(casos);
+  get("faixa-segura").style.width = percentualCSS(seguras / total);
+  get("faixa-incerta").style.width = percentualCSS(abertas / total);
+  get("faixa-fora").style.width = percentualCSS(abertas ? casos / abertas : 0);
+  const recorte = {
+    todas: "2019 a 2025, inclusive tabelas idênticas.",
+    revistas: "2019 a 2025, só quando mudou ao menos uma das outras linhas.",
+    2023: "2023 nas 33 edições, inclusive tabelas idênticas.",
+  };
+  get("amostra").textContent =
+    texto(total) +
+    " comparações com linha própria intacta · " +
+    recorte[escopo] +
+    " A faixa clara inclui os casos que passaram da margem, marcados em laranja.";
+}
+
+async function iniciar() {
+  get("aviso").textContent = "Carregando as edições e os cenários…";
+  const res = await fetch("./revisoes.json");
+  exigir(res.ok);
+  tabela = await res.json();
+  edicoes = conferir(tabela);
+  for (const n of [...tabela.setores].sort((a, b) =>
+    a.localeCompare(b, "pt-BR"),
+  ))
+    get("setor").add(new Option(n, n));
+  for (const id of ["de", "ate"])
+    for (const e of edicoes) get(id).add(new Option(edicao(e), e));
+  escolher(["subsetor", "modelo", "de", "ate"].map((k) => query.get(k)));
+  for (const sel of seletores)
+    sel.onchange = () => {
+      comparar();
+      atualizarUrl("edicoes");
+    };
+  for (const b of document.querySelectorAll("[data-exemplo]"))
+    b.onclick = () => {
+      escolher(exemplos[b.dataset.exemplo]);
+      atualizarUrl("edicoes");
+    };
+  const periodo = get("percorrer");
+  periodo.oninput = () => {
+    get("ate").value = edicoes[Number(periodo.value)];
+    comparar();
+  };
+  periodo.onchange = () => atualizarUrl("edicoes");
+  const passador = get("deslocamento");
+  passador.max = String(tabela.pontos.length - 1);
+  passador.oninput = () => simular(Number(passador.value));
+  passador.onchange = () => atualizarUrl("limiar");
+  for (const [id, d] of [
+    ["antes-limiar", 2110665],
+    ["depois-limiar", 2110666],
+    ["zerar", 0],
+  ])
+    get(id).onclick = () => {
+      simular(tabela.pontos.findIndex((p) => p[0] === d));
+      atualizarUrl("limiar");
+    };
+  const inicio = tabela.pontos.findIndex(
+    (p) => String(p[0]) === query.get("delta"),
+  );
+  simular(
+    inicio >= 0 ? inicio : tabela.pontos.findIndex((p) => p[0] === 2110665),
+  );
+  produtividade(
+    Object.hasOwn(tabela.cenarios, query.get("cenario"))
+      ? query.get("cenario")
+      : "000000",
+  );
+  for (const b of document.querySelectorAll("[data-cenario]"))
+    b.onclick = () => {
+      produtividade(b.dataset.cenario);
+      atualizarUrl("produtividade");
+    };
+  for (const input of trocas)
+    input.onchange = () => {
+      produtividade(codigo());
+      atualizarUrl("produtividade");
+    };
+  get("link-edicoes").onclick = () => copiar("edicoes", "copiado");
+  get("link-cenario").onclick = () => copiar("produtividade", "resposta");
+  for (const id of ["escopo", "corte"]) {
+    if ([...get(id).options].some((o) => o.value === query.get(id)))
+      get(id).value = query.get(id);
+    get(id).onchange = () => {
+      filtrar();
+      atualizarUrl("triagem");
+    };
+  }
+  filtrar();
+  for (const id of ["simulador", "comparador", "laboratorio", "faixas"])
+    get(id).hidden = false;
+  get("indisponivel").hidden = true;
+  const alvo = get(location.hash.slice(1));
+  if (alvo) {
+    await document.fonts.ready;
+    if (alvo.tagName === "DETAILS") alvo.open = true;
+    alvo.scrollIntoView();
+  }
+}
+
+iniciar().catch(() => {
+  get("aviso").textContent =
+    "Não foi possível carregar o experimento. A nota e as tabelas estão disponíveis abaixo.";
+  get("recarregar").hidden = false;
+  get("recarregar").onclick = () => location.reload();
+});
