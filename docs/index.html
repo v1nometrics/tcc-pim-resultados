@@ -129,7 +129,7 @@
             </div>
             <div id="metrics" aria-live="polite"></div>
             <p class="hint" id="sample"></p>
-            <div class="presets" aria-label="Exemplos">
+            <div class="presets" role="group" aria-label="Exemplos">
               <button id="pairScale">Ver diferença de escala</button
               ><button id="pairGap">Ver hiato tecnológico</button>
             </div>
@@ -195,7 +195,16 @@
               <button aria-pressed="true" id="annual">137 observações</button
               ><button aria-pressed="false" id="means">23 médias</button>
             </div>
-            <div id="plot" aria-label="Projeção dos perfis produtivos"></div>
+            <div
+              id="plot"
+              role="group"
+              aria-label="Projeção dos perfis produtivos"
+              aria-describedby="plotHelp"
+            ></div>
+            <p class="hint" id="plotHelp">
+              Use as setas para percorrer os pontos ou escolha um subsetor para
+              isolar sua trajetória.
+            </p>
             <label class="picker"
               >Destacar subsetor<select id="highlight">
                 <option value="">Todos os subsetores</option>
@@ -323,7 +332,12 @@
         </div>
         <details class="rank">
           <summary>Ver a tabela completa por intervalo e perfil</summary>
-          <div class="scroll">
+          <div
+            class="scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Decomposição da produtividade por intervalo e perfil"
+          >
             <table>
               <thead>
                 <tr>
@@ -390,7 +404,7 @@
               <p id="unit"></p>
               <div id="change"></div>
             </div>
-            <div id="series" aria-label="Série anual"></div>
+            <div id="series" role="group" aria-label="Série anual"></div>
           </div>
           <p id="note"></p>
           <details class="rank" id="list">

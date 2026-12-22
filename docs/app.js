@@ -368,8 +368,16 @@ async function start() {
         "select, #copy, .presets button, #modes button, .legend button",
       )
       .forEach((n) => (n.disabled = true));
-    el("status").textContent =
-      "Não foi possível carregar os dados. Recarregue a página ou consulte os CSVs no repositório.";
+    const retry = make("button", "Tentar de novo");
+    retry.id = "retry";
+    retry.onclick = () => location.reload();
+    const pdf = make("a", "Abrir a síntese em PDF");
+    pdf.href = "pesquisa-pim.pdf";
+    el("status").replaceChildren(
+      "Não foi possível carregar os dados.",
+      retry,
+      pdf,
+    );
   }
 }
 start();
@@ -440,7 +448,32 @@ function research(extra) {
       "TGR " + fmt(average(rows, "tgr"), 3),
     ].join(" · ");
   }
+  // Um único ponto na ordem de tabulação, mesmo após uma troca de filtro.
+  const plot = el("plot");
+  let visible = [];
+  function setCurrent(button) {
+    const current = plot.querySelector('[tabindex="0"]');
+    if (current) current.tabIndex = -1;
+    button.tabIndex = 0;
+  }
+  plot.onkeydown = (e) => {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    const i = visible.indexOf(e.target);
+    if (i < 0) return;
+    const next = {
+      ArrowRight: i + 1,
+      ArrowDown: i + 1,
+      ArrowLeft: i - 1,
+      ArrowUp: i - 1,
+      Home: 0,
+      End: visible.length - 1,
+    };
+    if (!Object.hasOwn(next, e.key)) return;
+    e.preventDefault();
+    visible[(next[e.key] + visible.length) % visible.length].focus();
+  };
   function filter(n = "", g = "") {
+    visible = [];
     picker.value = n;
     for (const b of legend) b.setAttribute("aria-pressed", b.dataset.g === g);
     for (const p of points) {
@@ -451,8 +484,11 @@ function research(extra) {
           : true;
       p.b.classList.toggle("faint", !active);
       p.b.classList.toggle("related", Boolean(n) && active);
-      p.b.tabIndex = active ? 0 : -1;
+      p.b.tabIndex = -1;
+      p.b.setAttribute("aria-hidden", !active || p.b.disabled);
+      if (active && !p.b.disabled) visible.push(p.b);
     }
+    if (visible.length) setCurrent(visible[0]);
     el("detail").textContent = n
       ? describe(n)
       : g !== ""
@@ -482,14 +518,16 @@ function research(extra) {
       b.classList.toggle("avg", avg);
       const label = describe(n, avg ? null : y);
       b.setAttribute("aria-label", label);
-      b.onfocus =
-        b.onmouseenter =
-        b.onclick =
-          () => {
-            el("detail").textContent = label;
-            for (const point of points)
-              point.b.classList.toggle("related", point.n === n);
-          };
+      const inspectPoint = () => {
+        el("detail").textContent = label;
+        for (const point of points)
+          point.b.classList.toggle("related", point.n === n);
+      };
+      b.onmouseenter = inspectPoint;
+      b.onfocus = b.onclick = () => {
+        setCurrent(b);
+        inspectPoint();
+      };
     }
     filter(picker.value, group);
   }

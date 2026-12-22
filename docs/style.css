@@ -859,7 +859,28 @@ td {
 #series i {
   margin-top: 10px;
 }
+.scroll:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+#plotHelp {
+  margin: 0 0 12px;
+}
+#plot .dot:focus-visible {
+  z-index: 5;
+  outline-offset: 3px;
+}
+#status button,
+#status a {
+  padding: 10px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .failed #status {
+  display: flex;
+  align-items: center;
+  gap: 0 24px;
+  flex-wrap: wrap;
   position: fixed;
   left: 0;
   bottom: 0;
@@ -916,7 +937,7 @@ td {
     gap: 2px;
   }
   #parts > div {
-    grid-template-columns: 38% 1fr 5ch;
+    grid-template-columns: minmax(13ch, 38%) 1fr 5ch;
   }
   #series button {
     overflow-wrap: anywhere;

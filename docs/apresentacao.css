@@ -141,21 +141,21 @@ article > * {
 }
 h1,
 h2,
-h3,
 p,
 figure {
   margin: 0;
   font-weight: 450;
 }
-h1,
-h2 {
+h1 {
   font-size: 5.55cqw;
   letter-spacing: -0.074em;
   line-height: 0.98;
   text-wrap: balance;
 }
-h1 {
-  font-size: 6.6cqw;
+@media print, screen and (min-width: 851px) and (min-height: 491px) {
+  section:first-child h1 {
+    font-size: 6.6cqw;
+  }
 }
 p {
   margin-top: 2cqw;
@@ -168,7 +168,7 @@ p {
   line-height: 1.4;
   margin-top: 1.55cqw;
 }
-h3 {
+h2 {
   margin: 2.25cqw 0 0.4cqw;
   font-size: 2.38cqw;
   letter-spacing: -0.05em;
@@ -316,7 +316,10 @@ td:last-child {
   color: var(--accent);
   letter-spacing: -0.06em;
 }
-.closing h3 {
+.closing figcaption {
+  color: #173f5b;
+}
+.closing h2 {
   border-top: 1px solid;
   padding-top: 1cqw;
 }
@@ -358,11 +361,10 @@ td:last-child {
     padding: 32px 0;
     gap: 32px;
   }
-  h1,
-  h2 {
+  h1 {
     font-size: clamp(39px, 10.4vw, 70px);
   }
-  h3 {
+  h2 {
     font-size: 23px;
     margin: 21px 0 7px;
   }
