@@ -15,15 +15,15 @@ class Pacote(unittest.TestCase):
         linha = next(r for r in arquivo if r["subsetor"] == "Brinquedos" and r["ano"] == 2023)
         novo = painel_verificado(
             [
-                dict(
-                    subsetor="Brinquedos",
-                    ano=2023,
-                    vrs=0.863,
-                    crs=0.213,
-                    escala=0.247,
-                    interno=1,
-                    tgr=0.863,
-                )
+                {
+                    "subsetor": "Brinquedos",
+                    "ano": 2023,
+                    "vrs": 0.863,
+                    "crs": 0.213,
+                    "escala": 0.247,
+                    "interno": 1,
+                    "tgr": 0.863,
+                }
             ],
             [],
             [linha],
@@ -44,6 +44,9 @@ class Pacote(unittest.TestCase):
                 "pos_artigo/dados/ipca.csv",
                 "docs/painel.json",
                 "tests/test_ponte.py",
+                "tests/test_rateio.py",
+                "data/interim/rateio_federal_descritivo.csv",
+                "pos_artigo/resultados/rateio_resumo.csv",
             }
             <= itens.keys()
         )

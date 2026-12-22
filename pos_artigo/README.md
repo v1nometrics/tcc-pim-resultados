@@ -185,6 +185,12 @@ A fronteira global é fixa dentro de cada cenário. Por cancelamento dos termos 
 
 [Transições](resultados/pares.csv) · [Períodos](resultados/periodos.csv) · [Edições e janelas](resultados/janelas.csv) · [Retiradas](resultados/influencia_global.csv) · [Trocas](resultados/troca_setor.csv) · [Referenciais](resultados/referenciais.csv) · [Contribuições](resultados/ponte.csv) · [Extensão](resultados/extensao.csv)
 
+## A divisão do insumo também pode determinar a resposta
+
+O [teste de rateio](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#rateio) mantém o painel de 2018–2023 e distribui um valor hipotético adicional. Se o total adicional igualar o ICMS usado no modelo em cada ano, a média dos 137 escores passa a 75,79% com a divisão pelo investimento e a 91,31% pelo faturamento. A divisão igual ou pelo próprio ICMS preserva os 81,98%. Os dois valores extremos delimitam as misturas convexas das quatro regras com os mesmos coeficientes em cada ano.
+
+A [demonstração](rateio.md) também explica por que uma queda da média é incompatível com o rateio proporcional ao faturamento sob as condições descritas no artigo. O cálculo original do teste de sensibilidade segue sem identificação suficiente para reproduzi-lo. A auditoria dos [pesos do acervo](resultados/pesos_rateio.csv) é separada da simulação. Para verificar os 4.932 resultados das nove cotas use `python -m pos_artigo --check`.
+
 ## O que sustenta o exercício
 
 - [Charnes, Cooper e Rhodes (1978)](https://doi.org/10.1016/0377-2217(78)90138-8) e [Banker, Charnes e Cooper (1984)](https://doi.org/10.1287/mnsc.30.9.1078) fundamentam as duas hipóteses de escala. A restrição de convexidade é decisiva em Couros.

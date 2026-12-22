@@ -15,8 +15,10 @@ def fontes_pacote():
     nomes = {
         "pos_artigo/README.md",
         "pos_artigo/protocolo.md",
+        "pos_artigo/rateio.md",
         "data/processed/painel_com_cluster.csv",
         "data/processed/dea_scores.csv",
+        "data/interim/rateio_federal_descritivo.csv",
         "docs/painel.json",
         "docs/malmquist-global.csv",
         "docs/painel-verificado.json",
@@ -29,6 +31,7 @@ def fontes_pacote():
         "certificado",
         "confronto",
         "triagem",
+        "rateio",
         "ponte",
         "pos_artigo",
         "publicar_nota",

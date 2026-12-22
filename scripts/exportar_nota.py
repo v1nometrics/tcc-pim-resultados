@@ -52,15 +52,62 @@ def figuras(page, url):
     )
 
 
+def figura_rateio():
+    """Distância entre as duas regras extremas para cinco orçamentos simulados."""
+    dados = json.loads((DOCS / "revisoes.json").read_text(encoding="utf-8"))
+    medias = {r[0]: r[2:5] for r in dados["rateio"]["Todos"]}
+
+    def pct(v):
+        return f"{v:.2%}".replace(".", ",")
+
+    k, i, f = medias[100]
+    if [pct(v) for v in (k, i, f, f - k)] != ["75,79%", "81,98%", "91,31%", "15,52%"]:
+        raise ValueError("O texto sobre as regras de rateio precisa de revisão.")
+
+    def y(v):
+        return 44 + 640 * (0.95 - v)
+
+    svg = [
+        (
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 254" role="img" '
+            'aria-label="O escore sobe quando o rateio acompanha a receita e cai pelo investimento." '
+            'font-family="Mono" font-size="16" fill="currentColor">'
+        ),
+        '<text x="0" y="16" fill="#96d3ff">● Faturamento</text>',
+        '<text x="720" text-anchor="end" y="16" fill="#ffc297">Investimento ■</text>',
+        f'<path d="M5 {y(i)}H715" stroke="#adbfcd" stroke-dasharray="4 4"/>',
+        '<path d="M5 222H715" stroke="#607787"/>',
+    ]
+    for b in (0, 50, 100, 150, 200):
+        k, base, f = medias[b]
+        x = 58 + 3 * b
+        svg.append(f'<g transform="translate({x} 0)" text-anchor="middle">')
+        if b:
+            svg.extend(
+                [
+                    f'<path d="M0 {y(k)}V{y(f)}" stroke="#adbfcd" stroke-width="2"/>',
+                    f'<circle cy="{y(f)}" r="5" fill="#96d3ff"/>',
+                    f'<rect x="-5" y="{y(k) - 5}" width="10" height="10" fill="#ffc297"/>',
+                    f'<text y="{y(f) - 12}" fill="#96d3ff">{pct(f)}</text>',
+                    f'<text y="{y(k) + 24}" fill="#ffc297">{pct(k)}</text>',
+                ]
+            )
+        else:
+            svg.append(f'<circle cy="{y(base)}" r="5"/><text y="{y(base) - 14}">{pct(base)}</text>')
+        svg.append(f'<text y="247">{b}%</text></g>')
+    return "".join(svg) + "</svg>"
+
+
 def imprimir(page, serie, plano):
     page.goto(TEXTO.as_uri())
     page.emulate_media(media="print")
+    page.locator("#reguas").evaluate("(e,s)=>e.innerHTML=s", figura_rateio())
     page.locator("#serie").evaluate("(e,s)=>e.innerHTML=s", serie)
     page.locator("#geometria").evaluate("(e,s)=>e.innerHTML=s", plano)
     page.evaluate("document.fonts.ready")
     if not page.evaluate('document.fonts.check("16px Geist") && document.fonts.check("12px Mono")'):
         raise ValueError("Fontes ausentes.")
-    expect(page.locator("section")).to_have_count(10)
+    expect(page.locator("section")).to_have_count(11)
     medidas = page.locator("section").evaluate_all("""els=>els.map(e=>{
       const a=e.querySelector('article').getBoundingClientRect()
       const f=e.querySelector('footer').getBoundingClientRect()

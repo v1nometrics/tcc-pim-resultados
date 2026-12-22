@@ -158,7 +158,7 @@
         <a href="#limiar"><b>02</b> O salto</a>
         <a href="#blocos"><b>03</b> Outros casos</a>
         <a href="#produtividade"><b>04</b> Produtividade</a>
-        <a href="#metodo"><b>05</b> Correções</a>
+        <a href="#metodo"><b>05</b> Cálculos</a>
         <a href="#fontes"><b>06</b> Fontes</a>
       </div>
     </div>
@@ -181,8 +181,8 @@
         </div>
         <div id="indisponivel">
           <p>
-            Para Couros em 2023, o escore calculado foi de 22,95% com a
-            edição de outubro de 2024 e de 100% com a de novembro.
+            Para Couros em 2023, o escore calculado foi de 22,95% com a edição
+            de outubro de 2024 e de 100% com a de novembro.
           </p>
           <p id="aviso" role="status">
             Os resultados principais estão no texto. Para conferir as 759
@@ -904,6 +904,177 @@
               O teste registra influência. Não há razão para excluir qualquer
               desses subsetores do painel principal.
             </p>
+          </div>
+        </details>
+        <div id="rateio" class="study-note">
+          <div>
+            <p class="kicker">Teste de sensibilidade <b>/</b> 2018–2023</p>
+            <h3>A mesma verba, três resultados.</h3>
+          </div>
+          <div>
+            <p>
+              Quanto da eficiência vem da regra que usamos para dividir um valor
+              sem informação por subsetor?
+            </p>
+            <p>
+              Imagine que, em cada ano, haja uma verba adicional igual ao ICMS
+              restituído na amostra. Mantive os 137 registros. Mudei apenas a
+              forma de repartir esse valor entre os subsetores.
+            </p>
+            <p>
+              Pelo investimento, a eficiência técnica média ficou em
+              <strong>75,79%</strong>. Em partes iguais ou pelo ICMS,
+              <strong>81,98%</strong>. Pelo faturamento,
+              <strong>91,31%</strong>. Ninguém produziu mais ou contratou uma
+              pessoa sequer nessa simulação.
+            </p>
+          </div>
+        </div>
+        <figure id="conta-rateio" hidden>
+          <div class="allotment">
+            <div class="budget">
+              <label
+                >Quem comparar
+                <select id="grupo-rateio">
+                  <option value="Todos">Painel completo</option>
+                </select>
+              </label>
+              <label for="cota">Verba adicional em cada ano</label>
+              <div class="budget-number">
+                <strong id="pct-rateio">100%</strong> do ICMS
+              </div>
+              <input
+                id="cota"
+                type="range"
+                min="0"
+                max="8"
+                value="6"
+                step="1"
+                aria-describedby="ref-rateio"
+              />
+              <div aria-hidden="true" class="ticks">
+                <span style="left: 0%">0</span><span style="left: 12.5%">1</span
+                ><span style="left: 25%">5</span
+                ><span style="left: 37.5%">10</span
+                ><span style="left: 50%">25</span
+                ><span style="left: 62.5%">50</span
+                ><span style="left: 75%">100</span
+                ><span style="left: 87.5%">150</span
+                ><span style="left: 100%">200</span>
+              </div>
+              <p id="ref-rateio">
+                Nove cenários em % do ICMS. Em 0%, vale a base original. O total
+                de cada ano é repartido entre todos os subsetores, mesmo ao
+                selecionar um só.
+              </p>
+            </div>
+            <div class="rules" aria-live="polite" aria-atomic="true">
+              <p class="kicker">Escore médio · VRS <span>Na fronteira</span></p>
+              <div class="rule-F">
+                <div class="rule-values">
+                  <span>Faturamento</span
+                  ><small class="frontier-count" id="fronteira-F"></small
+                  ><strong id="media-F"></strong>
+                </div>
+                <span class="rule-track" aria-hidden="true"
+                  ><i id="barra-F"></i
+                ></span>
+              </div>
+              <div class="rule-I">
+                <div class="rule-values">
+                  <span>Partes iguais ou ICMS</span
+                  ><small class="frontier-count" id="fronteira-I"></small
+                  ><strong id="media-I"></strong>
+                </div>
+                <span class="rule-track" aria-hidden="true"
+                  ><i id="barra-I"></i
+                ></span>
+              </div>
+              <div class="rule-K">
+                <div class="rule-values">
+                  <span>Investimento</span
+                  ><small class="frontier-count" id="fronteira-K"></small
+                  ><strong id="media-K"></strong>
+                </div>
+                <span class="rule-track" aria-hidden="true"
+                  ><i id="barra-K"></i
+                ></span>
+              </div>
+              <p id="intervalo-rateio"></p>
+            </div>
+          </div>
+          <figcaption class="rate-caption">
+            <span
+              >A marca branca indica a média recalculada sem o adicional. Cada
+              observação da base de dezembro de 2023 tem peso igual. O valor
+              extra é hipotético. Nenhuma regra estima quanto cada subsetor
+              recebeu.</span
+            >
+            <button id="link-rateio" type="button">Copiar simulação ↗</button>
+            <span role="status" id="copiado-rateio"></span>
+          </figcaption>
+        </figure>
+        <details>
+          <summary>
+            Por que dividir pelo faturamento só pode elevar ou manter o escore?
+          </summary>
+          <div class="detail-body">
+            <p>
+              O faturamento já é um dos resultados que os pares devem superar.
+              Se o custo atribuído cresce na mesma proporção da receita, cada
+              real a mais que a referência promete produzir também pesa contra
+              ela no limite fiscal.
+            </p>
+            <p>
+              Para uma combinação admissível, escreva ΔF, ΔK e ΔI como as
+              diferenças de faturamento, investimento e ICMS em relação ao
+              subsetor avaliado. Ao buscar expansão de pelo menos um, ΔF ≥ 0 e
+              ΔK ≤ 0. Antes do rateio, exigimos ΔI ≤ 0.
+            </p>
+            <p>
+              Ao ratear pela receita, a condição vira ΔI + aΔF ≤ 0, com a ≥ 0.
+              Ela fica mais exigente. A expansão máxima só pode diminuir ou
+              ficar igual. O escore, que é o inverso da expansão, só pode subir
+              ou ficar igual. Pelo investimento ocorre o inverso. Com o ICMS só
+              muda a unidade. Partes iguais se cancelam porque os pesos dos
+              pares somam um.
+            </p>
+            <p>
+              Por isso, as duas pontas do gráfico limitam também qualquer
+              mistura dessas quatro regras com os mesmos pesos de rateio para
+              todos. A prova vale no modelo anual a produtos com retornos
+              variáveis e amostra fixa. A direção do resultado é uma
+              consequência da fórmula.
+            </p>
+            <a
+              href="https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/rateio.md"
+              >Ver a demonstração e o exemplo numérico ↗</a
+            >
+          </div>
+        </details>
+        <details>
+          <summary>O que isso muda na leitura do artigo?</summary>
+          <div class="detail-body">
+            <p>
+              A queda da média de 0,821 para 0,820, registrada no teste de
+              sensibilidade, não se reproduz pela regra descrita se só o rateio
+              pelo faturamento variar. Refazer a própria base já leva a média de
+              0,821 a 0,820, sem acrescentar verba alguma.
+            </p>
+            <p>
+              Também comparei as participações no faturamento da tabela
+              descritiva antiga com as da base final. Em 115 dos 137 registros
+              elas diferem. A tabela era descritiva. Não é possível concluir que
+              esses pesos tenham sido usados no teste do artigo.
+            </p>
+            <p>
+              Até recuperar a execução exata, trato a robustez fiscal como uma
+              questão em aberto.
+            </p>
+            <a
+              href="https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/resultados/rateio.csv"
+              >Baixar as contas por subsetor e ano ↗</a
+            >
           </div>
         </details>
         <div class="extension">

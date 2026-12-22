@@ -36,6 +36,7 @@ from .cadernos import (
 from .certificado import resolver
 from .confronto import confrontar
 from .ponte import comparar
+from .rateio import agregar, auditar_pesos, estimar
 from .relatorio import (
     SERIES,
     anuais,
@@ -399,6 +400,14 @@ def montar():
         )
         if abs(r["M"] - m["propria"]) > 1e-12:
             raise ValueError("Resultados divergentes para a janela balanceada.")
+    simulacoes = estimar()
+    totais, dados["rateio"] = agregar(simulacoes)
+    original = {(r["subsetor"], r["ano"]): r["vrs"] for r in hist}
+    if any(r["I"] != original[r["subsetor"], r["ano"]] for r in simulacoes):
+        raise ArithmeticError("As partilhas neutras deveriam preservar todos os VRS.")
+    salvar("pesos_rateio", auditar_pesos())
+    salvar("rateio", simulacoes)
+    salvar("rateio_resumo", totais)
     arquivos[SITE / "revisoes.json"] = json_bytes(dados)
     prova = serializar(reg) + reais_cert
     arquivos[DESTINO / "certificados.jsonl"] = b"".join(json_bytes(r) for r in prova)

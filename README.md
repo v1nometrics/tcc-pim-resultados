@@ -1,6 +1,8 @@
 # Incentivos fiscais no Polo Industrial de Manaus
 
-**O Eletroeletrônico concentrou 47,9% do faturamento do polo e atingiu a fronteira técnica nos seis anos da pesquisa. Por que sua eficiência média de escala foi de apenas 13,8%?**
+**Em 33 edições da SUFRAMA, Couros e Similares registra os mesmos 73 empregos em 2023. Faturamento, investimento e ICMS também se repetem. Por que o escore de eficiência passou de 22,95% para 100%?**
+
+[Testar a revisão de 2023](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html) · [Ler a nota em PDF](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.pdf) · [Ver as provas e as fontes](pos_artigo/README.md)
 
 [Ler o estudo](https://v1torres.dev/pt-BR/lab/tcc-pim) · [Consultar os dados](https://v1nometrics.github.io/tcc-pim-resultados/) · [Apresentar em tela cheia](https://v1nometrics.github.io/tcc-pim-resultados/apresentacao.html) · [Baixar a síntese em PDF](https://v1nometrics.github.io/tcc-pim-resultados/pesquisa-pim.pdf) · [Reproduzir os cálculos](#reprodução)
 
@@ -10,17 +12,28 @@ TCC de **Vinícius Torres Nóbrega Gomes** em Ciências Econômicas, Universidad
 
 ## Três caminhos para ler a pesquisa
 
-- [Compare o Eletroeletrônico com o Têxtil](https://v1torres.dev/pt-BR/lab/tcc-pim#eficiencia). Ambos atingem eficiência técnica de 1 com retornos variáveis. A eficiência média de escala do Têxtil chega a 0,959, ante 0,138 do Eletroeletrônico. Para este último, há cinco anos com escore de escala no acervo, pois falta o de 2020.
+- [Compare o Eletroeletrônico com o Têxtil](https://v1torres.dev/pt-BR/lab/tcc-pim#eficiencia). Ambos atingem eficiência técnica de 1 com retornos variáveis nos seis anos. A eficiência média de escala foi de 95,9% no Têxtil e 14,5% no Eletroeletrônico. No arquivo original, a média do Eletroeletrônico cobria cinco anos e era de 13,8%.
 - [Explore os três perfis produtivos](https://v1torres.dev/pt-BR/lab/tcc-pim#perfis). Ótico e Mineral Não Metálico atingem a fronteira do cluster em todos os anos. Diante do polo, seus escores médios são 0,383 e 0,341.
 - [Acompanhe a produtividade](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=malmquist_global&ano=2023#dados). Selecione um dos 23 subsetores, altere o ano, copie o link da seleção ou baixe a série completa.
 
-## Do TCC ao artigo
+## O que mudou depois do artigo
 
-**O índice global reproduzido é 1,016, um ganho médio de 1,6% por transição.** A [etapa 12](scripts/12_malmquist_global.py) reestima as fronteiras a partir dos insumos e produtos. Os 45 valores da tabela 4 do artigo coincidem a três casas decimais. Os [114 pares anuais](docs/malmquist-global.csv) incluem os componentes da produtividade.
+**O referencial pode mudar mesmo quando os dados do subsetor permanecem iguais.** Reconstituí as tabelas de 33 cadernos distintos, de dezembro de 2023 a outubro de 2026. A [nota de pesquisa](pos_artigo/README.md) acompanha uma revisão, testa explicações alternativas e mostra o que se repete fora de 2023.
+
+- [O salto de Couros](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#edicoes) aparece entre outubro e novembro de 2024. O total de ICMS de 2023 permaneceu igual. Uma única célula, o ICMS de Diversos, basta para reproduzir o salto numa simulação. A SUFRAMA publica as tabelas. Os escores são cálculos desta pesquisa.
+- [Uma hipótese que falhou](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#blocos) associava grandes mudanças a revisões que se compensavam. Fora de 2023 e das quatro datas de origem, ela não capturou nenhuma das sete mudanças acima de um ponto. Uma [verificação por limites](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#triagem) permite descartar variações dessa magnitude em 1.898 de 2.112 comparações com linha própria intacta e tabela revista.
+- [Os mesmos 92 pares de 2019 a 2023](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#produtividade) indicam −0,93% ou +1,94% por transição, conforme a edição usada para estimar a fronteira global. Na [extensão a 2021–2025](pos_artigo/resultados/janelas.csv), com outra referência, a média é +6,8%. A mudança de janela impede inferir aceleração a partir dessas médias.
+- [Uma verba hipotética do mesmo tamanho](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#rateio), distribuída de quatro formas, leva a médias entre 75,79% e 91,31%. A [prova com três unidades](pos_artigo/rateio.md) explica por que o rateio pelo faturamento não pode reduzir a eficiência VRS anual nas condições descritas. O teste fiscal do artigo exige reconferência.
+
+## Do TCC ao artigo e à conferência dos cálculos
+
+**O índice global reproduzido é 1,016, um ganho médio de 1,6% por transição.** A [etapa 12](scripts/12_malmquist_global.py) reestima as fronteiras a partir dos insumos e produtos. Na reprodução histórica, os 45 valores da tabela 4 do artigo coincidem a três casas decimais. Os [114 pares anuais](docs/malmquist-global.csv) incluem os componentes da produtividade.
+
+Refiz os cálculos com frações exatas e [verificação da solução e de seu limite](pos_artigo/resultados/certificados.jsonl). O Malmquist global passou de 1,016209 a 1,016234 e algumas parcelas da [tabela 4](pos_artigo/resultados/tabela4.csv) mudaram. Na [DEA anual](pos_artigo/resultados/auditoria.csv), cinco subsetores ficaram na fronteira em todos os anos. Brinquedos saiu da lista. Em 2023, [uma combinação de Têxtil e Naval](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#prova-brinquedos) já basta para refutar o escore 1.
 
 O TCC registrou 0,834 em 91 pares. A [auditoria das transições](verificacao/transicoes.md) encontrou uma razão invertida no cálculo da mudança tecnológica da etapa 10. Corrigindo só essa razão, o índice já passa a 1,007. Com a fronteira global nos mesmos pares, resulta em 0,978. A diferença entre o TCC e o artigo envolve fórmula, fronteira e cobertura. O código e os valores históricos continuam disponíveis para conferência.
 
-O [estudo no portfólio](https://v1torres.dev/pt-BR/lab/tcc-pim), em português, inglês e espanhol, explica os resultados capítulo a capítulo: eficiência e escala, perfis produtivos, produtividade, dados e conclusões. O [painel de dados](https://v1nometrics.github.io/tcc-pim-resultados/) guarda os números: consulta por indicador, subsetor e ano, CSV, apresentação, PDF e reprodução. Cada indicador do painel aponta para o capítulo que o interpreta. O [arquivo complementar](docs/pesquisa.json) preserva as coordenadas da projeção e os índices por período do portfólio (v1dev, revisão `ae1ea6a`, arquivos `pim-obs.json` e `pim-dea.json`). Acrescentamos as médias dos três clusters calculadas pela etapa 12. O [guia de consulta](PESQUISA.md) identifica as versões, divergências e fontes para cada medida.
+O [estudo](https://v1torres.dev/pt-BR/lab/tcc-pim) interpreta a pesquisa em português, inglês e espanhol. O [painel](https://v1nometrics.github.io/tcc-pim-resultados/) abre no recálculo. Troque a versão para [consultar os números do TCC e do artigo](https://v1nometrics.github.io/tcc-pim-resultados/?base=arquivo#dados). Cada indicador inclui uma ligação ao capítulo correspondente. O [arquivo complementar](docs/pesquisa.json) preserva as coordenadas da projeção e os índices históricos por período do portfólio (v1dev, revisão `ae1ea6a`), com as médias dos três clusters da etapa 12. O [guia de consulta](PESQUISA.md) identifica as versões, divergências e fontes para cada medida.
 
 ## O que os dados mostram
 
@@ -35,36 +48,41 @@ Entre 2022 e 2023, o faturamento real do conjunto analisado caiu de R$ 186,10 bi
 | 2022 | 186,10 | 110.936 | 45,64 | 12,85 |
 | 2023 | 173,47 | 112.555 | 49,45 | 13,24 |
 
-¹ Bilhões de reais de 2023. ² Pessoas ocupadas, média mensal. [Tabela original](outputs/tables/tab_media_ano.csv) · [Base por subsetor e ano](data/processed/painel_com_cluster.csv).
+¹ Bilhões de reais a preços médios de 2023. O investimento produtivo é a média mensal. ² Pessoas ocupadas, média mensal. [Tabela original](outputs/tables/tab_media_ano.csv) · [Base por subsetor e ano](data/processed/painel_com_cluster.csv).
 
-A amostra tem **137 observações de 23 subsetores**. Couros e Similares não operou em 2018. Bens de Informática está agregado a Eletroeletrônico. O ICMS restituído aproxima o incentivo estadual. A análise não permite atribuir mudanças de emprego ou faturamento à política fiscal.
+A amostra tem **137 observações de 23 subsetores**. O caderno não identifica o ICMS de Couros e Similares em 2018. Bens de Informática está agregado a Eletroeletrônico. O ICMS restituído aproxima o incentivo estadual. A análise não permite atribuir mudanças de emprego ou faturamento à política fiscal.
 
 ## Como ler os resultados
 
 | Etapa | Interpretação e limites | Evidência |
 | --- | --- | --- |
 | K-means | Os cinco critérios divergiram. A silhueta selecionou três clusters, com 1, 16 e 6 subsetores. Brinquedos ficou isolado. | [Validação](outputs/tables/tab_kmeans_validation.csv) · [Clusters](data/processed/subsetor_cluster_map.csv) |
-| DEA-VRS | A fronteira anual compara faturamento e emprego dados o CAPEX e o ICMS restituído. A média simples dos 137 escores foi 0,821. | [Escores](data/processed/dea_scores.csv) · [Fronteira](outputs/figures/fig_frontier_scatter.png) |
-| Metafronteira | Brinquedos forma um cluster unitário. Sem pares para comparação interna, seu escore no cluster é 1 por convenção. | [Razão de hiato tecnológico](outputs/tables/tab_metafrontier_tgr.csv) |
-| Malmquist original | O índice da etapa 10 preserva a razão invertida. Para análise, consulte a [reestimativa global](docs/malmquist-global.csv) e a [auditoria](verificacao/transicoes.md). | [Índices e componentes](data/processed/malmquist_results.csv) |
+| DEA-VRS | A fronteira anual compara faturamento e emprego dados o investimento produtivo médio mensal e o ICMS restituído. A média dos 137 escores foi 0,821 no arquivo e 0,820 no recálculo. Com peso igual por subsetor, passou de 0,818 a 0,817. | [Arquivo](data/processed/dea_scores.csv) · [Recálculo](pos_artigo/resultados/auditoria.csv) |
+| Metafronteira | Brinquedos forma um cluster unitário. Sem pares para comparação interna, seu escore no cluster é 1 por convenção. | [Razão de hiato tecnológico](pos_artigo/resultados/subsetores.csv) |
+| Malmquist original | O índice da etapa 10 preserva a razão invertida. Para análise, consulte a [reestimativa global](pos_artigo/resultados/pares.csv) e a [auditoria](verificacao/transicoes.md). | [Índices e componentes](data/processed/malmquist_results.csv) |
 | Segundo estágio | Regressão truncada com 2.000 replicações de bootstrap. Os coeficientes representam associações condicionais. | [Estimativas e intervalos](outputs/tables/tab_simar_wilson.csv) |
 
 A [classificação ambiental](outputs/tables/tabela_anexo_classificacao_ambiental.md) complementa a análise. A classificação por atividade não mede diretamente emissões ou impactos de cada estabelecimento.
 
 ## Reprodução
 
-**Ressalva sobre o segundo estágio.** A nova execução manteve os sinais e as classificações de significância da regressão, mas os coeficientes e os intervalos diferiram dos arquivados. Consulte a [comparação das duas versões](verificacao/README.md) antes de citar valores. Os dados do painel e os escores DEA foram reproduzidos.
+**Ressalva sobre o segundo estágio.** A nova execução manteve os sinais e as classificações de significância da regressão, mas os coeficientes e os intervalos diferiram dos arquivados. Consulte a [comparação das duas versões](verificacao/README.md) antes de citar valores. Essa comparação diz respeito aos escores históricos. O recálculo não inclui uma nova regressão.
 
 Use Python 3.13 a partir da raiz. A verificação dos arquivos publicados usa apenas a biblioteca padrão.
 
 ```sh
+python3 -m pos_artigo --provas
+python3 -m pos_artigo --check
+python3 -m pos_artigo.pacote --check
 python3 scripts/publicar.py --check
 python3 scripts/acervo.py --check
 python3 -m unittest discover -s tests -v
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Abra [localhost](http://127.0.0.1:8000/). O botão **Baixar CSV** exporta os 11 indicadores e o ICMS do modelo para todos os anos do subsetor escolhido. Sem filtro, exporta as 137 linhas. O arquivo usa ponto e vírgula e vírgula decimal. Na exportação, `malmquist` corresponde ao cálculo histórico e `malmquist_global` à etapa 12.
+Abra [localhost](http://127.0.0.1:8000/). O botão **Baixar CSV** exporta os 11 indicadores e o ICMS do modelo para todos os anos do subsetor escolhido. Sem filtro, exporta as 137 linhas. O arquivo usa ponto e vírgula e vírgula decimal. Na exportação, `malmquist` corresponde ao cálculo histórico e `malmquist_global` ao recálculo ou à etapa 12, conforme a versão selecionada.
+
+O [pacote de reprodução da nota](https://v1nometrics.github.io/tcc-pim-resultados/reproducao-pim.zip) inclui dados tabulados, código, testes e provas. Pode ser verificado offline, sem instalar dependências. A [coleta opcional](pos_artigo/README.md#reproduzir) confere os cadernos de origem, o IPCA e a PTAX.
 
 Para recalcular a partir dos insumos arquivados, instale [uv](https://docs.astral.sh/uv/) e execute em outro terminal.
 
@@ -82,15 +100,17 @@ Cada execução exige uma pasta nova. O modo rápido executa as etapas 06 a 10. 
 
 A reprodução começa nos [extratos arquivados](data/raw/), sem consultar APIs. As taxas anuais de câmbio foram recuperadas pela razão entre CAPEX em reais e em dólares no painel original. A execução direta da etapa 06 consulta o Banco Central e pode produzir diferenças. Os scripts 00 a 04 documentam a exploração e a coleta. As planilhas originais e os relatórios estão em [DADOS](DADOS/).
 
-### Verificar o site e gerar o PDF
+### Verificar o site e gerar os dois PDFs
 
-Com o servidor local acima ativo, execute os comandos a seguir. A apresentação em HTML e o PDF compartilham texto e gráficos. A impressão usa as fontes locais e o formato 16∶9. O mesmo comando gera a prévia [apresentacao.png](docs/apresentacao.png) a partir da primeira tela.
+Com o servidor local acima ativo, execute os comandos a seguir. A apresentação em HTML e o PDF compartilham texto e gráficos. A impressão usa as fontes locais e o formato 16∶9. O mesmo comando gera a prévia [apresentacao.png](docs/apresentacao.png) a partir da primeira tela. A [nota de pesquisa](docs/revisoes.pdf) tem onze páginas A4 e uma versão de leitura sem JavaScript na [página interativa](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html).
 
 ```sh
 uv pip install playwright
 .venv/bin/playwright install chromium
 .venv/bin/python tests/browser.py http://127.0.0.1:8000/
 .venv/bin/python scripts/exportar_pdf.py
+.venv/bin/python tests/revisoes_browser.py http://127.0.0.1:8000/
+.venv/bin/python scripts/exportar_nota.py --url http://127.0.0.1:8000/revisoes.html
 ```
 
 ## Pesquisa e continuidade com IA

@@ -4,15 +4,28 @@
 
 A [síntese visual](docs/pesquisa-pim.pdf) apresenta os achados do TCC e a revisão do artigo. O [painel](https://v1nometrics.github.io/tcc-pim-resultados/) permite conferir os subsetores. Para análises com IA, identifique o documento, a tabela, a população e a regra de agregação. Não trate os resultados de versões diferentes como uma única estimação.
 
+A [nota posterior](pos_artigo/README.md) faz duas coisas distintas. Primeiro, refaz os cálculos sobre os mesmos dados do trabalho. Depois, altera a edição dos dados. Na primeira comparação, o modelo histórico preserva o R$ 1 em Madeireiro. Na segunda, o zero observado permanece zero. Os escores são estimativas da pesquisa.
+
+| Versão | Como citar ou reproduzir |
+| --- | --- |
+| TCC | Use as tabelas arquivadas e as etapas 09 e 10. Informe as lacunas e a razão invertida no Malmquist. |
+| Artigo | Use a versão efetivamente lida e a etapa 12 para a tabela 4. A reprodução histórica confere as 45 células a três casas. |
+| Mesma base, nova solução | Consulte [os escores lado a lado](pos_artigo/resultados/auditoria.csv) e [a decomposição](pos_artigo/resultados/tabela4.csv). Esta é a leitura padrão do painel. |
+| Nova edição | Identifique o ano do dado, a data do caderno, o universo e a referência, própria ou conjunta. Veja o [manifesto](pos_artigo/dados/fontes.csv). |
+| Simulação | Informe quais linhas ou células foram trocadas. A conta com só o ICMS de Diversos alterado não fecha o total da tabela oficial. O [experimento com compensação](pos_artigo/resultados/simulacao.csv) conserva o total. |
+
+## O que se mantém e o que muda
+
 | Medida | Leitura dos dados |
 | --- | --- |
-| Eficiência técnica VRS | A média das médias dos 23 subsetores é 81,8%. A média das 137 observações é 82,1%. Couros e Similares tem cinco anos. |
-| Escala | A tabela 7 do TCC e o anexo B do artigo registram 0,138 para Eletroeletrônico (cinco escores). O CRS de 2020 está ausente no arquivo histórico. A reescala da etapa 12 recupera o escore de 2020 (0,176). Com seis anos, a média de escala fica em 0,145 (VRS igual a 1). |
+| Eficiência técnica VRS | Com o mesmo peso para cada subsetor, 81,8% no arquivo e 81,7% no recálculo. Nas 137 observações, 82,1% e 82,0%. Em Brinquedos, 2023 passa de 1 a 0,863. Há 67 casos de VRS igual a 1 no recálculo. |
+| Escala | A tabela 7 do TCC e o anexo B do artigo registram 0,138 para Eletroeletrônico (cinco escores). O CRS de 2020 está ausente no arquivo histórico. A reescala da etapa 12 recupera o escore de 2020 (0,176). Com seis anos, a média de escala fica em 0,145 (VRS igual a 1). O CRS de Duas Rodas em 2022 cai de 0,146 para 0,098. |
 | Hiato tecnológico | A tabela 7 do TCC (p. 45), o anexo B do artigo e a [base anual](data/processed/dea_scores.csv) coincidem. Isqueiros, Canetas e Barbeadores tem TGR médio de 0,962 e Relojoeiro, de 0,985. O TGR médio do cluster intensivo nos 36 registros é 0,71942 (0,720 no texto do artigo). |
 | Tratamento dos dados | A seção 4.3 do TCC descreve winsorização. A seção 4.1 do artigo a descarta. A [etapa 09](scripts/09_dea_vrs.py) usa a base processada sem aparar os extremos. |
 | Segmentação | A seção 4.2 do artigo menciona padronização no painel empilhado. Na [etapa 08](scripts/08_kmeans_cluster.py), o algoritmo padroniza 23 médias por subsetor, atribuindo um perfil fixo para o período. |
-| Insumo fiscal | Os R$ 13,24 bilhões da estimação de 2023 antecedem a revisão da SUFRAMA citada na tabela 1 do artigo (R$ 13,62 bilhões). Madeireiro em 2023 tem zero observado e R$ 1 na estimação. A exportação do painel informa ambos. |
-| Malmquist | Use a [auditoria](verificacao/transicoes.md) para distinguir as 91 transições originais das 114 globais. O script 10 é histórico. A etapa 12 reestima os resultados da tabela 4 do artigo. |
+| Insumo fiscal | Os R$ 13,24 bilhões da estimação de 2023 antecedem a revisão da SUFRAMA citada na tabela 1 do artigo (R$ 13,62 bilhões). Madeireiro em 2023 tem zero observado e R$ 1 na estimação. O campo `icms_modelo` no CSV distingue os dois. A [conferência](pos_artigo/dados/conferencia.csv) separa o total publicado e as exclusões em cada caderno. |
+| Malmquist | Use a [auditoria](verificacao/transicoes.md) para distinguir as 91 transições originais das 114 globais. O script 10 é histórico. A etapa 12 reestima os resultados da tabela 4 do artigo. A verificação racional muda o índice de 1,016209 a 1,016234. Não transplante a decomposição histórica para a série nova. |
+| Sensibilidade do insumo fiscal | A [nota de rateio](pos_artigo/rateio.md) prova a direção esperada mantendo a base anual. Não use a queda de 0,821 a 0,820 como evidência de robustez. Os [pesos descritivos antigos](pos_artigo/resultados/pesos_rateio.csv) diferem dos da base final, sem comprovação de uso no artigo. |
 | Segundo estágio | A regressão pertence ao TCC. O artigo a retirou por problemas de separabilidade. Verifique a [sensibilidade dos coeficientes](verificacao/README.md) ao retomar a análise. |
 
 No painel, os clusters 0, 1 e 2 seguem o TCC. No CSV global, os clusters 1, 2 e 3 seguem o artigo, na mesma ordem (Brinquedos, diversificado e intensivo em capital).
@@ -31,18 +44,25 @@ No painel, os clusters 0, 1 e 2 seguem o TCC. No CSV global, os clusters 1, 2 e 
 | Como os valores foram deflacionados? | [Deflatores](data/raw/deflator_anual_2023.csv) | [06](scripts/06_build_panel.py) | [Painel](data/processed/painel_subsetor_ano.csv) |
 | Qual era o emprego em cada ano? | [Emprego](data/raw/suframa_emprego_subsetor.csv) | [07](scripts/07_descriptive_stats.py) | [Totais anuais](outputs/tables/tab_media_ano.csv) |
 | Como se formaram os clusters? | [Painel](data/processed/painel_subsetor_ano.csv) | [08](scripts/08_kmeans_cluster.py) | [Estabilidade](outputs/tables/tab_bootstrap_stability.csv) |
-| Quais subsetores atingiram a fronteira? | [Painel agrupado](data/processed/painel_com_cluster.csv) | [09](scripts/09_dea_vrs.py) | [DEA](data/processed/dea_scores.csv) |
+| Quais subsetores atingiram a fronteira no TCC? | [Painel agrupado](data/processed/painel_com_cluster.csv) | [09](scripts/09_dea_vrs.py) | [DEA](data/processed/dea_scores.csv) |
 | Qual era o cálculo histórico? | [Painel agrupado](data/processed/painel_com_cluster.csv) | [10](scripts/10_malmquist.py) | [Malmquist](data/processed/malmquist_results.csv) |
 | Quais associações foram estimadas? | [DEA](data/processed/dea_scores.csv) | [11](scripts/11_simar_wilson.py) | [Regressão](outputs/tables/tab_simar_wilson.csv) |
-| Qual a produtividade global? | [Painel agrupado](data/processed/painel_com_cluster.csv) | [12](scripts/12_malmquist_global.py) | [114 transições](docs/malmquist-global.csv) |
-| Por que o sinal mudou? | [Índices originais](data/processed/malmquist_results.csv) | [Auditoria](scripts/auditar_transicoes.py) | [Conferência das razões e da cobertura](verificacao/transicoes.md) |
+| Qual a produtividade global do artigo? | [Painel agrupado](data/processed/painel_com_cluster.csv) | [12](scripts/12_malmquist_global.py) | [114 transições](docs/malmquist-global.csv) |
+| Por que o sinal mudou do TCC para o artigo? | [Índices originais](data/processed/malmquist_results.csv) | [Auditoria](scripts/auditar_transicoes.py) | [Conferência das razões e da cobertura](verificacao/transicoes.md) |
+| Quais escores mudam ao resolver em frações? | [Painel](data/processed/painel_com_cluster.csv) | [Análise](pos_artigo/analise.py) | [Resultados por grupo](pos_artigo/resultados/grupos.csv) |
+| O que mudou nos cadernos? | [35 endereços](pos_artigo/dados/fontes.csv) | [Extração](pos_artigo/extrair.py) | [168 cortes](pos_artigo/dados/conferencia.csv) · [3.863 linhas](pos_artigo/dados/cadernos.csv) |
+| Por que o escore de Couros saltou? | [23 subsetores](docs/revisoes-2023.csv) | [Confronto](pos_artigo/confronto.py) | [Células](pos_artigo/resultados/celulas.csv) · [Limiares](pos_artigo/resultados/simulacao.csv) |
+| O padrão se repete? | [Protocolo](pos_artigo/protocolo.md) | [Blocos](pos_artigo/blocos.py) e [limites](pos_artigo/triagem.py) | [Cortes por ano e edição](pos_artigo/resultados/cortes.csv) · [Triagem](pos_artigo/resultados/triagem.csv) |
+| O que muda ao repartir a mesma verba? | [Painel](data/processed/painel_com_cluster.csv) | [Quatro regras](pos_artigo/rateio.py) | [Médias, contagens e direção](pos_artigo/resultados/rateio_resumo.csv) |
+| Como explicar o sinal de 2019–2023? | [Dados por edição](pos_artigo/dados/cadernos.csv) | [Referências](pos_artigo/ponte.py) | [64 cenários](pos_artigo/resultados/cenarios.csv) · [Referências](pos_artigo/resultados/referenciais.csv) |
 
-Cruze os dados por `subsetor` e `ano`. Para Malmquist, `t` é o ano inicial e `t1` é o final. No painel interativo o índice aparece no ano final. O valor nulo indica ausência de comparação disponível. Preserve essa distinção ao agregar.
+Cruze os dados por `subsetor` e `ano` na base congelada. Nos cadernos inclua `edicao` na chave. Para Malmquist, `t` é o ano inicial e `t1` é o final. No painel interativo o índice aparece no ano final. O valor nulo indica ausência de comparação disponível. Preserve essa distinção ao agregar.
 
 ## Atualizar sem perder evidência
 
 - Para experimentar outra especificação, use uma pasta nova com o [reprodutor](scripts/reproduzir.py). Compare os logs antes de substituir uma base.
-- Ao reestimar o índice global, compare `malmquist_global.csv` da nova execução com `docs/malmquist-global.csv`. O painel lê esse último arquivo.
-- Após revisar alterações nos CSVs, execute `python3 scripts/publicar.py` para atualizar o JSON público. O gerador confere cobertura, chaves, clusters, escores e decomposição de Malmquist. Uma nova janela temporal exige revisar esses critérios e os textos do painel.
+- Ao reestimar o índice global, compare `malmquist_global.csv` da nova execução com `docs/malmquist-global.csv`. Essa é a série do arquivo. O painel usa `painel.json` para o arquivo e `painel-verificado.json` para a reestimação.
+- Após revisar alterações nos CSVs, execute `python3 scripts/publicar.py` para atualizar o JSON histórico. O gerador confere cobertura, chaves, clusters, escores e decomposição de Malmquist. Uma nova janela temporal exige revisar esses critérios e os textos do painel.
+- Para a nota, use `python3 -m pos_artigo --check` e `python3 -m pos_artigo.pacote --check`. Antes de trocar os arquivos, examine os resultados em diretório separado. Para acrescentar edições, preserve os hashes e separe descobertas exploratórias de testes posteriores.
 - Ao adicionar referências, mantenha o mesmo nome de base nos pares PDF/TXT. Execute `python3 scripts/acervo.py` para renovar o índice.
 - A publicação do GitHub Pages usa apenas a pasta [docs](docs/). O restante do repositório também é público. Não inclua dados pessoais de participantes, credenciais ou anotações confidenciais.

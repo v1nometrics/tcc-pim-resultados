@@ -94,9 +94,11 @@ class Transcricao(unittest.TestCase):
     def test_um_dia_tem_peso_unico_e_conflito_exige_revisao(self):
         from pos_artigo.extrair import diarias
 
-        a = dict(
-            dataHoraCotacao="2025-04-23 13:06:30.416", cotacaoCompra=5.6874, cotacaoVenda=5.688
-        )
+        a = {
+            "dataHoraCotacao": "2025-04-23 13:06:30.416",
+            "cotacaoCompra": 5.6874,
+            "cotacaoVenda": 5.688,
+        }
         b = dict(a, dataHoraCotacao="2025-04-23 13:06:30.443")
         self.assertEqual(list(diarias([a, b])), [["2025-04-23", "5.6874", "5.6880"]])
         with self.assertRaises(ValueError):

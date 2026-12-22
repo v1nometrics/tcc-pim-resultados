@@ -46,7 +46,15 @@ function exigir(condicao) {
   if (!condicao) throw Error("Base de edições indisponível ou incompleta.");
 }
 
-function conferir({ valores, setores, fontes, pontos, cenarios, triagem }) {
+function conferir({
+  valores,
+  setores,
+  fontes,
+  pontos,
+  cenarios,
+  triagem,
+  rateio,
+}) {
   const chaves = Object.keys(valores).sort();
   exigir(
     chaves.length === 33 &&
@@ -100,6 +108,41 @@ function conferir({ valores, setores, fontes, pontos, cenarios, triagem }) {
           fechadas + casos <= n,
       );
     }
+  const extras = [0, 1, 5, 10, 25, 50, 100, 150, 200];
+  for (const nome of ["Todos", ...setores]) {
+    const serie = rateio[nome];
+    exigir(
+      serie.length === extras.length &&
+        serie.every((linha, j) => {
+          const [pct, n, k, i, f, nk, ni, nf] = linha;
+          return (
+            pct === extras[j] &&
+            n ===
+              (nome === "Todos"
+                ? 137
+                : nome === "Couros e Similares"
+                  ? 5
+                  : 6) &&
+            linha.length === 8 &&
+            linha.every(Number.isFinite) &&
+            0 < k &&
+            k <= i &&
+            i <= f &&
+            f <= 1 &&
+            [nk, ni, nf].every(Number.isInteger) &&
+            0 <= nk &&
+            nk <= ni &&
+            ni <= nf &&
+            nf <= n &&
+            i === serie[0][3] &&
+            ni === serie[0][6] &&
+            (!j
+              ? k === i && f === i
+              : k <= serie[j - 1][2] && f >= serie[j - 1][4])
+          );
+        }),
+    );
+  }
   return chaves;
 }
 
@@ -116,11 +159,16 @@ function atualizarUrl(hash) {
     "delta",
     String(tabela.pontos[Number(get("deslocamento").value)][0]),
   );
+  if (get("grupo-rateio").value !== "Todos")
+    params.set("rateio", get("grupo-rateio").value);
+  const cota = tabela.rateio.Todos[Number(get("cota").value)][0];
+  if (cota !== 100) params.set("cota", String(cota));
   url.search = params;
   if (hash) url.hash = hash;
   history.replaceState(null, "", url);
   get("copiado").textContent = "";
   get("resposta").textContent = "";
+  get("copiado-rateio").textContent = "";
   return url.href;
 }
 
@@ -334,12 +382,55 @@ function filtrar() {
     " A faixa clara inclui os casos que passaram da margem, marcados em laranja.";
 }
 
+function dividir() {
+  const indice = Number(get("cota").value);
+  const dados = tabela.rateio[get("grupo-rateio").value][indice];
+  const [pct, n, k, i, f] = dados;
+  get("cota").setAttribute("aria-valuetext", pct + "% do ICMS");
+  get("pct-rateio").textContent = pct + "%";
+  for (const [j, chave] of ["K", "I", "F"].entries()) {
+    get("media-" + chave).textContent = percentual(dados[j + 2]);
+    get("barra-" + chave).style.width = percentualCSS(dados[j + 2]);
+    get("fronteira-" + chave).textContent = dados[j + 5] + " de " + n;
+  }
+  get("conta-rateio").style.setProperty("--inicial", percentualCSS(i));
+  get("intervalo-rateio").textContent =
+    pct === 0
+      ? "Sem verba adicional, todas as contas coincidem."
+      : f === k
+        ? "O escore médio se mantém nas quatro regras."
+        : "Diferença entre as pontas · " + texto((f - k) * 100, 2) + " p.p.";
+}
+
+function iniciarRateio() {
+  const seletor = get("grupo-rateio");
+  for (const n of [...tabela.setores].sort((a, b) =>
+    a.localeCompare(b, "pt-BR"),
+  ))
+    seletor.add(new Option(n, n));
+  const nome = query.get("rateio");
+  if (tabela.setores.includes(nome)) seletor.value = nome;
+  const cota = get("cota");
+  const inicio = tabela.rateio.Todos.findIndex(
+    (linha) => String(linha[0]) === query.get("cota"),
+  );
+  if (inicio >= 0) cota.value = String(inicio);
+  cota.oninput = dividir;
+  cota.onchange = seletor.onchange = () => {
+    dividir();
+    atualizarUrl("rateio");
+  };
+  get("link-rateio").onclick = () => copiar("rateio", "copiado-rateio");
+  dividir();
+}
+
 async function iniciar() {
   get("aviso").textContent = "Carregando as edições e os cenários…";
   const res = await fetch("./revisoes.json");
   exigir(res.ok);
   tabela = await res.json();
   edicoes = conferir(tabela);
+  iniciarRateio();
   for (const n of [...tabela.setores].sort((a, b) =>
     a.localeCompare(b, "pt-BR"),
   ))
@@ -408,7 +499,13 @@ async function iniciar() {
     };
   }
   filtrar();
-  for (const id of ["simulador", "comparador", "laboratorio", "faixas"])
+  for (const id of [
+    "simulador",
+    "comparador",
+    "laboratorio",
+    "faixas",
+    "conta-rateio",
+  ])
     get(id).hidden = false;
   get("indisponivel").hidden = true;
   const alvo = get(location.hash.slice(1));
