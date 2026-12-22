@@ -285,6 +285,43 @@ def selecao(browser, raiz):
     page.close()
 
 
+def definicao_de_emprego(browser, raiz):
+    page = browser.new_page(viewport={"width": 320, "height": 720}, locale="pt-BR")
+    url = raiz + "revisoes.html?lang=es"
+    page.goto(url + "&ocupacao=RRRRR#emprego")
+    expect(page.locator("#escolha-emprego")).to_be_visible()
+    anos = page.locator("#anos-emprego button")
+    expect(anos).to_have_count(5)
+    expect(page.locator("#ganho-inicial")).to_have_text("+4,44%")
+    expect(page.locator("#ganho-final")).to_have_text("+10,75%")
+    anos.nth(2).press("Space")
+    expect(anos.nth(2)).to_have_attribute("aria-pressed", "true")
+    expect(page.locator("#ganho-inicial")).to_have_text("+9,10%")
+    expect(page.locator("#ganho-final")).to_have_text("+6,02%")
+    expect(page.locator("#veredito-emprego")).to_contain_text("desacelera")
+    params = parse_qs(urlparse(page.url).query)
+    assert params["ocupacao"] == ["RRARR"] and params["lang"] == ["es"]
+    page.reload()
+    expect(page.locator("#ganho-inicial")).to_have_text("+9,10%")
+    expect(page.locator("#m2022")).to_have_text("+10,19%")
+    expect(page.locator("#m2023")).to_have_text("+8,02%")
+    anos.nth(1).press("Enter")
+    expect(page.locator("#ganho-inicial")).to_have_text("+9,10%")
+    expect(page.locator("#m2022")).to_have_text("+20,79%")
+    expect(page.locator("#m2023")).to_have_text("−1,47%")
+    anos.nth(3).press("Enter")
+    expect(page.locator("#ganho-final")).to_have_text("+6,02%")
+    expect(page.locator("#m2024")).to_have_text("+19,02%")
+    expect(page.locator("#m2025")).to_have_text("−5,56%")
+    page.locator('[data-emprego="AAAAA"]').click()
+    expect(page.locator("#ganho-final")).to_have_text("+10,45%")
+    expect(page.locator("#veredito-emprego")).to_contain_text("acelera")
+    ajustar(page)
+    page.goto(url + "&ocupacao=XXXXX#emprego")
+    expect(page.locator("#ganho-inicial")).to_have_text("+9,10%")
+    page.close()
+
+
 def falha(browser, raiz):
     url = raiz + "revisoes.html"
     for js in (True, False):
@@ -292,9 +329,13 @@ def falha(browser, raiz):
             viewport={"width": 320, "height": 720}, java_script_enabled=js
         )
         if js:
-            page.route("**/revisoes.json", lambda route: route.fulfill(status=503))
+            page.route("**/revisoes.json*", lambda route: route.fulfill(status=503))
         page.goto(url)
         expect(page.locator("#indisponivel")).to_be_visible()
+        expect(page.locator("#escolha-emprego")).to_be_hidden()
+        page.locator("#emprego summary").click()
+        expect(page.locator("#emprego table")).to_contain_text("9,10%")
+        ajustar(page)
         expect(page.locator("#comparador")).to_be_hidden()
         expect(page.locator("#indisponivel a[download]").first).to_be_visible()
         expect(page.locator("#indisponivel")).to_contain_text("22,95%")
@@ -310,7 +351,7 @@ def falha(browser, raiz):
         expect(page.locator("#exclusoes")).to_be_hidden()
         ajustar(page)
         if js:
-            page.unroute("**/revisoes.json")
+            page.unroute("**/revisoes.json*")
             page.locator("#recarregar").click()
             expect(page.locator("#v-de")).to_have_text("22,95%")
         page.close()
@@ -325,6 +366,7 @@ if __name__ == "__main__":
     with sync_playwright() as pw:
         motor = pw.webkit if args.webkit else pw.chromium
         browser = motor.launch(channel="chrome" if args.chrome else None)
+        definicao_de_emprego(browser, args.raiz)
         ida_e_volta_sem_aplicativo(browser, args.raiz)
         selecao(browser, args.raiz)
         for largura in [1340, 390, 320]:

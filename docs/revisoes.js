@@ -39,6 +39,7 @@ const edicao = (e) =>
   e.slice(0, 4);
 const curta = (e) => edicao(e).slice(0, 5) + e.slice(2, 4);
 const codigo = () => trocas.map((el) => Number(el.checked)).join("");
+let ocupacao = "RRARR";
 let tabela;
 let edicoes;
 
@@ -151,6 +152,8 @@ function atualizarUrl(hash) {
   const [nome, modelo, de, ate] = seletores.map((el) => el.value);
   const params = new URLSearchParams({ subsetor: nome, modelo, de, ate });
   if (studyLocale !== "pt-BR") params.set("lang", studyLocale);
+  if (ocupacao !== "RRARR" || hash === "emprego")
+    params.set("ocupacao", ocupacao);
   params.set("cenario", codigo());
   if (get("escopo").value !== "todas")
     params.set("escopo", get("escopo").value);
@@ -180,6 +183,7 @@ function atualizarUrl(hash) {
   get("copiado-rateio").textContent = "";
   get("copiado-grupo").textContent = "";
   get("copiado-ritmo").textContent = "";
+  get("copiado-emprego").textContent = "";
   return url.href;
 }
 
@@ -696,13 +700,88 @@ function iniciarRitmo() {
   get("link-ritmo").onclick = () => copiar("extensao", "copiado-ritmo");
 }
 
+function iniciarEmprego(dados) {
+  // Se a edição anterior ainda estiver em cache, a tabela continua legível.
+  if (
+    !dados ||
+    Object.keys(dados).length !== 32 ||
+    !Object.entries(dados).every(
+      ([chave, linha]) =>
+        /^[AR]{5}$/.test(chave) &&
+        Array.isArray(linha) &&
+        linha.length === 7 &&
+        linha.slice(3).every((v) => Number.isFinite(v) && v > 0) &&
+        Math.abs(linha[3] * linha[4] - linha[0] ** 2) < 1e-10 &&
+        Math.abs(linha[5] * linha[6] - linha[1] ** 2) < 1e-10 &&
+        linha
+          .slice(0, 2)
+          .every((v) => Number.isFinite(v) && v >= 0.98 && v <= 1.18) &&
+        Number.isInteger(linha[2]) &&
+        linha[2] >= 0 &&
+        linha[2] <= 23,
+    )
+  )
+    return;
+  const botoes = [...get("anos-emprego").querySelectorAll("button")];
+  // Eixo comum entre −2% e +18%, com zero a 10% da largura.
+  const escala = 0.2;
+  function mostrar(chave, registrar = true) {
+    ocupacao = chave;
+    botoes.forEach((botao, i) => {
+      const inclui = chave[i] === "A";
+      botao.setAttribute("aria-pressed", String(inclui));
+      botao.nextElementSibling.textContent = inclui ? "Ampla" : "Restrita";
+    });
+    const [a, b, n, ...anuais] = dados[chave];
+    anuais.forEach((indice, i) => {
+      get("m" + (2022 + i)).textContent = assinado(100 * (indice - 1)) + "%";
+    });
+    for (const [id, indice] of [
+      ["ganho-inicial", a],
+      ["ganho-final", b],
+    ]) {
+      const v = get(id);
+      v.textContent = assinado(100 * (indice - 1)) + "%";
+      v.parentElement.style.setProperty(
+        "--ganho",
+        (100 * Math.abs(indice - 1)) / escala + "%",
+      );
+      v.parentElement.toggleAttribute("data-perda", indice < 1);
+    }
+    get("veredito-emprego").textContent =
+      b > a
+        ? "A média acelera."
+        : b < a
+          ? "A média desacelera."
+          : "O ritmo médio se mantém.";
+    get("contagem-emprego").textContent =
+      n + " de 23 subsetores melhoram o próprio ritmo.";
+    if (registrar) atualizarUrl("emprego");
+  }
+  botoes.forEach((botao, i) => {
+    botao.onclick = () =>
+      mostrar(
+        ocupacao.slice(0, i) +
+          (ocupacao[i] === "A" ? "R" : "A") +
+          ocupacao.slice(i + 1),
+      );
+  });
+  for (const botao of document.querySelectorAll("[data-emprego]"))
+    botao.onclick = () => mostrar(botao.dataset.emprego);
+  get("link-emprego").onclick = () => copiar("emprego", "copiado-emprego");
+  const inicial = query.get("ocupacao");
+  mostrar(Object.hasOwn(dados, inicial) ? inicial : "RRARR", false);
+  get("escolha-emprego").hidden = false;
+}
+
 async function iniciar() {
   get("aviso").textContent = "Carregando as edições e os cenários…";
-  const res = await fetch("./revisoes.json");
+  const res = await fetch("./revisoes.json?v=20261222t");
   exigir(res.ok);
   tabela = await res.json();
   edicoes = conferir(tabela);
   iniciarRitmo();
+  iniciarEmprego(tabela.emprego);
   iniciarRateio();
   iniciarGrupos();
   for (const n of [...tabela.setores].sort((a, b) =>

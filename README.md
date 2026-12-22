@@ -24,6 +24,7 @@ TCC de **Vinícius Torres Nóbrega Gomes** em Ciências Econômicas, Universidad
 - [Uma hipótese que falhou](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#blocos) associava grandes mudanças a revisões que se compensavam. Fora de 2023 e das quatro datas de origem, ela não capturou nenhuma das sete mudanças acima de um ponto. Uma [verificação por limites](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#triagem) permite descartar variações dessa magnitude em 1.898 de 2.112 comparações com linha própria intacta e tabela revista.
 - [Os mesmos 92 pares de 2019 a 2023](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#produtividade) indicam −0,93% ou +1,94% por transição, conforme a edição usada para estimar a fronteira global. A mudança de janela impede comparar esses ritmos diretamente com os +6,8% de 2021 a 2025.
 - [Quem puxou a média depois de 2023?](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao) Mantendo uma só fronteira em 2021–2025, o ganho por transição passou de 3,26% para 10,45% entre biênios. Só 11 dos 23 subsetores melhoraram o próprio ritmo. [Testei a retirada de cada um e das 253 duplas](pos_artigo/ritmo.md). Com a fronteira fixa, só a dupla Brinquedos e Couros inverte a comparação ao sair da média.
+- [Quem entra na conta do emprego?](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#emprego) Incluir temporários e terceirizados só em 2023 inverte a comparação dos ritmos. A troca é simulada. [Os dados e a prova](pos_artigo/ocupacao/README.md) mostram por que é importante manter a definição ao longo do tempo.
 - [Uma verba hipotética do mesmo tamanho](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#rateio), distribuída de quatro formas, leva a médias entre 75,79% e 91,31%. A [prova com três unidades](pos_artigo/rateio.md) explica por que o rateio pelo faturamento não pode reduzir a eficiência VRS anual nas condições descritas. O teste fiscal do artigo exige reconferência.
 
 ## Do TCC ao artigo e à conferência dos cálculos
@@ -105,7 +106,7 @@ A reprodução começa nos [extratos arquivados](data/raw/), sem consultar APIs.
 
 ### Verificar o site e gerar os dois PDFs
 
-Com o servidor local acima ativo, execute os comandos a seguir. A apresentação em HTML e o PDF compartilham texto e gráficos. A impressão usa as fontes locais e o formato 16∶9. O mesmo comando gera a prévia [apresentacao.png](docs/apresentacao.png) a partir da primeira tela. A [nota de pesquisa](docs/revisoes.pdf) tem treze páginas A4 e uma versão de leitura sem JavaScript na [página interativa](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html).
+Com o servidor local acima ativo, execute os comandos a seguir. A apresentação em HTML e o PDF compartilham texto e gráficos. A impressão usa as fontes locais e o formato 16∶9. O mesmo comando gera a prévia [apresentacao.png](docs/apresentacao.png) a partir da primeira tela. A [nota de pesquisa](docs/revisoes.pdf) tem quatorze páginas A4 e uma versão de leitura sem JavaScript na [página interativa](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html).
 
 ```sh
 uv pip install playwright

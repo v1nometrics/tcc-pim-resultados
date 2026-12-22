@@ -51,9 +51,9 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="revisoes.css" />
+    <link rel="stylesheet" href="revisoes.css?v=20261222t" />
     <script defer src="pesquisa-nav.js?v=20261222s"></script>
-    <script defer src="revisoes.js"></script>
+    <script defer src="revisoes.js?v=20261222t"></script>
   </head>
   <body>
     <a class="skip" href="#edicoes">Pular para o experimento</a>
@@ -1428,6 +1428,186 @@
               >
             </div>
           </details>
+          <details id="emprego">
+            <summary>
+              O que acontece se eu trocar a definição de emprego só em 2023?
+            </summary>
+            <div class="vinculos">
+              <div>
+                <p>
+                  Encontrei duas medidas de emprego na mesma publicação. A
+                  <strong>ampla</strong> inclui temporários e terceirizados. A
+                  <strong>restrita</strong> deixa os dois grupos de fora. Em
+                  Brinquedos, entre 2023 e 2024, a média mensal caiu de 554 para
+                  49 pessoas na primeira e de 466 para 48 na segunda.
+                </p>
+                <p>
+                  Com uma definição constante, a produtividade média dos 23
+                  subsetores acelera. Se eu usar a tabela ampla só em 2023, o
+                  resultado se inverte. O mesmo ano fecha o primeiro biênio e
+                  abre o segundo.
+                </p>
+                <table>
+                  <caption>
+                    Ganho médio por transição · 23 subsetores
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Ocupação</th>
+                      <th scope="col">2021–23</th>
+                      <th scope="col">2023–25</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Sempre ampla</th>
+                      <td>+3,26%</td>
+                      <td>+10,45%</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Sempre restrita</th>
+                      <td>+4,44%</td>
+                      <td>+10,75%</td>
+                    </tr>
+                    <tr class="revisto">
+                      <th scope="row">Ampla só em 2023</th>
+                      <td>+9,10%</td>
+                      <td>+6,02%</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p class="micro">
+                  Simulação com a edição de outubro de 2026. A troca é minha. As
+                  médias publicadas não permitem contar demissões. Cada cenário
+                  reestima a fronteira global dos cinco anos.
+                </p>
+                <p>
+                  Experimente mudar só 2022 ou 2024. As duas taxas anuais do
+                  biênio se compensam na média geométrica. Trocar 2023 afeta os
+                  dois biênios em sentidos opostos.
+                </p>
+              </div>
+              <div id="escolha-emprego" class="ink" hidden>
+                <p class="kicker">Simulação <b>/</b> 23 subsetores</p>
+                <p id="pergunta-emprego">
+                  Em quais anos entram temporários e terceirizados?
+                </p>
+                <div
+                  id="anos-emprego"
+                  role="group"
+                  aria-labelledby="pergunta-emprego"
+                >
+                  <div>
+                    <button
+                      type="button"
+                      aria-label="2021, incluir temporários e terceirizados"
+                      aria-pressed="false"
+                    >
+                      2021</button
+                    ><span aria-hidden="true">Restrita</span>
+                  </div>
+                  <div>
+                    <button
+                      type="button"
+                      aria-label="2022, incluir temporários e terceirizados"
+                      aria-pressed="false"
+                    >
+                      2022</button
+                    ><span aria-hidden="true">Restrita</span>
+                  </div>
+                  <div>
+                    <button
+                      type="button"
+                      aria-label="2023, incluir temporários e terceirizados"
+                      aria-pressed="true"
+                    >
+                      2023</button
+                    ><span aria-hidden="true">Ampla</span>
+                  </div>
+                  <div>
+                    <button
+                      type="button"
+                      aria-label="2024, incluir temporários e terceirizados"
+                      aria-pressed="false"
+                    >
+                      2024</button
+                    ><span aria-hidden="true">Restrita</span>
+                  </div>
+                  <div>
+                    <button
+                      type="button"
+                      aria-label="2025, incluir temporários e terceirizados"
+                      aria-pressed="false"
+                    >
+                      2025</button
+                    ><span aria-hidden="true">Restrita</span>
+                  </div>
+                </div>
+                <div class="atalhos-emprego">
+                  <button type="button" data-emprego="AAAAA">Todos</button>
+                  <button type="button" data-emprego="RRRRR">Nenhum</button>
+                  <button type="button" data-emprego="RRARR">Só 2023</button>
+                </div>
+                <div
+                  class="resultado-emprego"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  <div>
+                    <span>2021–23</span
+                    ><strong id="ganho-inicial">+9,10%</strong
+                    ><i aria-hidden="true"></i>
+                    <div class="taxas-anuais">
+                      <span>2021–22 <b id="m2022"></b></span>
+                      <span>2022–23 <b id="m2023"></b></span>
+                    </div>
+                  </div>
+                  <div>
+                    <span>2023–25</span><strong id="ganho-final">+6,02%</strong
+                    ><i aria-hidden="true"></i>
+                    <div class="taxas-anuais">
+                      <span>2023–24 <b id="m2024"></b></span>
+                      <span>2024–25 <b id="m2025"></b></span>
+                    </div>
+                  </div>
+                  <p id="veredito-emprego"></p>
+                  <p id="contagem-emprego"></p>
+                </div>
+                <div class="share">
+                  <button type="button" id="link-emprego">
+                    Copiar simulação ↗
+                  </button>
+                </div>
+                <span id="copiado-emprego" role="status"></span>
+              </div>
+            </div>
+            <div class="resultado-vinculos">
+              <strong>Quatro das 32 combinações invertem a leitura.</strong>
+              Todas contam temporários e terceirizados em 2023 e os excluem em
+              2021 e 2025. Cada subsetor pode até contar uma fração diferente
+              desses trabalhadores. Se mantiver essa fração ao longo do tempo, a
+              média dos 23 sempre acelera. Sem Brinquedos e Couros também na
+              fronteira, a média dos outros 21 desacelera mesmo se a fração
+              variar a cada ano em cada subsetor.
+              <p class="micro">
+                SUFRAMA ·
+                <a
+                  href="https://www.gov.br/suframa/pt-br/centrais-de-conteudo/indicadores/2026/caderno_indicadores_janeiro_outubro_2026___10-12-2026.pdf#page=83"
+                  >Ocupação restrita, pp. 83 e 84</a
+                >
+                ·
+                <a
+                  href="https://www.gov.br/suframa/pt-br/centrais-de-conteudo/indicadores/2026/caderno_indicadores_janeiro_outubro_2026___10-12-2026.pdf#page=98"
+                  >Ocupação ampla, p. 98</a
+                >
+                ·
+                <a
+                  href="https://github.com/v1nometrics/tcc-pim-resultados/tree/projeto-dedicado-tcc/pos_artigo/ocupacao"
+                  >Ver a prova e os 32 cenários ↗</a
+                >
+              </p>
+            </div>
+          </details>
         </section>
       </section>
       <section id="fontes" class="wrap chapter end">
@@ -1441,6 +1621,7 @@
               extraída.
             </p>
             <code>python -m pos_artigo --provas</code>
+            <code>python -m pos_artigo.ocupacao --check</code>
           </div>
         </div>
         <div class="files">

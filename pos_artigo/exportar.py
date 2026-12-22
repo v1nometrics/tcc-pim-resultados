@@ -6,7 +6,7 @@ from fractions import Fraction as Q
 from io import StringIO
 from statistics import geometric_mean, mean
 
-from . import colegas, ritmo
+from . import colegas, ocupacao, ritmo
 from .analise import (
     ANTES,
     COUROS,
@@ -442,6 +442,7 @@ def montar():
             for r in retiradas
         ],
     }
+    dados["emprego"] = ocupacao.opcoes()
     arquivos[SITE / "revisoes.json"] = json_bytes(dados)
     prova = serializar(reg) + reais_cert
     arquivos[DESTINO / "certificados.jsonl"] = b"".join(json_bytes(r) for r in prova)

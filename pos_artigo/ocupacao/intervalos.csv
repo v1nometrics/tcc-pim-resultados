@@ -1,0 +1,4 @@
+cenario,n,sinal_amplo,razao_ampla_pct,independente_min_pct,independente_max_pct,sinal_independente,resultado_comum,partes,minimo_comum_pct,maximo_comum_pct,contraexemplo_t,contraexemplo_pct
+todos,23,1,6.963793702,-3.748286600,17.839742241,0,provado,2,0.870723741,12.097948585,,
+media,21,-1,-2.640370329,-12.429774489,7.339712788,0,provado,4,-5.889112114,-0.349674488,,
+ambas,21,-1,-4.402329835,-8.102499352,0.404697722,0,provado,2,-6.526630613,-1.633705811,,

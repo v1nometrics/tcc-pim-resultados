@@ -28,6 +28,18 @@ def comparar(ref, fora=()):
     return _comparar(ref, dividir(ref), fora)
 
 
+def cenarios_dupla(ref):
+    """Calcula os três recortes uma vez para cada definição do segundo produto."""
+    provas = dividir(ref)
+    todos, _ = _comparar(ref, provas, ())
+    fixa, nova = _comparar(ref, provas, DUPLA)
+    for caso, valores in (("todos", todos), ("media", fixa), ("ambas", nova)):
+        linha = resumir(valores)
+        for campo in ("antes", "depois"):
+            linha[campo] = format(linha[campo], ".12f")
+        yield {"cenario": caso, **linha}
+
+
 def _comparar(ref, provas, fora):
     nomes = {k.split("/", 1)[1] for k in ref}
     if len(set(fora)) != len(fora) or not set(fora) < nomes:

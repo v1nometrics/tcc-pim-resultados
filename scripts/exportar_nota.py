@@ -194,10 +194,52 @@ def figura_ritmo():
     return "".join(markup)
 
 
+def figura_emprego():
+    """Reúne as quatro séries com o mesmo trio de definições. Eixo de −5 a +20 p.p."""
+    regras = json.loads((DOCS / "revisoes.json").read_text(encoding="utf-8"))["emprego"]
+    grupos = {}
+    for codigo, (a, b, _, *taxas) in regras.items():
+        if (
+            len(taxas) != 4
+            or abs(a**2 - taxas[0] * taxas[1]) > 1e-10
+            or abs(b**2 - taxas[2] * taxas[3]) > 1e-10
+        ):
+            raise ValueError(f"Taxas incompatíveis em {codigo}.")
+        grupos.setdefault(codigo[::2], []).append((a, b))
+    if len(grupos) != 8 or any(
+        len(m) != 4 or len(set(m)) != 1 for m in grupos.values()
+    ):
+        raise ValueError("As escolhas de 2022 ou 2024 mudaram as médias.")
+
+    def numero(v):
+        return f"{v:+.2f}".replace(".", ",").replace("-", "−")
+
+    nomes = {"A": "Ampla", "R": "Restrita"}
+    markup = []
+    for trio in sorted(grupos, key=lambda g: grupos[g][0][0] - grupos[g][0][1]):
+        a, b = grupos[trio][0]
+        x = 100 * (b - a)
+        if not -5 <= x <= 20 or (x < 0) != (trio == "RAR"):
+            raise ValueError(f"Mudança de ordem ou escala em {trio}.")
+        cor = "ganho" if x > 0 else "recuo"
+        markup.extend(
+            [
+                f'<tr class="{cor}"><th scope="row">{nomes[trio[0]]}</th>',
+                f"<td>{nomes[trio[1]]}</td><td>{nomes[trio[2]]}</td>",
+                f"<td>{numero(100 * (a - 1))}%</td><td>{numero(100 * (b - 1))}%</td>",
+                '<td class="grafico" aria-hidden="true"><div>',
+                f'<i style="left:{20 + 4 * min(x, 0):.4f}%;width:{4 * abs(x):.4f}%"></i></div></td>',
+                f"<td>{numero(x)}</td></tr>",
+            ]
+        )
+    return "".join(markup)
+
+
 def imprimir(page, serie, plano):
     page.goto(TEXTO.as_uri())
     page.emulate_media(media="print")
     page.locator("#ritmos").evaluate("(e,s)=>e.innerHTML=s", figura_ritmo())
+    page.locator("#empregos").evaluate("(e,s)=>e.innerHTML=s", figura_emprego())
     page.locator("#divisoes").evaluate("(e,s)=>e.innerHTML=s", figura_grupos())
     page.locator("#reguas").evaluate("(e,s)=>e.innerHTML=s", figura_rateio())
     page.locator("#serie").evaluate("(e,s)=>e.innerHTML=s", serie)
@@ -207,7 +249,12 @@ def imprimir(page, serie, plano):
         'document.fonts.check("16px Geist") && document.fonts.check("12px Mono")'
     ):
         raise ValueError("Fontes ausentes.")
-    expect(page.locator("section")).to_have_count(13)
+    expect(page.locator("section")).to_have_count(14)
+    numeros = page.locator("footer > span:last-child")
+    expect(numeros).to_have_count(14)
+    for i, rotulo in enumerate(numeros.all_text_contents(), 1):
+        if rotulo != f"{i:02} / 14":
+            raise ValueError(f"Numeração incorreta na página {i}.")
     medidas = page.locator("section").evaluate_all("""els=>els.map(e=>{
       const a=e.querySelector('article').getBoundingClientRect()
       const f=e.querySelector('footer').getBoundingClientRect()

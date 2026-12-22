@@ -491,3 +491,22 @@ dl div {
 .trajetorias tbody tr:nth-child(11) {
   border-bottom: 1px solid var(--ink);
 }
+.ocupacao .grafico div::before {
+  left: 20%;
+  height: 24px;
+  top: -7px;
+}
+.ocupacao tbody :is(th, td) {
+  padding-block: 6px;
+}
+.ocupacao tbody :is(th, td):nth-child(-n + 3) {
+  text-align: left;
+  font-family: Geist, Arial, sans-serif;
+}
+.ocupacao thead th:nth-child(-n + 3) {
+  text-align: left;
+}
+.ocupacao .recuo > * {
+  color: var(--rust);
+  font-weight: 600;
+}

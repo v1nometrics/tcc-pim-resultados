@@ -66,6 +66,8 @@ No [caderno de outubro de 2026](https://www.gov.br/suframa/pt-br/centrais-de-con
 
 Em Couros, a coluna de ICMS recolhido registra R$ 103.879 em 2024 e R$ 1.565.607 em 2025. A coluna de restituição registra zero. Com insumos não negativos, se um alvo tem restituição zero, nenhuma observação com restituição positiva pode receber peso positivo na sua projeção. A passagem a zero altera os pares disponíveis. Mesmo ao retirar o ICMS do modelo, o ritmo dos 21 remanescentes cai nos dois exercícios de exclusão da dupla nas nove edições. A explicação puramente fiscal é insuficiente.
 
+Na [tabela de salários](ocupacao/README.md), o emprego médio em Brinquedos também cai de 466 para 48 quando excluo temporários e terceirizados. A comparação dos biênios resiste a uma cobertura estável por subsetor. Se eu trocar a tabela usada só para 2023, a leitura dos 23 pode se inverter. [Simule a troca de definição](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#emprego).
+
 Para distinguir uma mudança produtiva de uma alteração de composição, a próxima evidência a buscar seria a continuidade dos estabelecimentos que informaram cada série e a correspondência entre as classificações anuais. A tabela agregada sozinha não resolve essa questão.
 
 ## Reprodução e leitura dos arquivos

@@ -13,12 +13,13 @@ Da raiz do repositório ou da pasta descompactada, com Python 3.11 ou superior. 
 ```sh
 python -m pos_artigo --provas
 python -m pos_artigo --check
+python -m pos_artigo.ocupacao --check
 python -m unittest discover -s tests -v
 ```
 
 `--provas` confere 8.482 soluções e mais 5.244 verificações nos extremos de 114 cenários, sem otimizar novamente. `--check` resolve os problemas, valida as identidades e compara cada arquivo gerado. Os testes do restante do repositório, ausentes do ZIP, podem usar bibliotecas adicionais. Para atualizar deliberadamente os resultados, use `python -m pos_artigo --gravar`. Depois, `python -m pos_artigo.pacote --gravar` regenera o pacote e `python -m pos_artigo.pacote --check` compara seu conteúdo com o disco.
 
-A coleta é separada e opcional. Para comparar os arquivos locais com a fonte, use um ambiente virtual e uma pasta de cache vazia.
+O [suplemento sobre emprego](ocupacao/README.md) tem verificação própria. O terceiro comando confere a base, as 32 junções e as provas de estabilidade. A coleta é separada e opcional. Para comparar os arquivos locais com a fonte, use um ambiente virtual e uma pasta de cache vazia.
 
 ```sh
 python -m pip install pypdfium2==5.16.0
@@ -196,6 +197,8 @@ A fronteira global é fixa dentro de cada cenário. Por cancelamento dos termos 
 O recorte de 2021 a 2025 permite comparar dois biênios com a mesma edição e a mesma fronteira. O ganho por transição subiu de 3,26% para 10,45%. O número de subsetores com crescimento passou de 13 para 17, mas só 11 dos 23 superaram o ritmo do primeiro biênio.
 
 A [análise das 253 duplas](ritmo.md) mostra que, na edição de outubro de 2026, só retirar Brinquedos e Couros da média inverte a comparação com a referência fixa. O ganho passa de 5,73% para 2,94%. Escolhi a dupla depois de ver os saltos. A inversão se repete nas nove edições quando retiro a dupla da média e em quatro ao reestimar também a fronteira. [Experimente outra combinação](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao).
+
+**A definição do emprego também importa.** A aceleração da média dos 23 resiste a incluir ou excluir temporários e terceirizados em toda a série. Incluí-los só em 2023 faz o ganho cair de 9,10% para 6,02% entre biênios. A troca é simulada. [Veja as 32 combinações](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#emprego) e [a prova para coberturas intermediárias](ocupacao/README.md).
 
 ## A divisão do insumo também pode determinar a resposta
 
