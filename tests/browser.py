@@ -17,6 +17,7 @@ with sync_playwright() as pw:
         page.goto(sys.argv[1])
         expect(page.locator("#value")).to_have_text("173,47 bi")
         expect(page.locator(".row")).to_have_count(23)
+        expect(page.locator("#files")).to_be_hidden()
         logo = page.locator("nav .logo")
         expect(logo).to_have_text("›v1_")
         expect(logo).to_have_attribute("href", "https://v1torres.dev/pt-BR")
@@ -137,6 +138,9 @@ with sync_playwright() as pw:
         assert "GOMES, Vinícius" in page.evaluate("navigator.clipboard.readText()")
         page.locator("nav .present").click()
         expect(page.locator("#profile i")).to_have_count(23)
+        expect(page.locator("#profile-note")).to_have_text(
+            "Uma barra por subsetor · média de 81,8%"
+        )
         expect(page.locator("#jump option")).to_have_count(8)
         if width == 1340 and page.evaluate("document.fullscreenEnabled"):
             page.locator("#full").click()
@@ -190,10 +194,38 @@ with sync_playwright() as pw:
         page.route("**/painel.json", lambda route: route.fulfill(status=503))
         page.reload()
         expect(page.locator("#status")).to_contain_text("Não foi possível")
+        expect(page.locator("#files")).to_be_visible()
+        expect(page.locator(".tools")).to_be_hidden()
         page.unroute("**/painel.json")
         page.locator("#retry").click()
         expect(page.locator("#value")).to_have_text("173,47 bi")
+        expect(page.locator("#files")).to_be_hidden()
+        page.route("**/painel.json", lambda route: route.fulfill(json=[]))
+        page.locator("nav .present").click()
+        expect(page.locator("#profile")).to_contain_text("Gráfico indisponível")
+        expect(page.locator("#profile-note")).to_have_text(
+            "Média dos 23 subsetores · 81,8%"
+        )
+        page.locator("#back").click()
+        expect(page.locator("#retry")).to_be_visible()
+        expect(page.locator("#files")).to_be_visible()
         assert not errors, errors
         page.close()
+
+        # A consulta tem alternativas diretas mesmo em leitores sem JavaScript.
+        reader = browser.new_page(
+            viewport={"width": width, "height": 920}, java_script_enabled=False
+        )
+        reader.goto(sys.argv[1])
+        for selector in (".tools", "#status", "figcaption"):
+            expect(reader.locator(selector)).to_be_hidden()
+        for href in ("painel.json", "malmquist-global.csv", "pesquisa-pim.pdf"):
+            expect(reader.locator(f'#files a[href="{href}"]')).to_be_visible()
+        reader.locator("nav .present").click()
+        expect(reader.locator("section:visible")).to_have_count(8)
+        expect(reader.locator("nav button:visible, .picker:visible")).to_have_count(0)
+        expect(reader.locator("section").last).to_contain_text("Política industrial")
+        assert reader.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        reader.close()
         print(width, "OK")
     browser.close()

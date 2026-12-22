@@ -109,6 +109,7 @@ if (document.fullscreenEnabled) {
   });
 }
 show();
+document.body.classList.add("presenting");
 for (const label of document.querySelectorAll("data")) {
   const value = Number(label.value);
   const bar = document.createElement("i");
@@ -124,6 +125,8 @@ async function cover() {
   const response = await fetch("./painel.json");
   if (!response.ok) throw Error();
   const rows = await response.json();
+  if (!rows.length || !rows.every((row) => Number.isFinite(row.dea)))
+    throw Error();
   const means = Array.from(new Set(rows.map((r) => r.subsetor)), (name) => {
     const sector = rows.filter((r) => r.subsetor === name);
     return sector.reduce((s, r) => s + r.dea, 0) / sector.length;
@@ -133,6 +136,12 @@ async function cover() {
     bar.style.height = value * 100 + "%";
     el("profile").append(bar);
   }
+  const mean = means.reduce((sum, value) => sum + value, 0) / means.length;
+  const rate = mean.toLocaleString("pt-BR", {
+    style: "percent",
+    minimumFractionDigits: 1,
+  });
+  el("profile-note").textContent = "Uma barra por subsetor · média de " + rate;
 }
 cover().catch(() => {
   el("profile").textContent = "Gráfico indisponível. Consulte a versão em PDF.";

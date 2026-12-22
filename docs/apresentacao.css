@@ -91,8 +91,20 @@ section {
   letter-spacing: -0.032em;
   --accent: #235678;
 }
-section:not(.active) {
+/* Sem o controle de apresentação, as oito telas formam uma leitura contínua. */
+@media screen {
+  .presenting section:not(.active) {
+    display: none;
+  }
+}
+body:not(.presenting) nav button,
+body:not(.presenting) .picker,
+body:not(.presenting) #profile {
   display: none;
+}
+body:not(.presenting) .bars > div {
+  grid-template-columns: 1fr auto;
+  border-bottom: 1px dotted currentColor;
 }
 .blue {
   background: var(--blue);
@@ -456,7 +468,8 @@ td:last-child {
   * {
     print-color-adjust: exact;
   }
-  nav {
+  nav,
+  noscript {
     display: none;
   }
   main {

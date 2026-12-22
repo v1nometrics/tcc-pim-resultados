@@ -259,6 +259,14 @@ h2 {
 .lead {
   max-width: 38em;
 }
+/* Os arquivos continuam acessíveis se o script ou os dados não carregarem. */
+body:not(.ready) .tools,
+body:not(.ready) .print .axis span:last-child,
+body:not(.ready) figcaption,
+body:not(.ready) #cite,
+.ready #files {
+  display: none;
+}
 .tools {
   display: grid;
   grid-template-columns: 1fr 1.4fr 0.7fr auto;

@@ -43,9 +43,9 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css?v=20261222" />
+    <link rel="stylesheet" href="style.css?v=20261222b" />
     <script defer src="pesquisa-nav.js?v=20261222"></script>
-    <script defer src="app.js?v=20261222"></script>
+    <script defer src="app.js?v=20261222b"></script>
   </head>
   <body>
     <a class="skip" href="#dados">Pular para os dados</a>
@@ -141,7 +141,12 @@
           <label>Ano de referência<select id="year"></select></label>
           <button id="download" disabled>Baixar CSV ↓</button>
         </div>
-        <p role="status" id="status">Carregando dados…</p>
+        <p role="status" id="status" hidden>Carregando dados…</p>
+        <div class="links" id="files">
+          <a href="painel.json" download>Painel completo (JSON) ↓</a>
+          <a href="malmquist-global.csv" download>114 transições (CSV) ↓</a>
+          <a href="pesquisa-pim.pdf">Síntese em PDF ↗</a>
+        </div>
         <section hidden id="results">
           <div class="visual">
             <div class="summary" aria-live="polite" aria-atomic="true">

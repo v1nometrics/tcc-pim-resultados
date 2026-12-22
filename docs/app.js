@@ -313,10 +313,13 @@ el("download").onclick = () => {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 };
 async function start() {
+  el("status").hidden = false;
   try {
     const res = await fetch("./painel.json");
     if (!res.ok) throw Error();
     data = await res.json();
+    if (!data.length || !data.every((row) => Number.isFinite(row.dea)))
+      throw Error();
     research();
     for (const n of [...new Set(data.map((r) => r.subsetor))].sort((a, b) =>
       a.localeCompare(b, "pt-BR"),
@@ -338,6 +341,7 @@ async function start() {
     el("results").hidden = false;
     el("status").hidden = true;
     el("download").disabled = false;
+    document.body.classList.add("ready");
     if (location.hash && document.getElementById(location.hash.slice(1)))
       document.getElementById(location.hash.slice(1)).scrollIntoView();
   } catch {
