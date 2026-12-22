@@ -1,5 +1,13 @@
 # Guia de consulta da pesquisa
 
+## Edição 2026.1 · 22 de dezembro de 2026
+
+[Registro e referência](https://v1nometrics.github.io/tcc-pim-resultados/edicao-2026-1.html) · [Arquivos da edição](https://github.com/v1nometrics/tcc-pim-resultados/releases/tag/v2026.1) · [Citação para gestores bibliográficos](CITATION.cff)
+
+A numeração identifica o ano de publicação e a ordem da edição naquele ano. O número do caderno da SUFRAMA identifica a fonte. Por exemplo, a edição 2026.1 da pesquisa usa o caderno de outubro de 2026 para estudar a produtividade até 2025.
+
+Cada nova edição deve descrever o que mudou, distinguir alterações na fonte e no método, registrar os anos completos, atualizar os metadados de citação e distribuir os arquivos com seus hashes. Preserve as tags anteriores. Para conferir esta entrega, na tag `v2026.1` execute `python3 scripts/edicao_2026_1.py --check`. O CSV da extensão junta os insumos e produtos do caderno de outubro de 2026 aos escores de `pos_artigo/resultados/extensao.csv` pela chave subsetor e ano.
+
 ## Identificar a versão antes de citar
 
 A [síntese visual](docs/pesquisa-pim.pdf) apresenta os achados do TCC e a revisão do artigo. O [painel](https://v1nometrics.github.io/tcc-pim-resultados/) permite conferir os subsetores. Para análises com IA, identifique o documento, a tabela, a população e a regra de agregação. Não trate os resultados de versões diferentes como uma única estimação.

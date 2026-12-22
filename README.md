@@ -1,5 +1,9 @@
 # Incentivos fiscais no Polo Industrial de Manaus
 
+[**Edição 2026.1**](https://v1nometrics.github.io/tcc-pim-resultados/edicao-2026-1.html) · [Arquivos e citação](https://github.com/v1nometrics/tcc-pim-resultados/releases/tag/v2026.1) · [Painel de 2021 a 2025 em CSV](docs/painel-2021-2025.csv)
+
+O TCC comparou 23 subsetores entre 2018 e 2023. O artigo acompanhou a produtividade ao longo desses seis anos. Dois novos anos de dados permitiram investigar quem puxou o crescimento até 2025. No caminho, surgiu outra pergunta.
+
 **Em 33 edições da SUFRAMA, Couros e Similares registra os mesmos 73 empregos em 2023. Faturamento, investimento e ICMS também se repetem. Por que o escore de eficiência passou de 22,95% para 100%?**
 
 [Testar a revisão de 2023](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html) · [Ler a nota em PDF](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.pdf) · [Ver as provas e as fontes](pos_artigo/README.md)
@@ -16,7 +20,7 @@ TCC de **Vinícius Torres Nóbrega Gomes** em Ciências Econômicas, Universidad
 - [Explore os três perfis produtivos](https://v1torres.dev/pt-BR/lab/tcc-pim#perfis). Ótico e Mineral Não Metálico atingem a fronteira do cluster em todos os anos. Diante do polo, seus escores médios são 0,383 e 0,341.
 - [Acompanhe a produtividade](https://v1nometrics.github.io/tcc-pim-resultados/?indicador=malmquist_global&ano=2023#dados). Selecione um dos 23 subsetores, altere o ano, copie o link da seleção ou baixe a série completa.
 
-## O que mudou depois do artigo
+## O que as novas edições da SUFRAMA revelam
 
 **O referencial pode mudar mesmo quando os dados do subsetor permanecem iguais.** Reconstituí as tabelas de 33 cadernos distintos, de dezembro de 2023 a outubro de 2026. A [nota de pesquisa](pos_artigo/README.md) acompanha uma revisão, testa explicações alternativas e mostra o que se repete fora de 2023.
 
