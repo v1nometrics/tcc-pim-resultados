@@ -91,9 +91,45 @@ nav {
 nav a {
   text-decoration: none;
 }
-nav a:first-child {
-  font: bold 20px Geist;
-  letter-spacing: -1px;
+/* v1dev · frontend/DESIGN_SYSTEM.md, Assinatura · src/v3/components/v3-shell.tsx */
+nav .logo {
+  display: inline-block;
+  color: #0c0c0c;
+  font:
+    400 18px/44px Mono,
+    monospace;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.logo i {
+  display: inline-block;
+  font-style: normal;
+  color: #55544e;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo i {
+    animation: blink 1.22s step-end infinite;
+  }
+}
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+@media (max-width: 740px) {
+  nav .logo {
+    font-size: 17px;
+  }
+}
+@media (max-width: 360px) {
+  nav .logo {
+    font-size: 16px;
+  }
 }
 header {
   display: grid;
@@ -860,9 +896,6 @@ td {
   .index {
     grid-template-columns: 1fr 1fr;
     gap: 0 12px;
-  }
-  nav a:first-child {
-    font-size: 16px;
   }
   .ref,
   .hint,
