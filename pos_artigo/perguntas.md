@@ -25,7 +25,7 @@ Vestuário e Calçados e Produtos Alimentícios chegaram à fronteira nos dois a
 
 **Da escala, como no TCC.** Em cada observação, o escore CRS é o produto de três fatores. O primeiro é a eficiência dentro do próprio grupo (interno). O segundo é o hiato entre a fronteira do grupo e a do polo (TGR). O terceiro é a eficiência de escala. Em logaritmos, a distância −ln CRS se divide sem resíduo entre os três. A tabela mostra a parcela média de cada um.
 
-| Recorte | Gestão no grupo | Hiato entre grupos | Escala |
+| Recorte | Dentro do grupo | Entre grupos | Escala |
 | --- | ---: | ---: | ---: |
 | A · TCC, 2018–2023 | 10,4% | 8,6% | 81,0% |
 | B · out/2026, 2021–2023 | 9,6% | 9,7% | 80,7% |
@@ -46,7 +46,7 @@ Retirei Brinquedos e Couros da avaliação e de todas as fronteiras. Essa verifi
 
 ## O que muda na resposta do TCC
 
-As duas respostas se mantêm com os anos novos. Os subsetores continuam muito diferentes, e a escala, mais do que a gestão dentro do perfil ou o acesso à tecnologia do polo, explica a maior parte da distância. O que muda é o retrato de quem está na fronteira. Diversos saiu já na revisão dos anos antigos. Madeireiro e Couros só ficam na fronteira por não terem restituição. Brinquedos deixou de ter o perfil que o separava dos demais.
+As duas respostas se mantêm com os anos novos. Os subsetores continuam muito diferentes, e a escala explica a maior parte da distância, mais do que o afastamento da melhor prática do próprio grupo ou o hiato até a fronteira do polo. Nenhuma dessas parcelas mede a gestão das empresas. O que muda é o retrato de quem está na fronteira. Diversos saiu já na revisão dos anos antigos. Madeireiro e Couros só ficam na fronteira por não terem restituição. Brinquedos deixou de ter o perfil que o separava dos demais.
 
 ## Limites
 
