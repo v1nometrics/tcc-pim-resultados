@@ -32,9 +32,10 @@
   <small>Edição 2026.1 &nbsp; / &nbsp; 22 de dezembro de 2026</small>
   <h1>Eficiência e produtividade no Polo Industrial de Manaus</h1>
   <p>Vinícius Torres Nóbrega Gomes</p>
-  <p>Dois subsetores podem atingir a fronteira técnica todos os anos e operar em escalas muito diferentes. Essa observação levou a uma pergunta que atravessa a pesquisa. Quanto do desempenho que medimos depende de quem usamos como referência?</p>
+  <p>Dois subsetores podem atingir a fronteira técnica todos os anos e ter eficiências de escala muito diferentes. Essa observação levou a uma pergunta que atravessa a pesquisa. Quanto do desempenho que medimos depende de quem usamos como referência?</p>
   <nav aria-label="Leituras">
-    <a href="https://v1torres.dev/pt-BR/lab/tcc-pim#trajetoria">Percurso da pesquisa ↗</a>
+    <a href="https://v1torres.dev/pt-BR/lab/tcc-pim#trajetoria" hreflang="pt-BR" data-percurso>Percurso da pesquisa ↗</a>
+    <noscript><a href="https://v1torres.dev/lab/tcc-pim#trajetoria" hreflang="en">English</a> · <a href="https://v1torres.dev/es/lab/tcc-pim#trajetoria" hreflang="es">Español</a></noscript>
     <a href="#citar">Como citar ↓</a>
     <a href="https://github.com/v1nometrics/tcc-pim-resultados/releases/tag/v2026.1">Arquivos da edição ↗</a>
   </nav>
@@ -49,7 +50,7 @@
     <dt>03 &nbsp; Nota de pesquisa · 33 edições da SUFRAMA</dt>
     <dd>Em todas as edições, os quatro valores de Couros para 2023 são idênticos. Entre os cadernos de outubro e novembro de 2024, o escore calculado passa de 22,95% a 100% porque mudam os dados de outros subsetores. As 3.863 linhas do acervo incluem sucessivas versões dos mesmos anos.</dd>
     <dt>04 &nbsp; Extensão · 2021–2025</dt>
-    <dd>Com 2024 e 2025 completos, comparei 92 transições em uma fronteira comum à edição de outubro de 2026. O ganho médio passa de 3,26% para 10,45% por transição entre os biênios. Apenas 11 dos 23 subsetores aceleram. Mantendo a referência e retirando Brinquedos e Couros da média, o ganho passa de 5,73% para 2,94%.</dd>
+    <dd>Com 2024 e 2025 completos, comparei 92 transições em uma fronteira comum à edição de outubro de 2026. O ganho médio passa de 3,26% para 10,45% por transição ao comparar 2021–2023 com 2023–2025. Apenas 11 dos 23 subsetores aceleram. Mantendo a referência e retirando Brinquedos e Couros da média, o ganho passa de 5,73% para 2,94%.</dd>
   </dl>
 </section>
 <section>
@@ -63,6 +64,10 @@
   <h2>Como citar esta edição</h2>
   <p>GOMES, Vinícius Torres Nóbrega. <em>Eficiência e produtividade no Polo Industrial de Manaus.</em> Dados, código e nota de pesquisa. Edição 2026.1, 22 dez. 2026. <a href="https://github.com/v1nometrics/tcc-pim-resultados/releases/tag/v2026.1">GitHub, v2026.1</a>.</p>
   <p>Ao citar uma estimativa, acrescente o ano observado, o caderno da SUFRAMA, o modelo e a amostra. Para os resultados originais, use as referências do TCC ou do artigo indicadas no <a href="https://github.com/v1nometrics/tcc-pim-resultados/blob/v2026.1/PESQUISA.md">guia de fontes</a>. A edição reúne a pesquisa e preserva os registros dos manuscritos.</p>
+  <nav aria-label="Voltar ao estudo">
+    <a href="https://v1torres.dev/pt-BR/lab/tcc-pim#trajetoria" hreflang="pt-BR" data-percurso>Percurso da pesquisa ↗</a>
+    <noscript><a href="https://v1torres.dev/lab/tcc-pim#trajetoria" hreflang="en">English</a> · <a href="https://v1torres.dev/es/lab/tcc-pim#trajetoria" hreflang="es">Español</a></noscript>
+  </nav>
 </section>
 <section>
   <h2>Como reproduzir</h2>
@@ -79,5 +84,18 @@ python3 -m pos_artigo.ocupacao --check</pre>
   </nav>
 </section>
 </main>
+<script>
+  // O arquivo também circula avulso, fora do site.
+  const idioma = new URLSearchParams(location.search).get("lang");
+  if (idioma === "en" || idioma === "es") {
+    for (const link of document.querySelectorAll("[data-percurso]")) {
+      link.pathname = (idioma === "es" ? "/es" : "") + "/lab/tcc-pim";
+      link.hreflang = idioma;
+      link.textContent = idioma === "es" ? "Recorrido de la investigación ↗" : "Research timeline ↗";
+    }
+    const historico = document.querySelector('a[href*="?base=arquivo"]');
+    historico.search += "&lang=" + idioma;
+  }
+</script>
 </body>
 </html>
