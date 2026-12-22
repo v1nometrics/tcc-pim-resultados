@@ -473,3 +473,142 @@ td:last-child {
     break-after: auto;
   }
 }
+.overline {
+  font:
+    1.24cqw/1.35 Mono,
+    monospace;
+  color: #173f5b;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.7cqw;
+}
+.picker {
+  position: relative;
+  display: flex;
+  padding: 11px 6px;
+}
+.picker:after {
+  content: "▾";
+  margin-left: 5px;
+}
+.picker:hover {
+  background: #304354;
+}
+.picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.picker:focus-within,
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.destinations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2em;
+}
+noscript {
+  color: var(--paper);
+  padding: 24px;
+}
+@media screen and (max-width: 850px), screen and (max-height: 490px) {
+  .overline {
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  .destinations {
+    gap: 0 22px;
+  }
+  .destinations a {
+    font-size: 16px;
+  }
+  .picker {
+    padding-inline: 2px;
+  }
+  #prev,
+  #next {
+    min-width: 38px;
+  }
+  header,
+  footer {
+    font-size: 12px;
+  }
+}
+@media screen and (max-width: 370px) {
+  nav {
+    padding-inline: 3px;
+    font-size: 11px;
+  }
+  nav button,
+  nav a {
+    padding-inline: 4px;
+  }
+  .panel {
+    padding: 16px 12px;
+  }
+  .panel table {
+    font-size: 14px;
+  }
+}
+@media screen and (min-width: 851px) and (min-height: 491px) {
+  :fullscreen main {
+    width: min(100%, calc(100dvh * 16 / 9));
+    min-height: 100dvh;
+  }
+  :fullscreen nav {
+    position: fixed;
+    inset: 0 0 auto;
+    opacity: 0;
+    transition: opacity 0.16s ease;
+  }
+  :fullscreen nav:hover,
+  :fullscreen nav:has(:focus-visible) {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :fullscreen nav {
+    transition: none;
+  }
+}
+
+@media screen {
+  section {
+    scroll-margin-top: 52px;
+  }
+  nav > * {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+@media screen and (max-width: 430px) {
+  #full {
+    font-size: 0;
+    width: 36px;
+    height: 40px;
+  }
+  #full::after {
+    content: "⛶";
+    font:
+      20px/1 Geist,
+      sans-serif;
+  }
+  nav {
+    padding-inline: 5px;
+  }
+  nav a {
+    min-height: 38px;
+  }
+  header {
+    gap: 12px;
+  }
+  header span:last-child {
+    min-width: 7em;
+  }
+  .picker {
+    font-size: 11px;
+  }
+}

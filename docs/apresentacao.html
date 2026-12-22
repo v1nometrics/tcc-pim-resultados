@@ -11,20 +11,57 @@
       name="description"
       content="Uma síntese visual do TCC sobre eficiência de conversão de incentivos fiscais no Polo Industrial de Manaus, de 2018 a 2023, e da revisão do índice de produtividade."
     />
+    <meta
+      property="og:title"
+      content="Polo Industrial de Manaus · Apresentação"
+    />
+    <meta
+      property="og:description"
+      content="Em oito telas, a pesquisa sobre incentivos fiscais, eficiência de escala e produtividade nos 23 subsetores do polo."
+    />
+    <meta
+      property="og:image"
+      content="https://v1nometrics.github.io/tcc-pim-resultados/apresentacao.png?v=20261222"
+    />
+    <meta
+      property="og:image:alt"
+      content="Capa da apresentação com os seis subsetores que atingiram a fronteira técnica nos seis anos."
+    />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta
+      property="og:url"
+      content="https://v1nometrics.github.io/tcc-pim-resultados/apresentacao.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="icon.svg" />
-    <link rel="stylesheet" href="apresentacao.css" />
-    <script defer src="apresentacao.js"></script>
+    <link rel="stylesheet" href="apresentacao.css?v=20261222" />
+    <link
+      rel="canonical"
+      href="https://v1nometrics.github.io/tcc-pim-resultados/apresentacao.html"
+    />
+    <meta name="theme-color" content="#101820" />
+    <script defer src="pesquisa-nav.js?v=20261222"></script>
+    <script defer src="apresentacao.js?v=20261222"></script>
   </head>
   <body>
     <nav aria-label="Apresentação">
-      <a href="./">← Painel</a>
+      <a id="back" href="./">← Painel</a>
       <a href="pesquisa-pim.pdf" download>PDF ↓</a>
       <button id="full" hidden>Tela cheia</button>
       <button id="prev" aria-label="Anterior">←</button>
-      <output id="count" aria-live="polite"></output>
+      <label class="picker">
+        <output id="count" aria-live="polite" aria-atomic="true"></output>
+        <select id="jump" aria-label="Ir para uma tela"></select>
+      </label>
       <button id="next" aria-label="Próximo">→</button>
     </nav>
     <main>
+      <noscript
+        ><a href="pesquisa-pim.pdf">Abrir as oito telas em PDF</a></noscript
+      >
       <section class="blue" id="1">
         <header>
           <span>UFPB &nbsp; / &nbsp; Ciências Econômicas</span
@@ -32,17 +69,18 @@
         </header>
         <article>
           <div>
+            <div class="overline">Eficiência dos incentivos fiscais</div>
             <h1>Polo Industrial<br />de Manaus</h1>
             <p>
-              Como os subsetores convertem investimento e ICMS restituído em
-              faturamento e emprego?
+              Com o mesmo investimento e o mesmo ICMS restituído, quanto mais
+              cada subsetor poderia faturar e empregar?
             </p>
           </div>
           <figure class="ink cover">
-            <figcaption>Na fronteira técnica em todos os anos</figcaption>
+            <figcaption>Na fronteira técnica nos seis anos</figcaption>
             <strong>6 <em>/ 23</em></strong>
             <div id="profile" aria-hidden="true"></div>
-            <small>Eficiência média por subsetor · DEA–VRS</small>
+            <small>Uma barra por subsetor · média de 81,8%</small>
           </figure>
         </article>
         <footer>
@@ -59,15 +97,16 @@
         </header>
         <article>
           <div>
-            <h1>O que entra<br />na conta?</h1>
+            <h1>Quanto entra<br />na conta?</h1>
             <p>
-              A cada ano, a análise envoltória de dados (DEA) compara o que os
-              subsetores produziram com os recursos de que dispunham.
+              Em 2023, os benefícios fiscais identificáveis da Zona Franca e do
+              polo somaram ao menos R$ 34,28 bilhões, cerca de 0,31% do PIB
+              brasileiro.
             </p>
             <p class="aside">
-              A fronteira reúne os melhores resultados observados para
-              diferentes combinações de insumos. Atingi-la corresponde a um
-              escore de 1.
+              A análise envoltória de dados (DEA) compara faturamento e emprego
+              para os recursos disponíveis. A fronteira reúne os melhores
+              resultados observados no ano. Nela, o escore é 1.
             </p>
           </div>
           <figure class="ledger">
@@ -76,13 +115,13 @@
             </figcaption>
             <h2>Insumos</h2>
             <div>Investimento <b>R$ 49,45 bi</b></div>
-            <div>ICMS restituído <b>R$ 13,24 bi</b></div>
+            <div>ICMS da estimação <b>R$ 13,24 bi</b></div>
             <h2>Produtos</h2>
             <div>Faturamento <b>R$ 173,47 bi</b></div>
             <div>Emprego médio mensal <b>112.555</b></div>
             <small
-              >Valores da base de estimação em reais de 2023. O gasto tributário
-              federal fica fora da DEA.</small
+              >Só o ICMS tem série por subsetor. O piso fiscal soma R$ 13,62 bi
+              da série revisada e R$ 20,66 bi federais.</small
             >
           </figure>
         </article>
@@ -90,7 +129,9 @@
           <span
             >SUFRAMA &nbsp; / &nbsp; TCC · p. 34 e base de estimação · Artigo ·
             tabela 1</span
-          ><span>137 observações em seis anos</span>
+          ><a href="https://v1torres.dev/pt-BR/lab/tcc-pim#dados"
+            >Como se chega a R$ 34,28 bi ↗</a
+          >
         </footer>
       </section>
       <section class="ink" id="3">
@@ -100,15 +141,15 @@
         </header>
         <article>
           <div>
-            <h1>Seis anos<br />na fronteira.</h1>
+            <h1>Na fronteira, em que escala?</h1>
             <p>
               O Eletroeletrônico concentrou 47,9% do faturamento do polo. Assim
               como o Têxtil, atingiu a fronteira técnica em todos os anos.
             </p>
             <p class="aside">
-              A diferença aparece quando exigimos que os produtos cresçam na
-              mesma proporção que os insumos. A eficiência de escala é a razão
-              entre os escores com retornos constantes e variáveis.
+              Ao supor que a produção varie na mesma proporção que os insumos,
+              os escores se separam. A diferença sugere investigar o porte de
+              operação. Sozinha, ela não indica se convém crescer ou encolher.
             </p>
           </div>
           <figure>
@@ -124,14 +165,17 @@
               <div>Escala <data value="0.959">0,959</data></div>
             </div>
             <small
-              >Escala do Eletroeletrônico calculada sobre cinco anos. O escore
-              CRS de 2020 está ausente no TCC.</small
+              >Escala do Eletroeletrônico em cinco anos no TCC e no artigo. A
+              reprodução recuperou 2020, elevando a média a 0,145.</small
             >
           </figure>
         </article>
         <footer>
-          <span>TCC · pp. 34 e 45 · tabela 7</span
-          ><span>Escala = CRS ÷ VRS em cada ano</span>
+          <span
+            >TCC · pp. 34 e 45 · Artigo · anexo B · Reprodução · etapa 12</span
+          ><a href="https://v1torres.dev/pt-BR/lab/tcc-pim#eficiencia"
+            >Escala = CRS ÷ VRS · comparar subsetores ↗</a
+          >
         </footer>
       </section>
       <section id="4">
@@ -143,14 +187,15 @@
           <div>
             <h1>Quem serve de referência?</h1>
             <p>
-              Investimento e salários por trabalhador, além de ICMS por real
-              faturado, distinguem três grupos. Há 16 subsetores diversificados,
+              A clusterização por k-means separou 16 subsetores diversificados,
               seis intensivos em capital e um caso isolado, Brinquedos.
             </p>
             <p class="aside">
-              A razão de hiato tecnológico (TGR) compara a eficiência no polo à
-              eficiência no grupo. Em Ótico e Mineral Não Metálico, a distância
-              é grande mesmo com escore interno igual a 1.
+              A classificação usa investimento e salários por trabalhador e ICMS
+              por real faturado. A razão de hiato tecnológico (TGR) divide a
+              eficiência diante do polo pela eficiência no cluster. Em Ótico e
+              Mineral Não Metálico, a distância é grande mesmo com escore
+              interno igual a 1.
             </p>
           </div>
           <figure>
@@ -173,7 +218,9 @@
         </article>
         <footer>
           <span>TCC · pp. 40–45 e 51 · Artigo · anexo B e seção 6</span
-          ><span>TGR de 1 indica fronteiras coincidentes no ponto</span>
+          ><a href="https://v1torres.dev/pt-BR/lab/tcc-pim#perfis"
+            >Explorar os perfis ↗</a
+          >
         </footer>
       </section>
       <section class="blue" id="5">
@@ -182,16 +229,16 @@
         </header>
         <article>
           <div>
-            <h1>O que muda dentro do grupo?</h1>
+            <h1>O que muda no cluster?</h1>
             <p>
-              Os três menores escores de 2023 contam histórias diferentes.
-              Couros e Similares continua distante dos próprios pares. O Ótico
-              alcança a fronteira do grupo.
+              Entre os três menores escores de 2023, o Ótico passa de 0,371 no
+              polo a 1 no cluster. Couros e Similares fica em 0,224 nas duas
+              comparações.
             </p>
             <p class="aside">
-              No Químico, mudar a referência reduz a distância só em parte. A
-              comparação ajuda a escolher onde investigar processos e
-              tecnologia.
+              Em Couros, há pares semelhantes com desempenho melhor. No Ótico, a
+              distância só aparece ao incluir outros perfis. No Químico, os dois
+              problemas podem coexistir.
             </p>
           </div>
           <figure class="ink panel">
@@ -201,7 +248,7 @@
                 <tr>
                   <th>Subsetor</th>
                   <th>No polo</th>
-                  <th>No grupo</th>
+                  <th>No cluster</th>
                 </tr>
               </thead>
               <tbody>
@@ -223,13 +270,17 @@
               </tbody>
             </table>
             <small
-              >O grupo dos intensivos em capital tem apenas seis subsetores.
-              Essa amostra pequena limita a comparação interna.</small
+              >O cluster intensivo em capital tem apenas seis subsetores. Essa
+              amostra pequena limita a comparação interna.</small
             >
           </figure>
         </article>
         <footer>
-          <span>TCC · tabela 7 · Escores anuais de 2023 · Artigo · anexo B</span
+          <span
+            ><a
+              href="https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/data/processed/dea_scores.csv"
+              >Base anual · dea_scores.csv · 2023 ↗</a
+            ></span
           ><a
             href="https://v1nometrics.github.io/tcc-pim-resultados/?indicador=dea&amp;ano=2023#dados"
             >Examinar os 23 subsetores ↗</a
@@ -245,9 +296,9 @@
           <div>
             <h1>A produtividade caiu?</h1>
             <p>
-              O TCC apontou queda de 16,6%. Uma revisão do código mostrou uma
-              razão invertida no cálculo da mudança tecnológica. Só a correção
-              dessa razão já muda o sinal.
+              O TCC registrou queda de 16,6% por transição. Ao conferir o
+              código, encontrei uma razão invertida no cálculo da mudança
+              tecnológica. Corrigi-la já muda o sinal.
             </p>
             <p class="aside">
               O artigo usa uma referência comum aos seis anos. A média global
@@ -284,7 +335,7 @@
                   <td>0,978</td>
                 </tr>
                 <tr>
-                  <th>Global, painel completo</th>
+                  <th>Global, todos os pares</th>
                   <td>114</td>
                   <td>1,016</td>
                 </tr>
@@ -312,15 +363,16 @@
         </header>
         <article>
           <div>
-            <h1>Dois movimentos opostos.</h1>
+            <h1>Onde se perdeu eficiência?</h1>
             <p>
               As melhores práticas de cada ano se aproximaram da fronteira
               global (1,160). Os subsetores perderam posição em relação às
               melhores práticas anuais (0,876).
             </p>
             <p class="aside">
-              A maior parte dessa perda relativa veio da escala (0,879). A
-              eficiência técnica pura pouco mudou (0,997).
+              A eficiência pura pouco mudou (0,997). A maior perda relativa veio
+              da escala (0,879), sobretudo de 2021 a 2022, quando esse
+              componente caiu para 0,667.
             </p>
           </div>
           <figure>
@@ -343,7 +395,9 @@
         </article>
         <footer>
           <span>Artigo · seção 5.4 · tabela 4</span
-          ><span>Fronteira global &nbsp; / &nbsp; 137 observações</span>
+          ><a href="https://v1torres.dev/pt-BR/lab/tcc-pim#produtividade"
+            >Decompor o índice ↗</a
+          >
         </footer>
       </section>
       <section class="blue" id="8">
@@ -355,18 +409,23 @@
           <div>
             <h1>Uma meta para todo o polo?</h1>
             <p>
-              A pesquisa sugere acompanhar as contrapartidas dos incentivos por
-              perfil produtivo. Um mesmo escore pode esconder desafios
-              diferentes.
+              Metas por perfil produtivo permitem acompanhar onde cada subsetor
+              perde eficiência. Com os dados da Suframa, é possível repetir o
+              diagnóstico todos os anos.
             </p>
             <p class="aside">
-              Sem um cenário comparável sem incentivos, não é possível
-              determinar quantos empregos a política criou ou quanto se
-              arrecadaria com sua retirada.
+              O estudo compara desempenhos. Falta um cenário equivalente sem
+              incentivos para estimar quantos empregos a política criou ou
+              quanto se arrecadaria com sua retirada.
             </p>
           </div>
           <figure class="closing">
             <figcaption>Questões para avaliação</figcaption>
+            <h2>Processos</h2>
+            <p>
+              O que os pares mais eficientes de Couros e Similares fazem de
+              diferente?
+            </p>
             <h2>Escala</h2>
             <p>
               O porte e os gargalos de fornecedores limitam o Eletroeletrônico e
@@ -374,12 +433,17 @@
             </p>
             <h2>Tecnologia</h2>
             <p>
-              Que processos distinguem Ótico, Químico e Mineral Não Metálico dos
-              demais subsetores?
+              Que restrições tecnológicas vale investigar em Ótico, Químico e
+              Mineral Não Metálico?
             </p>
-            <a href="https://v1nometrics.github.io/tcc-pim-resultados/"
-              >Explorar dados e métodos ↗</a
-            >
+            <div class="destinations">
+              <a href="https://v1torres.dev/pt-BR/lab/tcc-pim"
+                >Ler o estudo ↗</a
+              >
+              <a href="https://v1nometrics.github.io/tcc-pim-resultados/#dados"
+                >Consultar os dados ↗</a
+              >
+            </div>
           </figure>
         </article>
         <footer>

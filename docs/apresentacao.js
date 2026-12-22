@@ -1,10 +1,30 @@
 const slides = [...document.querySelectorAll("section")];
 const el = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const back = new URL(el("back").href);
+if (studyLocale !== "pt-BR") back.searchParams.set("lang", studyLocale);
+for (const key of ["indicador", "ano", "subsetor"]) {
+  if (params.has(key)) {
+    back.searchParams.set(key, params.get(key));
+    back.hash = "dados";
+  }
+}
+el("back").href = back.href;
+slides.forEach((s, i) => {
+  const title = Array.from(
+    s.querySelector("h1").childNodes,
+    (node) => node.textContent,
+  )
+    .join(" ")
+    .replace(/\s+/g, " ");
+  el("jump").add(new Option(i + 1 + " · " + title, String(i)));
+});
 let index;
 function show() {
   const target = Number(location.hash.slice(1)) - 1;
   index = slides[target] ? target : 0;
   slides.forEach((s, i) => s.classList.toggle("active", i === index));
+  el("jump").value = String(index);
   el("prev").disabled = index === 0;
   el("next").disabled = index === slides.length - 1;
   el("count").textContent =
@@ -16,11 +36,23 @@ function show() {
 function goto(i) {
   if (slides[i]) location.hash = String(i + 1);
 }
+el("jump").onchange = (event) => goto(Number(event.target.value));
 el("next").onclick = () => goto(index + 1);
 el("prev").onclick = () => goto(index - 1);
 window.addEventListener("hashchange", show);
 document.addEventListener("keydown", (event) => {
-  if (event.altKey || event.metaKey || event.ctrlKey) return;
+  if (
+    event.altKey ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.target === el("jump")
+  )
+    return;
+  if (event.key === " " && event.target === document.body) {
+    event.preventDefault();
+    goto(index + (event.shiftKey ? -1 : 1));
+    return;
+  }
   const keys = {
     ArrowRight: index + 1,
     ArrowLeft: index - 1,
@@ -34,9 +66,35 @@ document.addEventListener("keydown", (event) => {
     goto(keys[event.key]);
   }
 });
+let touch;
+const stage = document.querySelector("main");
+stage.addEventListener(
+  "touchstart",
+  (event) => {
+    touch = event.touches.length === 1 ? event.touches[0] : null;
+  },
+  { passive: true },
+);
+stage.addEventListener(
+  "touchend",
+  (event) => {
+    if (!touch || event.touches.length) return;
+    const dx = event.changedTouches[0].clientX - touch.clientX;
+    const dy = event.changedTouches[0].clientY - touch.clientY;
+    if (
+      Math.abs(dx) > 65 &&
+      Math.abs(dx) > 2 * Math.abs(dy) &&
+      !window.getSelection()?.toString()
+    )
+      goto(index + (dx < 0 ? 1 : -1));
+    touch = null;
+  },
+  { passive: true },
+);
 if (document.fullscreenEnabled) {
   const full = el("full");
   full.hidden = false;
+  full.setAttribute("aria-label", "Tela cheia");
   full.onclick = async () => {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
@@ -45,11 +103,10 @@ if (document.fullscreenEnabled) {
       full.hidden = true;
     }
   };
-  document.addEventListener(
-    "fullscreenchange",
-    () =>
-      (full.textContent = document.fullscreenElement ? "Sair" : "Tela cheia"),
-  );
+  document.addEventListener("fullscreenchange", () => {
+    full.textContent = document.fullscreenElement ? "Sair" : "Tela cheia";
+    full.setAttribute("aria-label", full.textContent);
+  });
 }
 show();
 for (const label of document.querySelectorAll("data")) {

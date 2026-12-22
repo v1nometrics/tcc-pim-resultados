@@ -32,20 +32,37 @@ async function copyText(text, feedback) {
     window.getSelection().addRange(range);
   }
 }
-el("copy").onclick = () => {
-  const url = new URL(location.href);
-  url.search = new URLSearchParams({
+function selection() {
+  const params = new URLSearchParams({
     indicador: metric.value,
     ano: year.value,
     subsetor: sector.value,
   });
+  if (studyLocale !== "pt-BR") params.set("lang", studyLocale);
+  return params;
+}
+el("copy").onclick = () => {
+  const url = new URL(location.href);
+  url.search = selection();
   url.hash = "dados";
   copyText(url.href, el("feedback"));
 };
-el("cite").onclick = () => copyText(el("citation").textContent, el("cite"));
+el("cite").onclick = () =>
+  copyText(el("citation").textContent.trim().replace(/\s+/g, " "), el("cite"));
 
-// O painel consulta os números; a interpretação fica no estudo, capítulo a capítulo.
-const study = "https://v1torres.dev/pt-BR/lab/tcc-pim";
+// Os antigos favoritos levam ao capítulo correspondente do estudo.
+const archive = new Map([
+  ["#comparar", "eficiencia"],
+  ["#clusters", "perfis"],
+  ["#artigo", "produtividade"],
+  ["#leitura", "conclusoes"],
+]);
+function followChapter() {
+  const id = archive.get(location.hash);
+  if (id) location.replace(study + "#" + id);
+}
+followChapter();
+window.addEventListener("hashchange", followChapter);
 const chapter = {
   dea: "eficiencia",
   crs: "eficiencia",
@@ -55,11 +72,31 @@ const chapter = {
   malmquist: "produtividade",
   malmquist_global: "produtividade",
 };
+const topics = {
+  eficiencia: "Eficiência e escala",
+  perfis: "Perfis produtivos",
+  produtividade: "Do TCC ao artigo",
+  dados: "Incentivos e dados",
+};
 let data = [];
 function selected() {
   return data.filter((r) => !sector.value || sector.value === r.subsetor);
 }
-function render() {
+function render(updateUrl = true) {
+  if (updateUrl) {
+    history.replaceState(null, "", "?" + selection() + "#dados");
+  }
+  const params = new URLSearchParams(location.search);
+  const openSelection =
+    updateUrl ||
+    ["indicador", "ano", "subsetor"].some((key) => params.has(key));
+  for (const link of document.querySelectorAll("a[data-slides]"))
+    link.search = openSelection
+      ? selection().toString()
+      : studyLocale === "pt-BR"
+        ? ""
+        : "lang=" + studyLocale;
+
   el("feedback").textContent = "";
   const k = metric.value,
     y = +year.value,
@@ -89,12 +126,13 @@ function render() {
       v >= 1e9 ? [1e9, "bi"] : v >= 1e6 ? [1e6, "mi"] : [1e3, "mil"];
     return fmt(v / scale[0], short ? 1 : 2) + " " + scale[1];
   };
-  const series = years.map((a) => {
+  const atYear = (a, key) => {
     const values = rows
-      .filter((r) => r.ano === a && r[k] !== null)
-      .map((r) => r[k]);
+      .filter((r) => r.ano === a && r[key] !== null)
+      .map((r) => r[key]);
     return { a, v: aggregate(values), n: values.length };
-  });
+  };
+  const series = years.map((a) => atYear(a, k));
   const cur = series[y - 2018],
     prev = series[y - 2019],
     max = Math.max(...series.map((s) => s.v || 0));
@@ -117,15 +155,47 @@ function render() {
           : prev
             ? "Sem comparação com o ano anterior"
             : "Primeiro ano disponível";
+  el("versions").hidden = !productivity || y === 2018;
+  if (!el("versions").hidden) {
+    el("interval").textContent = y - 1 + "–" + y;
+    for (const button of el("versions").querySelectorAll("button")) {
+      const key = button.dataset.index;
+      const { v, n } = atYear(y, key);
+      button.setAttribute("aria-pressed", key === k);
+      button.querySelector("strong").textContent = show(v);
+      button.querySelector("small").textContent =
+        n + (n === 1 ? " par" : " pares");
+      button.onclick = () => {
+        metric.value = key;
+        render();
+      };
+    }
+  }
   el("series").replaceChildren();
   for (const { a, v } of series) {
-    const b = make("button", show(v, true)),
+    const b = make("button"),
       bar = make("i");
     b.setAttribute("aria-pressed", a === y);
-    b.title = a + " · " + show(v);
-    b.setAttribute("aria-label", b.title);
+    b.title =
+      (productivity && a > 2018 ? a - 1 + "–" + a : a) +
+      " · " +
+      (v === null ? "sem valor disponível" : show(v));
+    const detail =
+      v === null
+        ? ", sem valor disponível"
+        : productivity
+          ? ", variação desde " + (a - 1)
+          : show(v, true) !== show(v)
+            ? ", " + show(v)
+            : "";
     bar.style.height = (v ? Math.max(2, (140 * v) / max) : 0) + "px";
-    b.append(bar, String(a));
+    const value = make("span", show(v, true));
+    b.append(value, bar, " " + a);
+    if (detail) {
+      const description = make("span", detail);
+      description.className = "sr-only";
+      b.append(description);
+    }
     b.onclick = () => {
       year.value = a;
       render();
@@ -134,35 +204,72 @@ function render() {
     el("series").append(b);
   }
   const method = Object.hasOwn(measures, k)
-    ? "Média aritmética dos escores anuais"
+    ? "Média aritmética dos escores dos subsetores"
     : productivity
       ? "Média geométrica dos índices em relação ao ano anterior"
       : "Soma dos valores observados";
-  el("note").textContent =
-    (sector.value ? "Série do subsetor selecionado" : method) +
-    " · " +
-    cur.n +
-    " de " +
-    (sector.value ? "1 subsetor" : "23 subsetores") +
-    " com valor em " +
-    y +
-    ". " +
-    (productivity
-      ? k === "malmquist"
-        ? "Registro histórico com uma razão invertida. Para análise, selecione Malmquist global na lista de indicadores."
-        : "Fronteira global reestimada com os seis anos. Cada índice compara dois anos consecutivos."
-      : Object.hasOwn(measures, k)
-        ? ["crs", "escala"].includes(k)
-          ? "Eletroeletrônico não tem escore CRS arquivado em 2020."
-          : "A fronteira de referência muda a cada ano."
-        : "Em 2018, Couros e Similares não operou.");
-  el("explain").href = study + "#" + (chapter[k] || "dados");
+  let detail = "A fronteira de referência muda a cada ano.";
+  if (productivity) {
+    detail =
+      y === 2018
+        ? "O primeiro intervalo vai de 2018 a 2019. Selecione o ano final."
+        : k === "malmquist"
+          ? "O cálculo original inverteu uma razão e cobriu 91 dos 114 pares. Para analisar a produtividade, use o índice global."
+          : "A referência global cobre 114 pares. O cálculo original tem 91 e inclui uma razão invertida. Fórmula, referência e cobertura mudam entre as versões.";
+  } else if (
+    ["crs", "escala"].includes(k) &&
+    (!sector.value || sector.value === "Eletroeletrônico")
+  ) {
+    detail =
+      "Falta o escore CRS do Eletroeletrônico em 2020. A média de escala desse subsetor cobre cinco anos (13,8%). Com o ano recuperado depois, fica em 14,5%.";
+  } else if (["interna", "tgr"].includes(k) && sector.value === "Brinquedos") {
+    detail =
+      "Brinquedos é o único subsetor do seu cluster. O escore interno é 1 por convenção.";
+  } else if (k === "icms" && y === 2023) {
+    detail =
+      sector.value === "Madeireiro"
+        ? "Zero observado. A estimação usa R$ 1 apenas no modelo. O CSV registra os dois valores."
+        : "Série da estimação, anterior à revisão da Suframa. O total revisto para o polo é de R$ 13,62 bilhões.";
+  } else if (!Object.hasOwn(measures, k)) {
+    detail = "O painel cobre 22 subsetores em 2018 e 23 a partir de 2019.";
+  }
+  if (
+    sector.value === "Couros e Similares" &&
+    (y === 2018 || (productivity && y === 2019))
+  )
+    detail =
+      "Couros e Similares só aparece a partir de 2019. Seu primeiro par anual termina em 2020.";
+  // O denominador muda com a entrada de Couros e com os pares de anos disponíveis.
+  const possible = rows.filter(
+    (r) => r.ano === y && (!productivity || r.malmquist_global !== null),
+  ).length;
+  const coverage =
+    sector.value || !possible
+      ? ""
+      : method +
+        " · " +
+        cur.n +
+        " de " +
+        possible +
+        (productivity ? " pares" : " subsetores") +
+        " com valor em " +
+        y +
+        ". ";
+  el("note").textContent = coverage + detail;
+  const topic = chapter[k] || "dados";
+  el("explain").href = study + "#" + topic;
+  el("explain").textContent =
+    "Ler no estudo · " +
+    topics[topic] +
+    (studyLocale === "pt-BR" ? "" : " (" + studyLocale.toUpperCase() + ")") +
+    " ↗";
   el("title").textContent = name + " por subsetor · " + y;
   const ranking = data
     .filter((r) => r.ano === y && r[k] !== null)
     .sort((a, b) => b[k] - a[k]);
-  el("coverage").textContent =
-    ranking.length + " subsetores · selecione uma linha para comparar anos";
+  el("coverage").textContent = ranking.length
+    ? ranking.length + " subsetores · selecione uma linha para comparar anos"
+    : "";
   el("ranking").replaceChildren();
   if (!ranking.length)
     el("ranking").append(
@@ -226,8 +333,8 @@ async function start() {
         input.value = params.get(key);
     }
     if (params.has("indicador")) el("list").open = true;
-    metric.onchange = sector.onchange = year.onchange = render;
-    render();
+    metric.onchange = sector.onchange = year.onchange = () => render();
+    render(false);
     el("results").hidden = false;
     el("status").hidden = true;
     el("download").disabled = false;
@@ -236,9 +343,7 @@ async function start() {
   } catch {
     document.body.classList.add("failed");
     document
-      .querySelectorAll(
-        "select, #copy, .presets button, #modes button, .legend button",
-      )
+      .querySelectorAll("select, #copy")
       .forEach((n) => (n.disabled = true));
     const retry = make("button", "Tentar de novo");
     retry.id = "retry";
@@ -278,6 +383,7 @@ function research() {
       track = make("i"),
       bar = make("i");
     b.className = "line g" + g;
+    b.title = n + " · " + fmt(v * 100, 1) + "%";
     b.setAttribute("aria-label", n + " " + fmt(v * 100, 1) + "%");
     bar.style.width = v * 100 + "%";
     track.append(bar);

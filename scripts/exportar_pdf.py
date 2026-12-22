@@ -1,4 +1,4 @@
-"""Imprime as oito telas do site em PDF com o Chromium do Playwright."""
+"""Gera a capa de compartilhamento e as oito telas em PDF com o Chromium do Playwright."""
 
 import argparse
 from pathlib import Path
@@ -26,6 +26,7 @@ if __name__ == "__main__":
         )
         if overflow:
             raise ValueError(f"Telas maiores que a página: {overflow}")
+        page.locator("section").first.screenshot(path=target.with_name("apresentacao.png"))
         page.pdf(
             path=target,
             print_background=True,

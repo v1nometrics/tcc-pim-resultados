@@ -71,6 +71,14 @@ class ReproducaoGlobal(unittest.TestCase):
             rtol=1e-12,
         )
 
+    def test_reestimacao_da_escala(self):
+        scores = pd.read_csv(self.out / "escores_globais.csv")
+        sector = scores[scores.subsetor == "Eletroeletrônico"].set_index("ano")
+        scale = sector.theta_crs / sector.theta_vrs
+        self.assertEqual(scale.count(), 6)
+        self.assertAlmostEqual(scale[2020], 0.176, places=3)
+        self.assertAlmostEqual(scale.mean(), 0.145, places=3)
+
     def test_decomposicao_no_site(self):
         path = Path(__file__).resolve().parents[1] / "docs" / "pesquisa.json"
         series = json.loads(path.read_text(encoding="utf-8"))["globalIndex"]
