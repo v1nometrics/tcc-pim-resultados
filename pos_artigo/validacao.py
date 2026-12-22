@@ -25,7 +25,14 @@ COLS = ["icms_restituido_real2023", "capex_real2023", "faturamento_real2023", "e
 def lp(dados, alvo, erros):
     """Normaliza cada coluna pelo avaliado e cada peso pelo limite de insumos."""
     prova = resolver(dados, alvo, True)
-    h = np.array(list(dados.values()), dtype=float) / np.array(dados[alvo], dtype=float)
+    matriz = np.array(list(dados.values()), dtype=float)
+    escala = np.array(dados[alvo], dtype=float)
+    if escala[0] == 0:
+        # Com teto fiscal zero, qualquer referência com ICMS positivo tem
+        # peso necessariamente nulo. A prova exata acima mantém todas.
+        matriz = matriz[matriz[:, 0] == 0]
+        escala[0] = 1
+    h = matriz / escala
     w = 1 / h[:, :2].max(axis=1)
     a = np.c_[(w[:, None] * h * [1, 1, -1, -1]).T, [0, 0, 1, 1]]
     res = linprog(

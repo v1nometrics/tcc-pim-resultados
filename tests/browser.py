@@ -7,13 +7,31 @@ from urllib.parse import parse_qs, urlparse
 from playwright.sync_api import expect, sync_playwright
 
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(channel="chrome" if "--chrome" in sys.argv else None)
+    browser = (
+        pw.webkit.launch()
+        if "--webkit" in sys.argv
+        else pw.chromium.launch(channel="chrome" if "--chrome" in sys.argv else None)
+    )
     for width in (1340, 390):
         page = browser.new_page(
             viewport={"width": width, "height": 920}, locale="pt-BR"
         )
         errors = []
         page.on("pageerror", lambda e, failures=errors: failures.append(str(e)))
+        # WebKit não concede clipboard-read via Playwright. Confira o texto
+        # passado à API e mantenha o teste de leitura real no Chromium.
+        if "--webkit" in sys.argv:
+            page.add_init_script("""
+                const write = navigator.clipboard.writeText.bind(navigator.clipboard);
+                navigator.clipboard.writeText = async text => {
+                    await write(text);
+                    window.textoCopiado = text;
+                };
+            """)
+            copiado = "window.textoCopiado"
+        else:
+            page.context.grant_permissions(["clipboard-read", "clipboard-write"])
+            copiado = "navigator.clipboard.readText()"
         page.goto(sys.argv[1])
         expect(page.locator("#value")).to_have_text("173,47 bi")
         expect(page.locator(".row")).to_have_count(23)
@@ -121,10 +139,9 @@ with sync_playwright() as pw:
         page.select_option("#metric", "escala")
         page.select_option("#sector", "Eletroeletrônico")
         page.select_option("#year", "2020")
-        page.context.grant_permissions(["clipboard-read", "clipboard-write"])
         page.locator("#copy").click()
         expect(page.locator("#feedback")).to_have_text("Copiado")
-        url = page.evaluate("navigator.clipboard.readText()")
+        url = page.evaluate(copiado)
         assert parse_qs(urlparse(url).query) == {
             "ano": ["2020"],
             "indicador": ["escala"],
@@ -137,7 +154,7 @@ with sync_playwright() as pw:
         page.locator("#fontes details").last.locator("summary").click()
         page.locator("#cite").click()
         expect(page.locator("#cite")).to_have_text("Copiado")
-        assert "GOMES, Vinícius" in page.evaluate("navigator.clipboard.readText()")
+        assert "GOMES, Vinícius" in page.evaluate(copiado)
         page.locator("nav .present").click()
         expect(page.locator("#profile i")).to_have_count(23)
         expect(page.locator("#profile-note")).to_have_text(
@@ -222,12 +239,25 @@ with sync_playwright() as pw:
         reader = browser.new_page(
             viewport={"width": width, "height": 920}, java_script_enabled=False
         )
-        reader.goto(sys.argv[1])
+
+        def voltar_em_tres_idiomas():
+            for idioma, pasta in (("pt-BR", "/pt-BR"), ("en", ""), ("es", "/es")):
+                link = reader.locator(f'a[hreflang="{idioma}"]')
+                expect(link).to_be_visible()
+                expect(link).to_have_attribute("href", f"https://v1torres.dev{pasta}/lab/tcc-pim")
+
+        reader.goto(sys.argv[1]+"?lang=es&base=arquivo#dados")
+        voltar_em_tres_idiomas()
+        expect(reader.locator("#base")).to_be_hidden()
+        expect(reader.locator("#files")).to_contain_text("reestimação")
+        expect(reader.locator('#files a[href="painel-verificado.json"]')).to_be_visible()
+        assert reader.evaluate("document.documentElement.scrollWidth <= innerWidth")
         for selector in (".tools", "#status", "figcaption"):
             expect(reader.locator(selector)).to_be_hidden()
         for href in ("painel.json", "malmquist-global.csv", "pesquisa-pim.pdf"):
             expect(reader.locator(f'#files a[href="{href}"]')).to_be_visible()
         reader.locator("nav .present").click()
+        voltar_em_tres_idiomas()
         expect(reader.locator("section:visible")).to_have_count(8)
         expect(reader.locator("nav button:visible, .picker:visible")).to_have_count(0)
         expect(reader.locator("section").last).to_contain_text("Política industrial")

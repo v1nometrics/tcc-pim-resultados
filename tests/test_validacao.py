@@ -10,6 +10,19 @@ TEM_LIBS = all(
 
 @unittest.skipUnless(TEM_LIBS, "checagem adicional com HiGHS e scikit-learn")
 class Validacao(unittest.TestCase):
+    def test_vrs_grupos_trata_icms_zero_apenas_na_matriz_numerica(self):
+        from pos_artigo.validacao import lp
+
+        # B produziria mais, mas não pode ter peso com teto fiscal zero.
+        dados = {"A": (0, 1, 1, 1), "B": (1, 1, 100, 100)}
+        erros = []
+        self.assertEqual(lp(dados, "A", erros).theta, 1)
+        dados["C"] = (0, 1, 4, 4)
+        self.assertEqual(lp(dados, "A", erros).theta, 0.25)
+        self.assertEqual(lp(dados, "B", erros).theta, 1)
+        self.assertEqual(len(erros), 3)
+        self.assertLess(max(erros), 1e-8)
+
     def test_crs_global_trata_zero_sem_aceitar_pares_inviaveis(self):
         from pos_artigo.validar_ritmo import calcular
 

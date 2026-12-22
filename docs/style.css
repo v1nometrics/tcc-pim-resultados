@@ -532,6 +532,14 @@ p {
 .links {
   margin-top: 32px;
 }
+.links > span {
+  flex-basis: 100%;
+}
+.intro .fallback-links {
+  font:
+    14px/1.6 Mono,
+    monospace;
+}
 #series i {
   margin-top: 10px;
 }
