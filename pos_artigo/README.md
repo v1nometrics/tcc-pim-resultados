@@ -83,6 +83,12 @@ A eficiência média de escala do Eletroeletrônico passa de 13,8% em cinco anos
 
 [Abertura anual](resultados/auditoria.csv) · [Médias dos subsetores](resultados/subsetores.csv) · [Grupos](resultados/grupos.csv) · [Comparação com a etapa 12](resultados/tabela4.csv) · [Influência anual](resultados/influencia_anual.csv)
 
+## E se fossem outros seis?
+
+A diferença de TGR médio entre o grupo de 16 e o de seis é 0,2704. [Testei todas as 54.264 divisões](grupos.md) que preservam os tamanhos, o lugar de Couros e o grupo unitário de Brinquedos. Em 786, incluindo a real, a diferença é igual ou maior. A posição é descritiva. Se as duas fronteiras reúnem os seis anos, o TGR médio do grupo intensivo em capital passa de 0,7194 para 0,7437. A versão de 0,784 citada no artigo requer cautela.
+
+[Escolher outros seis](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#grupos) · [Critérios antes da enumeração](protocolo_grupos.md) · [Divisões em CSV](../docs/grupos.csv) · [Segundo percurso de verificação](validacao.py)
+
 ## O que muda quando a fonte muda
 
 Entre os cadernos de [outubro](https://www.gov.br/suframa/pt-br/centrais-de-conteudo/indicadores/2024/IndicaOUT24#page=106) e [novembro de 2024](https://www.gov.br/suframa/pt-br/centrais-de-conteudo/indicadores/2024/IndicaNOV24#page=106), 22 das 92 células harmonizadas de 2023 mudaram. Os quatro campos de Couros permanecem idênticos nas 33 edições. Nas 11 primeiras o escore fica abaixo de 23%. Nas 22 seguintes atinge 100%. Sem a restrição de ICMS, o VRS de Couros é 19,19% em ambos os lados da mudança de outubro para novembro. O total oficial de ICMS também permaneceu em R$ 13.264.688.821. Em Diversos o valor subiu de R$ 503.932 para R$ 13.080.142. Em Mecânico caiu pelos mesmos R$ 12.576.210. A [SUFRAMA prevê retificações](https://www.gov.br/suframa/pt-br/acesso-a-informacao/faq/indicadores-industriais/como-retificar-informacoes-referentes-a). Os PDFs não identificam o motivo específico nem permitem afirmar que houve transferência de recursos.
@@ -197,6 +203,6 @@ A [demonstração](rateio.md) também explica por que uma queda da média é inc
 - [Seiford e Zhu (1998)](https://deafrontier.net/papers/EJORStability.pdf) estudam a estabilidade da classificação. [Pastor, Ruiz e Sirvent (1999)](https://www.sciencedirect.com/science/article/abs/pii/S0377221798001532) estudam observações influentes. Aqui isolamos trocas de entradas e fazemos retiradas determinísticas, sem aplicar um teste estatístico desses autores.
 - [Croushore e Stark (2001)](https://www.sciencedirect.com/science/article/abs/pii/S0304407601000720) distinguem edições de uma mesma série. Aplicamos essa distinção a tabelas administrativas que também definem os pares disponíveis para a DEA.
 - [Pastor e Lovell (2005)](https://doi.org/10.1016/j.econlet.2005.02.013) dão a referência global e a circularidade. Reunir as duas edições para decompor a revisão é uma escolha desta nota.
-- [O’Donnell, Rao e Battese (2008)](https://doi.org/10.1007/s00181-007-0119-4) distinguem a fronteira do grupo da metafronteira. As classes ficam congeladas no painel original. A nota não reestima o agrupamento nem atribui a ele um efeito causal.
+- [O’Donnell, Rao e Battese (2008)](https://doi.org/10.1007/s00181-007-0119-4) distinguem a fronteira do grupo da metafronteira. As classes ficam congeladas no painel original. Os exercícios de sensibilidade variam os pares e a composição da referência sem lhes atribuir efeito causal.
 
 **Como citar.** Gomes, Vinícius Torres Nóbrega. *Quem mudou a fronteira de Couros? Revisões e eficiência no Polo Industrial de Manaus*. Nota de pesquisa, 22 dez. 2026. [Página e dados](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html). Informe a edição do caderno, o ano de referência, a janela e a especificação ao reutilizar qualquer número.

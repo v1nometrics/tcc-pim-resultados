@@ -23,7 +23,9 @@ def figuras(page, url):
     pontos = page.locator("#marcas circle:not(.ring)").evaluate_all(
         "els=>els.map(e=>[e.cx.baseVal.value,e.cy.baseVal.value])"
     )
-    for i, (ed, (x, y)) in enumerate(zip(sorted(dados["valores"]), pontos, strict=True)):
+    for i, (ed, (x, y)) in enumerate(
+        zip(sorted(dados["valores"]), pontos, strict=True)
+    ):
         if (
             abs(x - 56 - 14.5 * i) > 0.01
             or abs(y - 208 + 176 * dados["valores"][ed][linha][4]) > 0.01
@@ -40,7 +42,9 @@ def figuras(page, url):
     )
     capa = page.locator("#capa")
     if (
-        capa.evaluate("e=>Math.max(...Array.from(e.children,c=>c.getBoundingClientRect().bottom))")
+        capa.evaluate(
+            "e=>Math.max(...Array.from(e.children,c=>c.getBoundingClientRect().bottom))"
+        )
         > 610
     ):
         raise ValueError("A capa ultrapassa a área segura da imagem.")
@@ -93,21 +97,72 @@ def figura_rateio():
                 ]
             )
         else:
-            svg.append(f'<circle cy="{y(base)}" r="5"/><text y="{y(base) - 14}">{pct(base)}</text>')
+            svg.append(
+                f'<circle cy="{y(base)}" r="5"/><text y="{y(base) - 14}">{pct(base)}</text>'
+            )
         svg.append(f'<text y="247">{b}%</text></g>')
     return "".join(svg) + "</svg>"
+
+
+def figura_grupos():
+    """Mesmas 30 classes do simulador e destaque da divisão observada."""
+    dados = json.loads((DOCS / "revisoes.json").read_text(encoding="utf-8"))["grupos"]
+    real = dados["casos"]["estudo"]
+    barras = dados["barras"]
+    if (len(barras), sum(barras), real["acima"], round(real["diferenca"], 4)) != (
+        30,
+        54264,
+        786,
+        0.2704,
+    ):
+        raise ValueError("É necessário rever a distribuição dos TGR.")
+    centro = 12 + (real["diferenca"] + 0.16) * 1160
+    svg = [
+        (
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 236" role="img" '
+            'aria-label="A divisão do estudo fica à direita de mais de 98% das alternativas." '
+            'font-family="Mono" font-size="16" fill="currentColor">'
+        ),
+        '<text x="12" y="16" fill="#96d3ff">Divisões por faixa de 0,02</text>',
+        f'<text x="{centro}" y="16" text-anchor="middle" fill="#ffc297">Estudo · 0,2704</text>',
+    ]
+    for j, n in enumerate(barras):
+        h = max(1, n * 142 / max(barras))
+        x = 14 + j * 23.2
+        svg.append(
+            f'<rect x="{x}" y="{202 - h}" width="19.2" height="{h}" fill="#96d3ff"/>'
+        )
+        if n == max(barras):
+            rotulo = f"{n:,}".replace(",", ".")
+            svg.append(
+                f'<text x="{x + 9.6}" y="50" text-anchor="middle">{rotulo}</text>'
+            )
+    svg += [
+        '<path d="M12 202H708" stroke="#adbfcd"/>',
+        '<path d="M197.6 32V202" stroke="#eeede6" stroke-dasharray="4 4"/>',
+        f'<path d="M{centro} 28V202" stroke="#ffc297" stroke-width="3"/>',
+        '<text x="12" y="227">−0,16</text>',
+        '<text x="197.6" text-anchor="middle" y="227">0</text>',
+        '<text x="429.6" text-anchor="middle" y="227">0,20</text>',
+        '<text x="708" y="227" text-anchor="end">0,44</text>',
+        "</svg>",
+    ]
+    return "".join(svg)
 
 
 def imprimir(page, serie, plano):
     page.goto(TEXTO.as_uri())
     page.emulate_media(media="print")
+    page.locator("#divisoes").evaluate("(e,s)=>e.innerHTML=s", figura_grupos())
     page.locator("#reguas").evaluate("(e,s)=>e.innerHTML=s", figura_rateio())
     page.locator("#serie").evaluate("(e,s)=>e.innerHTML=s", serie)
     page.locator("#geometria").evaluate("(e,s)=>e.innerHTML=s", plano)
     page.evaluate("document.fonts.ready")
-    if not page.evaluate('document.fonts.check("16px Geist") && document.fonts.check("12px Mono")'):
+    if not page.evaluate(
+        'document.fonts.check("16px Geist") && document.fonts.check("12px Mono")'
+    ):
         raise ValueError("Fontes ausentes.")
-    expect(page.locator("section")).to_have_count(11)
+    expect(page.locator("section")).to_have_count(12)
     medidas = page.locator("section").evaluate_all("""els=>els.map(e=>{
       const a=e.querySelector('article').getBoundingClientRect()
       const f=e.querySelector('footer').getBoundingClientRect()
@@ -117,20 +172,28 @@ def imprimir(page, serie, plano):
     print("Espaço antes dos rodapés, px:", [x for x, _ in medidas])
     if any(x < 12 or y > 0 for x, y in medidas):
         raise ValueError(f"Conteúdo fora da área reservada: {medidas}")
-    if not page.locator("a").evaluate_all('els=>els.every(e=>e.href.startsWith("https://"))'):
+    if not page.locator("a").evaluate_all(
+        'els=>els.every(e=>e.href.startsWith("https://"))'
+    ):
         raise ValueError("Há links locais no documento.")
-    return page.pdf(print_background=True, prefer_css_page_size=True, tagged=True, outline=True)
+    return page.pdf(
+        print_background=True, prefer_css_page_size=True, tagged=True, outline=True
+    )
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="http://127.0.0.1:8000/revisoes.html")
-    parser.add_argument("--chrome", action="store_true", help="Usar o Google Chrome instalado.")
+    parser.add_argument(
+        "--chrome", action="store_true", help="Usar o Google Chrome instalado."
+    )
     args = parser.parse_args()
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome" if args.chrome else None)
         page = browser.new_page(
-            viewport={"width": 1200, "height": 630}, locale="pt-BR", reduced_motion="reduce"
+            viewport={"width": 1200, "height": 630},
+            locale="pt-BR",
+            reduced_motion="reduce",
         )
         capa, serie, plano = figuras(page, args.url)
         pdf = imprimir(page, serie, plano)

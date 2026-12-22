@@ -13,8 +13,12 @@ DESTINO = SITE / "reproducao-pim.zip"
 def fontes_pacote():
     raiz = BASE.parent
     nomes = {
+        "requirements.txt",
         "pos_artigo/README.md",
         "pos_artigo/protocolo.md",
+        "pos_artigo/protocolo_grupos.md",
+        "pos_artigo/grupos.md",
+        "docs/grupos.csv",
         "pos_artigo/rateio.md",
         "data/processed/painel_com_cluster.csv",
         "data/processed/dea_scores.csv",
@@ -29,8 +33,10 @@ def fontes_pacote():
         "blocos",
         "cadernos",
         "certificado",
+        "colegas",
         "confronto",
         "triagem",
+        "validacao",
         "rateio",
         "ponte",
         "pos_artigo",

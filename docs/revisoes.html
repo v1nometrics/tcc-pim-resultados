@@ -906,6 +906,173 @@
             </p>
           </div>
         </details>
+        <div id="grupos" class="study-note">
+          <div>
+            <p class="kicker">Depois do artigo <b>/</b> 2018–2023</p>
+            <h3>E se fossem outros seis?</h3>
+          </div>
+          <div>
+            <p>
+              O Ótico chegou à fronteira do grupo intensivo em capital nos seis
+              anos. Ao compará-lo com o polo, a eficiência média cai para 0,383.
+              Até que ponto esse resultado depende de quem ficou ao lado dele?
+            </p>
+            <p>
+              Dividi a eficiência de cada subsetor no polo pela eficiência
+              dentro do seu grupo. A razão, chamada TGR, chega a 1 quando as
+              duas medidas coincidem. No estudo, a média do grupo de 16 é 0,990.
+              A dos seis é 0,719.
+            </p>
+            <p>
+              Refiz a conta com todas as <strong>54.264 divisões</strong> que
+              preservam os tamanhos e as duas posições fixas. Só
+              <strong>786</strong> apresentaram uma diferença entre médias igual
+              ou maior que a do estudo. Os grupos foram formados com dados do
+              próprio modelo. Essa posição descreve a amostra e não tem
+              interpretação de valor p.
+            </p>
+          </div>
+        </div>
+        <figure id="conta-grupos" hidden>
+          <div
+            class="switches"
+            role="group"
+            aria-label="Divisões para comparar"
+          >
+            <button type="button" data-grupo="estudo">Grupo do estudo</button>
+            <button type="button" data-grupo="menor">Mínimo</button>
+            <button type="button" data-grupo="mediana">Mediana</button>
+            <button type="button" data-grupo="maior">Máximo</button>
+          </div>
+          <div class="partitions">
+            <div class="distribution">
+              <p class="kicker">TGR médio <b>/</b> 16 menos 6</p>
+              <div
+                class="partition-result"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                <span
+                  ><span id="maior-grupo"></span> −
+                  <span id="menor-grupo"></span
+                ></span>
+                <strong id="diferenca-grupo"></strong>
+                <p id="total-grupo"></p>
+              </div>
+              <div class="hist-frame">
+                <div class="hist-plot">
+                  <div id="histograma" aria-hidden="true"></div>
+                  <input
+                    id="ler-faixa"
+                    type="range"
+                    min="0"
+                    max="29"
+                    value="21"
+                    step="1"
+                    aria-label="Consultar o número de divisões em cada faixa"
+                  />
+                </div>
+                <div class="hist-ticks" aria-hidden="true">
+                  <span>−0,16</span><span>0</span><span>0,20</span
+                  ><span>0,44</span>
+                </div>
+              </div>
+              <div class="hist-legend">
+                <span id="faixa-grupo"></span><span>Seleção</span>
+              </div>
+            </div>
+            <div class="roster">
+              <p class="kicker">Os seis subsetores</p>
+              <p>
+                Troque um nome por vez. Quem sair passa para o grupo maior. Os
+                seis anos mudam juntos.
+              </p>
+              <div
+                id="pares-seis"
+                role="group"
+                aria-label="Escolha os integrantes do grupo de seis"
+              ></div>
+              <p role="status" id="erro-grupo"></p>
+            </div>
+          </div>
+          <figcaption class="partition-caption">
+            A diferença é positiva quando o grupo maior tem TGR médio mais alto.
+            Toque em uma barra ou use as setas para consultar sua frequência.
+            Cada barra conta as divisões em uma faixa de valores. A mediana é
+            0,0660. A contagem considera a precisão anterior ao arredondamento
+            na tela.
+          </figcaption>
+          <div class="share">
+            <button id="link-grupo" type="button">Copiar divisão ↗</button>
+            <a href="grupos.csv" download>54.264 divisões em CSV ↓</a>
+            <a
+              href="https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/grupos.md"
+              >Dados e método ↗</a
+            >
+          </div>
+          <span role="status" id="copiado-grupo"></span>
+        </figure>
+        <details>
+          <summary>
+            Por que manter Brinquedos e Couros nos mesmos lugares?
+          </summary>
+          <div class="detail-body">
+            <p>
+              Brinquedos é o único membro do primeiro grupo. Couros não tem ICMS
+              identificado em 2018. Mantê-lo no grupo de 16 preserva os 15
+              observados naquele ano. Sobram 21 trajetórias completas para
+              escolher seis. A cada divisão, reestimei as fronteiras dos grupos
+              e mantive a do polo. Calculei a média dos anos de cada subsetor
+              antes da média de grupo.
+            </p>
+            <p>
+              Fixado o Ótico, restam 15.504 maneiras de escolher cinco colegas.
+              Com o grupo real, o TGR de 0,383 é o mínimo, empatado com outros
+              533 quintetos. A média das possibilidades é 0,656. Para o Mineral
+              Não Metálico, os mesmos cálculos dão 0,341 e 0,644. Para o
+              Químico, dão 0,664 e 0,656.
+            </p>
+            <p>
+              O resultado se concentra em alguns subsetores. Condicionado aos
+              avaliados reais, mas usando para cada um a média das alternativas
+              de mesmo tamanho, o contraste entre os grupos fica em 0,1685. Com
+              os pares reais, chega a 0,2704.
+            </p>
+            <p>
+              <a
+                href="https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/resultados/colegas.csv"
+                >Ver a faixa de cada subsetor e a chave do CSV ↗</a
+              >
+            </p>
+          </div>
+        </details>
+        <details>
+          <summary>Por que o artigo informa 0,784 ao reunir os anos?</summary>
+          <div class="detail-body">
+            <p>
+              Quando o polo e o grupo usam o mesmo ano, a média das 36 razões do
+              grupo de seis é 0,7194. Quando
+              <strong>ambas as referências</strong> reúnem os seis anos, obtenho
+              <strong>0,7437</strong>.
+            </p>
+            <p>
+              Consegui reproduzir o número do texto em um teste. Combinei a
+              fronteira anual do polo com a fronteira do grupo estimada nos seis
+              anos. Agora o polo de um ano pode deixar de fora referências dos
+              outros anos. Dezesseis razões ficaram acima de 1. Limitando cada
+              uma delas a 1, a média de 0,8413 caiu para 0,7841.
+            </p>
+            <p>
+              Essa coincidência não comprova a origem do número. Para
+              interpretar o hiato, mantenho o mesmo período dos dois lados da
+              razão.
+            </p>
+            <a
+              href="https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/resultados/tgr.csv"
+              >Conferir as 137 observações ↗</a
+            >
+          </div>
+        </details>
         <div id="rateio" class="study-note">
           <div>
             <p class="kicker">Teste de sensibilidade <b>/</b> 2018–2023</p>

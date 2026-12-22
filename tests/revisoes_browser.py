@@ -13,7 +13,9 @@ def ajustar(page):
 def verificar(browser, raiz, largura):
     url = raiz + "revisoes.html"
     page = browser.new_page(
-        viewport={"width": largura, "height": 820}, locale="pt-BR", reduced_motion="reduce"
+        viewport={"width": largura, "height": 820},
+        locale="pt-BR",
+        reduced_motion="reduce",
     )
     erros = []
     page.on("pageerror", lambda e: erros.append(str(e)))
@@ -57,7 +59,9 @@ def verificar(browser, raiz, largura):
     page.locator("#link-edicoes").click()
     dados = parse_qs(urlparse(page.url).query)
     assert (
-        dados["lang"] == ["es"] and dados["modelo"] == ["crs"] and dados["subsetor"] == ["Diversos"]
+        dados["lang"] == ["es"]
+        and dados["modelo"] == ["crs"]
+        and dados["subsetor"] == ["Diversos"]
     )
     page.reload()
     expect(page.locator("#v-de")).to_have_text("35,18%")
@@ -143,7 +147,9 @@ def verificar(browser, raiz, largura):
     page.locator("#painel").click()
     expect(page.locator("#value")).to_be_visible()
     assert parse_qs(urlparse(page.url).query)["lang"] == ["en"]
-    page.goto(raiz + "?lang=en&base=arquivo&subsetor=Brinquedos&ano=2023&indicador=dea#dados")
+    page.goto(
+        raiz + "?lang=en&base=arquivo&subsetor=Brinquedos&ano=2023&indicador=dea#dados"
+    )
     expect(page.locator("#value")).to_have_text("1,000")
     expect(page.locator("#count")).to_have_text("6/23")
     page.locator("#base").select_option("verificada")
@@ -161,10 +167,73 @@ def verificar(browser, raiz, largura):
     page.close()
 
 
+def selecao(browser, raiz):
+    url = raiz + "revisoes.html?lang=en#grupos"
+    page = browser.new_page(viewport={"width": 320, "height": 780}, locale="pt-BR")
+    baixas = []
+    page.on(
+        "request", lambda r: baixas.append(r.url) if "grupos.csv" in r.url else None
+    )
+    page.goto(url)
+    expect(page.locator("#pares-seis select")).to_have_count(6)
+    expect(page.locator("#ler-faixa")).to_have_attribute(
+        "aria-valuetext", "0,26 a menos de 0,28 · 417 divisões"
+    )
+    page.locator("#ler-faixa").press("Home")
+    expect(page.locator("#faixa-grupo")).to_have_text(
+        "−0,16 a menos de −0,14 · 5 divisões"
+    )
+    page.locator("#ler-faixa").press("End")
+    expect(page.locator("#faixa-grupo")).to_contain_text("4 divisões")
+    page.locator("#ler-faixa").press("ArrowLeft")
+    expect(page.locator("#faixa-grupo")).to_contain_text("2 divisões")
+    expect(page.locator("#histograma i")).to_have_count(30)
+    expect(page.locator("#diferenca-grupo")).to_have_text("0,2704")
+    expect(page.locator("#total-grupo")).to_contain_text("786 de 54.264")
+    expect(page.locator("#pares-seis select").first).to_have_value("03")
+    for nome, valor in [
+        ("maior", "0,4342"),
+        ("menor", "−0,1456"),
+        ("mediana", "0,0660"),
+        ("estudo", "0,2704"),
+    ]:
+        page.locator(f'[data-grupo="{nome}"]').click()
+        expect(page.locator("#diferenca-grupo")).to_have_text(valor)
+        ajustar(page)
+    assert not baixas
+    page.locator("#pares-seis select").first.select_option("01")
+    expect(page.locator("#diferenca-grupo")).to_have_text("0,2900", timeout=20000)
+    expect(page.locator("#total-grupo")).to_contain_text("435 de 54.264")
+    assert len(baixas) == 1
+    assert parse_qs(urlparse(page.url).query)["seis"] == ["01-04-11-16-19-21"]
+    assert parse_qs(urlparse(page.url).query)["lang"] == ["en"]
+    page.reload()
+    expect(page.locator("#diferenca-grupo")).to_have_text("0,2900", timeout=20000)
+    expect(page.locator("#pares-seis select").first).to_have_value("01")
+    expect(page.locator("#pares-seis select").last.locator("option")).to_have_count(16)
+    page.locator("[data-grupo=estudo]").click()
+    assert "seis" not in parse_qs(urlparse(page.url).query)
+    page.route(
+        "**/grupos.csv", lambda route: route.fulfill(body="seis,observado\n01,0")
+    )
+    page.goto(raiz + "revisoes.html?seis=01-04-11-16-19-21#grupos")
+    expect(page.locator("#erro-grupo")).to_contain_text("não foi carregada")
+    expect(page.locator("#diferenca-grupo")).to_have_text("0,2704")
+    expect(page.locator("#v-de")).to_have_text("22,95%")
+    page.unroute("**/grupos.csv")
+    page.locator("#pares-seis select").first.select_option("01")
+    expect(page.locator("#diferenca-grupo")).to_have_text("0,2900", timeout=20000)
+    page.goto(raiz + "revisoes.html?seis=10-04-11-16-19-21#grupos")
+    expect(page.locator("#diferenca-grupo")).to_have_text("0,2704")
+    page.close()
+
+
 def falha(browser, raiz):
     url = raiz + "revisoes.html"
     for js in (True, False):
-        page = browser.new_page(viewport={"width": 320, "height": 720}, java_script_enabled=js)
+        page = browser.new_page(
+            viewport={"width": 320, "height": 720}, java_script_enabled=js
+        )
         if js:
             page.route("**/revisoes.json", lambda route: route.fulfill(status=503))
         page.goto(url)
@@ -175,6 +244,7 @@ def falha(browser, raiz):
         expect(page.locator("#indisponivel")).to_contain_text("100%")
         expect(page.locator("#resultado-chave")).to_contain_text("22,95%")
         expect(page.locator("#metodo")).to_contain_text("137")
+        expect(page.locator("#grupos")).to_contain_text("54.264")
         expect(page.locator("#rateio")).to_contain_text("91,31%")
         expect(page.locator("#conta-rateio")).to_be_hidden()
         ajustar(page)
@@ -194,6 +264,7 @@ if __name__ == "__main__":
     with sync_playwright() as pw:
         motor = pw.webkit if args.webkit else pw.chromium
         browser = motor.launch(channel="chrome" if args.chrome else None)
+        selecao(browser, args.raiz)
         for largura in [1340, 390, 320]:
             verificar(browser, args.raiz, largura)
             print(motor.name, largura, "OK")

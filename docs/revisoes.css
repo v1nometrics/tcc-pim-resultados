@@ -1714,6 +1714,14 @@ footer a:first-child {
   position: relative;
   height: 20px;
 }
+.ticks span:first-child,
+.ticks span:last-child {
+  transform: none;
+}
+.ticks span:last-child {
+  left: auto !important;
+  right: 0;
+}
 .ticks span {
   position: absolute;
   transform: translateX(-50%);
@@ -1842,4 +1850,233 @@ footer a:first-child {
 .rule-values strong {
   grid-column: 1/-1;
   text-align: left;
+}
+
+/* Fronteiras de grupo. O eixo horizontal vai de −0,16 a 0,44. */
+#conta-grupos {
+  margin-bottom: 32px;
+  break-inside: avoid;
+}
+.partitions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
+  margin: 18px 0;
+  background: var(--blue);
+}
+.distribution,
+.roster {
+  padding: clamp(24px, 3.25vw, 46px);
+  min-width: 0;
+}
+.distribution {
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  print-color-adjust: exact;
+}
+.distribution .kicker,
+.distribution .kicker b {
+  color: var(--sky);
+}
+.partition-result {
+  display: grid;
+  margin-block: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.partition-result > span,
+.hist-ticks,
+.hist-legend,
+#erro-grupo {
+  font: var(--mono);
+  letter-spacing: -0.025em;
+}
+.partition-result strong {
+  margin: 6px 0 12px;
+  font-size: clamp(54px, 6.6vw, 96px);
+  letter-spacing: -0.07em;
+  font-weight: 450;
+  color: var(--apricot);
+  line-height: 1;
+}
+.partition-result p {
+  font-size: 17px;
+  max-width: 39ch;
+  text-wrap: pretty;
+}
+.hist-plot {
+  position: relative;
+}
+#ler-faixa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: crosshair;
+}
+.hist-plot:focus-within {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+#histograma i.lendo {
+  background: var(--paper);
+}
+.hist-frame {
+  margin-top: auto;
+}
+#histograma {
+  --pos: 71.73%;
+  height: clamp(116px, 14vw, 194px);
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(1px, 0.21vw, 3px);
+  position: relative;
+  border-bottom: 1px solid var(--blue);
+}
+#histograma i {
+  background: var(--sky);
+  flex: 1;
+  min-height: 1px;
+}
+#histograma::before,
+#histograma::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 26.66667%;
+  height: 100%;
+  border-left: 1px dashed var(--paper);
+}
+#histograma::after {
+  left: var(--pos);
+  border-left: 3px solid var(--apricot);
+  box-shadow:
+    1px 0 0 var(--ink),
+    -1px 0 0 var(--ink);
+}
+.hist-ticks {
+  position: relative;
+  margin: 5px 0 12px;
+  height: 21px;
+}
+.hist-ticks span {
+  position: absolute;
+}
+.hist-ticks span:nth-child(2) {
+  left: 26.66667%;
+  transform: translateX(-50%);
+}
+.hist-ticks span:nth-child(3) {
+  left: 60%;
+  transform: translateX(-50%);
+}
+.hist-ticks span:last-child {
+  right: 0;
+}
+.hist-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  color: var(--sky);
+}
+.hist-legend span + span {
+  color: var(--apricot);
+}
+.hist-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  margin-right: 8px;
+}
+.hist-legend span + span::before {
+  width: 3px;
+  height: 12px;
+}
+.roster > p:nth-child(2) {
+  max-width: 36ch;
+  font-size: 17px;
+}
+#pares-seis {
+  margin-top: 20px;
+}
+#pares-seis select {
+  padding-block: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  appearance: none;
+  padding-right: 19px;
+  background:
+    linear-gradient(45deg, transparent 49%, var(--ink) 50%) right 10px center /
+      5px 5px no-repeat,
+    linear-gradient(135deg, var(--ink) 49%, transparent 50%) right 5px center /
+      5px 5px no-repeat;
+  min-height: 48px;
+}
+#erro-grupo:empty {
+  display: none;
+}
+#erro-grupo {
+  margin-top: 12px;
+}
+.partition-caption {
+  max-width: 85ch;
+}
+#conta-grupos .share a {
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 850px) {
+  .partitions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .roster > p:nth-child(2) {
+    max-width: unset;
+  }
+  #pares-seis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 20px;
+  }
+  .partition-result {
+    margin: 16px 0 22px;
+  }
+}
+@media (max-width: 600px) {
+  #pares-seis {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 12px;
+    gap: 0;
+  }
+  .distribution,
+  .roster {
+    padding: 21px 17px;
+  }
+  #conta-grupos .switches {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #conta-grupos .switches button {
+    text-align: center;
+  }
+}
+@media print {
+  #erro-grupo {
+    display: none;
+  }
+  .partitions {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  #pares-seis {
+    display: block;
+  }
+  #pares-seis select {
+    font-size: 10pt;
+    min-height: 0;
+    height: 32px;
+  }
 }

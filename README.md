@@ -35,6 +35,8 @@ O TCC registrou 0,834 em 91 pares. A [auditoria das transições](verificacao/tr
 
 O [estudo](https://v1torres.dev/pt-BR/lab/tcc-pim) interpreta a pesquisa em português, inglês e espanhol. O [painel](https://v1nometrics.github.io/tcc-pim-resultados/) abre no recálculo. Troque a versão para [consultar os números do TCC e do artigo](https://v1nometrics.github.io/tcc-pim-resultados/?base=arquivo#dados). Cada indicador inclui uma ligação ao capítulo correspondente. O [arquivo complementar](docs/pesquisa.json) preserva as coordenadas da projeção e os índices históricos por período do portfólio (v1dev, revisão `ae1ea6a`), com as médias dos três clusters da etapa 12. O [guia de consulta](PESQUISA.md) identifica as versões, divergências e fontes para cada medida.
 
+**Quanto depende de quem ficou no mesmo grupo?** Para o Ótico, o TGR de 0,383 foi o menor entre 15.504 quintetos de pares possíveis. Para o Químico, o grupo real ficou perto da média das alternativas. O [experimento](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#grupos) permite escolher os seis subsetores e localizar cada divisão no conjunto de 54.264. A [nota de método](pos_artigo/grupos.md) explica por que essa posição não mede significância estatística.
+
 ## O que os dados mostram
 
 Entre 2022 e 2023, o faturamento real do conjunto analisado caiu de R$ 186,10 bilhões para R$ 173,47 bilhões. No mesmo intervalo, o emprego médio mensal passou de 110.936 para 112.555 pessoas. No painel, selecione um subsetor para ver como sua trajetória difere da soma do polo.
@@ -102,7 +104,7 @@ A reprodução começa nos [extratos arquivados](data/raw/), sem consultar APIs.
 
 ### Verificar o site e gerar os dois PDFs
 
-Com o servidor local acima ativo, execute os comandos a seguir. A apresentação em HTML e o PDF compartilham texto e gráficos. A impressão usa as fontes locais e o formato 16∶9. O mesmo comando gera a prévia [apresentacao.png](docs/apresentacao.png) a partir da primeira tela. A [nota de pesquisa](docs/revisoes.pdf) tem onze páginas A4 e uma versão de leitura sem JavaScript na [página interativa](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html).
+Com o servidor local acima ativo, execute os comandos a seguir. A apresentação em HTML e o PDF compartilham texto e gráficos. A impressão usa as fontes locais e o formato 16∶9. O mesmo comando gera a prévia [apresentacao.png](docs/apresentacao.png) a partir da primeira tela. A [nota de pesquisa](docs/revisoes.pdf) tem doze páginas A4 e uma versão de leitura sem JavaScript na [página interativa](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html).
 
 ```sh
 uv pip install playwright

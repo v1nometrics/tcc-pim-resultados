@@ -45,6 +45,9 @@ class Pacote(unittest.TestCase):
                 "docs/painel.json",
                 "tests/test_ponte.py",
                 "tests/test_rateio.py",
+                "tests/test_colegas.py",
+                "docs/grupos.csv",
+                "pos_artigo/resultados/divisoes.csv",
                 "data/interim/rateio_federal_descritivo.csv",
                 "pos_artigo/resultados/rateio_resumo.csv",
             }

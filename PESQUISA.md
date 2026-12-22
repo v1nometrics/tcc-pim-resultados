@@ -21,6 +21,7 @@ A [nota posterior](pos_artigo/README.md) faz duas coisas distintas. Primeiro, re
 | Eficiência técnica VRS | Com o mesmo peso para cada subsetor, 81,8% no arquivo e 81,7% no recálculo. Nas 137 observações, 82,1% e 82,0%. Em Brinquedos, 2023 passa de 1 a 0,863. Há 67 casos de VRS igual a 1 no recálculo. |
 | Escala | A tabela 7 do TCC e o anexo B do artigo registram 0,138 para Eletroeletrônico (cinco escores). O CRS de 2020 está ausente no arquivo histórico. A reescala da etapa 12 recupera o escore de 2020 (0,176). Com seis anos, a média de escala fica em 0,145 (VRS igual a 1). O CRS de Duas Rodas em 2022 cai de 0,146 para 0,098. |
 | Hiato tecnológico | A tabela 7 do TCC (p. 45), o anexo B do artigo e a [base anual](data/processed/dea_scores.csv) coincidem. Isqueiros, Canetas e Barbeadores tem TGR médio de 0,962 e Relojoeiro, de 0,985. O TGR médio do cluster intensivo nos 36 registros é 0,71942 (0,720 no texto do artigo). |
+| Grupos e anos | Ao reunir os anos tanto para o polo quanto para o grupo intensivo em capital, o TGR médio passa de 0,719421 para 0,743725. A [conferência](pos_artigo/grupos.md) distingue a conta que reproduz 0,784 no manuscrito e testa 54.264 divisões com os tamanhos anuais preservados. |
 | Tratamento dos dados | A seção 4.3 do TCC descreve winsorização. A seção 4.1 do artigo a descarta. A [etapa 09](scripts/09_dea_vrs.py) usa a base processada sem aparar os extremos. |
 | Segmentação | A seção 4.2 do artigo menciona padronização no painel empilhado. Na [etapa 08](scripts/08_kmeans_cluster.py), o algoritmo padroniza 23 médias por subsetor, atribuindo um perfil fixo para o período. |
 | Insumo fiscal | Os R$ 13,24 bilhões da estimação de 2023 antecedem a revisão da SUFRAMA citada na tabela 1 do artigo (R$ 13,62 bilhões). Madeireiro em 2023 tem zero observado e R$ 1 na estimação. O campo `icms_modelo` no CSV distingue os dois. A [conferência](pos_artigo/dados/conferencia.csv) separa o total publicado e as exclusões em cada caderno. |
@@ -29,6 +30,19 @@ A [nota posterior](pos_artigo/README.md) faz duas coisas distintas. Primeiro, re
 | Segundo estágio | A regressão pertence ao TCC. O artigo a retirou por problemas de separabilidade. Verifique a [sensibilidade dos coeficientes](verificacao/README.md) ao retomar a análise. |
 
 No painel, os clusters 0, 1 e 2 seguem o TCC. No CSV global, os clusters 1, 2 e 3 seguem o artigo, na mesma ordem (Brinquedos, diversificado e intensivo em capital).
+
+## De onde vêm os R$ 34,28 bilhões de 2023
+
+Na coluna de 2023 das informações adicionais da [Prestação de Contas do Presidente da República de 2025, pp. 6, 8 e 9](https://www.gov.br/cgu/pt-br/assuntos/auditoria-e-fiscalizacao/avaliacao-da-gestao-dos-administradores/prestacao-de-contas-do-presidente-da-republica/2025/PCPR2025InformaesAdicionais.pdf#page=9), li a linha **Zona Franca de Manaus** em três tributos. Os valores do Imposto de Importação (R$ 4.169.383.576), do [IPI interno](https://www.gov.br/cgu/pt-br/assuntos/auditoria-e-fiscalizacao/avaliacao-da-gestao-dos-administradores/prestacao-de-contas-do-presidente-da-republica/2025/PCPR2025InformaesAdicionais.pdf#page=11) (R$ 12.455.214.069) e do [IPI vinculado à importação](https://www.gov.br/cgu/pt-br/assuntos/auditoria-e-fiscalizacao/avaliacao-da-gestao-dos-administradores/prestacao-de-contas-do-presidente-da-republica/2025/PCPR2025InformaesAdicionais.pdf#page=12) (R$ 4.034.619.530) somam R$ 20.659.217.175. Esse recorte federal cobre a ZFM. A restituição de ICMS a seguir se refere às indústrias do PIM.
+
+| ICMS de 2023 em reais | Total do caderno | Linha de Limpeza | Após exclusão |
+| --- | ---: | ---: | ---: |
+| [Dezembro de 2023, p. 107 do PDF](https://www.gov.br/suframa/pt-br/centrais-de-conteudo/indicadores/2023/CADERNO_INDICADORES_JANEIRO_DEZEMBRO_2023__Gerado_em_20.02.2024_.pdf#page=107) | 13.240.248.317 | 1.354.301 | 13.238.894.016 |
+| [Agosto de 2026, p. 104 do PDF](https://www.gov.br/suframa/pt-br/centrais-de-conteudo/indicadores/2026/caderno_indicadores_janeiro_agosto_2026___07-10-2026.pdf#page=104) | 13.620.083.359 | 1.354.290 | 13.618.729.069 |
+
+Para dimensionar os benefícios da tabela 1 do artigo, somei os três itens federais e o ICMS total da segunda linha. São **R$ 34.279.300.534**, cerca de 0,31% do [PIB de 2023 a preços correntes](https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/44973-pib-cresce-3-2-e-totaliza-r-10-9-trilhoes-em-2023). A soma descritiva combina universos diferentes. Ela não mede custo líquido, retorno social nem a receita que seria arrecadada sem o regime.
+
+Para estimar a eficiência em 2023, parti da **primeira linha após a exclusão**. A convenção de R$ 1 em Madeireiro entra só no modelo histórico e em sua reprodução sobre a mesma base. Os testes com novas edições mantêm o zero original. Os três valores federais não entram na fronteira principal.
 
 ## Retomar o trabalho
 

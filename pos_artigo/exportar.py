@@ -6,6 +6,7 @@ from fractions import Fraction as Q
 from io import StringIO
 from statistics import geometric_mean, mean
 
+from . import colegas
 from .analise import (
     ANTES,
     COUROS,
@@ -381,6 +382,13 @@ def montar():
     setores = list(resumo_setores(hist))
     salvar("subsetores", setores)
     salvar("grupos", por_grupo(setores))
+    tgr = list(colegas.encaixar(hist))
+    membros, grupos, estatisticas = colegas.comparar(hist)
+    salvar("tgr", tgr)
+    salvar("colegas", membros)
+    salvar("divisoes", [estatisticas])
+    arquivos[SITE / "grupos.csv"] = csv_bytes(tuple(grupos[0]), grupos)
+    dados["grupos"] = colegas.web(membros, grupos, estatisticas, tgr)
     salvar("tabela4", quadro(hist, transicoes(series[HISTORICO])))
     salvar("extensao", (dict(subsetor=n, ano=y, **r) for (n, y), r in series[RECENTE].items()))
     salvar("pares", pares)

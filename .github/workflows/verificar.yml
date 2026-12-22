@@ -45,4 +45,5 @@ jobs:
           .venv/bin/python scripts/12_malmquist_global.py .repro/global --dados .repro/data/processed
           .venv/bin/python scripts/auditar_transicoes.py --check
           .venv/bin/python -m pos_artigo --check
+          .venv/bin/python -m pos_artigo.validacao
           .venv/bin/python -m unittest discover -s tests -p test_global_reproduction.py -v

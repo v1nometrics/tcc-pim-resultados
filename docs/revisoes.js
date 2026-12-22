@@ -159,6 +159,7 @@ function atualizarUrl(hash) {
     "delta",
     String(tabela.pontos[Number(get("deslocamento").value)][0]),
   );
+  if (selecaoDeSeis) params.set("seis", selecaoDeSeis);
   if (get("grupo-rateio").value !== "Todos")
     params.set("rateio", get("grupo-rateio").value);
   const cota = tabela.rateio.Todos[Number(get("cota").value)][0];
@@ -169,6 +170,7 @@ function atualizarUrl(hash) {
   get("copiado").textContent = "";
   get("resposta").textContent = "";
   get("copiado-rateio").textContent = "";
+  get("copiado-grupo").textContent = "";
   return url.href;
 }
 
@@ -424,6 +426,185 @@ function iniciarRateio() {
   dividir();
 }
 
+let selecaoDeSeis;
+
+function iniciarGrupos() {
+  const { casos, barras } = tabela.grupos;
+  const botoes = [...document.querySelectorAll("[data-grupo]")];
+  const opcoes = tabela.setores
+    .map((nome, i) => [nome, String(i + 1).padStart(2, "0")])
+    .filter(([nome]) => nome !== "Brinquedos" && nome !== "Couros e Similares")
+    .sort(([a], [b]) => a.localeCompare(b, "pt-BR"));
+  const ids = new Set(opcoes.map(([, id]) => id));
+  const valida = (seis) => {
+    const itens = seis.split(" ");
+    return (
+      itens.length === 6 &&
+      itens.every((id, i) => ids.has(id) && (!i || id > itens[i - 1]))
+    );
+  };
+  exigir(
+    barras.length === 30 &&
+      barras.reduce((a, b) => a + b, 0) === 54264 &&
+      Object.values(casos).every((r) => valida(r.seis)),
+  );
+  const hist = get("histograma");
+  const max = Math.max(...barras);
+  for (const n of barras) {
+    const barra = document.createElement("i");
+    barra.style.height = percentualCSS(n / max);
+    hist.append(barra);
+  }
+  const leitor = get("ler-faixa");
+  function lerFaixa(indice) {
+    const numero = (x) => texto((x - 8) / 50, 2).replace("-", "−");
+    const legenda =
+      numero(indice) +
+      " a menos de " +
+      numero(indice + 1) +
+      " · " +
+      texto(barras[indice]) +
+      " divisões";
+    leitor.value = String(indice);
+    leitor.setAttribute("aria-valuetext", legenda);
+    get("faixa-grupo").textContent = legenda;
+    for (const [i, el] of [...hist.children].entries())
+      el.classList.toggle("lendo", i === indice);
+  }
+  leitor.oninput = () => lerFaixa(Number(leitor.value));
+  leitor.onpointermove = (evt) => {
+    if (evt.pointerType !== "mouse" || evt.buttons) return;
+    const rect = leitor.getBoundingClientRect();
+    const indice = Math.max(
+      0,
+      Math.min(29, Math.floor((30 * (evt.clientX - rect.left)) / rect.width)),
+    );
+    if (indice !== Number(leitor.value)) lerFaixa(indice);
+  };
+  const pares = Array.from({ length: 6 }, (_, i) => {
+    const sel = document.createElement("select");
+    sel.setAttribute("aria-label", "Subsetor " + (i + 1) + " do grupo de seis");
+    sel.onchange = () =>
+      escolherSeis(
+        pares.map((s) => s.value),
+        true,
+      );
+    get("pares-seis").append(sel);
+    return sel;
+  });
+  const erro = get("erro-grupo");
+  let consulta,
+    turno = 0,
+    ultima;
+  function exibir(r, ordem) {
+    ultima = { r, ordem };
+    selecaoDeSeis = r.observado ? null : r.seis.replaceAll(" ", "-");
+    for (const [j, sel] of pares.entries()) {
+      sel.replaceChildren();
+      for (const [nome, id] of opcoes)
+        if (id === ordem[j] || !ordem.includes(id))
+          sel.add(new Option(nome, id));
+      sel.value = ordem[j];
+      sel.title = sel.selectedOptions[0].text;
+    }
+    for (const btn of botoes)
+      btn.setAttribute(
+        "aria-pressed",
+        String(casos[btn.dataset.grupo].seis === r.seis),
+      );
+    get("maior-grupo").textContent = texto(r.maior, 4);
+    get("menor-grupo").textContent = texto(r.menor, 4);
+    const valor = texto(r.diferenca, 4).replace("-", "−");
+    get("diferenca-grupo").textContent = valor;
+    get("total-grupo").textContent =
+      "Diferença igual ou maior em " + texto(r.acima) + " de 54.264 divisões.";
+    lerFaixa(Math.floor((r.diferenca + 0.16) * 50));
+    hist.style.setProperty("--pos", percentualCSS((r.diferenca + 0.16) / 0.6));
+    get("copiado-grupo").textContent = "";
+  }
+
+  // A consulta livre usa o próprio CSV público. Os quatro exemplos não precisam dele.
+  async function ler() {
+    const res = await fetch("./grupos.csv", {
+      signal: AbortSignal.timeout(20000),
+    });
+    exigir(res.ok);
+    const linhas = (await res.text()).trim().split(/\r?\n/);
+    exigir(
+      linhas.length === 54265 &&
+        linhas[0] === "seis,observado,maior,menor,diferenca,acima",
+    );
+    const mapa = new Map();
+    for (let i = 1; i < linhas.length; i++) {
+      const [seis, ...campos] = linhas[i].split(",");
+      const [observado, maior, menor, diferenca, acima] = campos.map(Number);
+      exigir(
+        valida(seis) &&
+          campos.length === 5 &&
+          campos.every(Boolean) &&
+          observado === Number(seis === casos.estudo.seis) &&
+          maior > 0 &&
+          maior <= 1 &&
+          menor > 0 &&
+          menor <= 1 &&
+          Math.abs(maior - menor - diferenca) < 2e-12 &&
+          diferenca >= -0.16 &&
+          diferenca < 0.44 &&
+          Number.isInteger(acima) &&
+          acima > 0 &&
+          acima <= 54264,
+      );
+      mapa.set(seis, { seis, observado, maior, menor, diferenca, acima });
+    }
+    exigir(mapa.size === 54264);
+    for (const caso of Object.values(casos)) {
+      const linha = mapa.get(caso.seis);
+      exigir(
+        linha.acima === caso.acima &&
+          Math.abs(linha.diferenca - caso.diferenca) < 1e-12,
+      );
+    }
+    return mapa;
+  }
+
+  async function escolherSeis(ordem, gravar) {
+    const chave = [...ordem].sort().join(" ");
+    const id = ++turno;
+    let r = Object.values(casos).find((c) => c.seis === chave);
+    erro.textContent = "";
+    if (!r) {
+      // Enquanto baixa, os seletores continuam correspondendo aos valores exibidos.
+      exibir(ultima.r, ultima.ordem);
+      erro.textContent = "Consultando as divisões no CSV…";
+      try {
+        consulta ??= ler();
+        r = (await consulta).get(chave);
+        if (id !== turno) return;
+      } catch {
+        consulta = null;
+        if (id !== turno) return;
+        erro.textContent =
+          "A divisão não foi carregada. Mantive a divisão anterior. Tente a troca novamente.";
+        atualizarUrl("grupos");
+        return;
+      }
+    }
+    if (id !== turno) return;
+    erro.textContent = "";
+    exibir(r, ordem);
+    if (gravar) atualizarUrl("grupos");
+  }
+  for (const btn of botoes)
+    btn.onclick = () =>
+      escolherSeis(casos[btn.dataset.grupo].seis.split(" "), true);
+  get("link-grupo").onclick = () => copiar("grupos", "copiado-grupo");
+  exibir(casos.estudo, casos.estudo.seis.split(" "));
+  const solicitado = query.get("seis")?.replaceAll("-", " ");
+  if (solicitado && valida(solicitado))
+    escolherSeis(solicitado.split(" "), false);
+  get("conta-grupos").hidden = false;
+}
+
 async function iniciar() {
   get("aviso").textContent = "Carregando as edições e os cenários…";
   const res = await fetch("./revisoes.json");
@@ -431,6 +612,7 @@ async function iniciar() {
   tabela = await res.json();
   edicoes = conferir(tabela);
   iniciarRateio();
+  iniciarGrupos();
   for (const n of [...tabela.setores].sort((a, b) =>
     a.localeCompare(b, "pt-BR"),
   ))
