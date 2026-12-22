@@ -108,6 +108,45 @@ def verificar(browser, raiz, largura):
     expect(page.locator("#media-F")).to_have_text("100,00%")
     page.select_option("#grupo-rateio", "Isqueiros, Canetas e Barbeadores")
     ajustar(page)
+    for experimento, capitulo in (
+        ("grupos", "perfis"),
+        ("rateio", "dados"),
+        ("triagem", "conclusoes"),
+        ("extensao", "produtividade"),
+        ("produtividade", "produtividade"),
+        ("prova-brinquedos", "metodo"),
+    ):
+        expect(page.locator(f"#{experimento} a.retornar")).to_have_attribute(
+            "href", f"https://v1torres.dev/es/lab/tcc-pim#{capitulo}"
+        )
+    expect(page.locator("#excluir-a option")).to_have_count(23)
+    expect(page.locator("#excluir-b option")).to_have_count(23)
+    expect(page.locator("#excluir-a")).to_have_value("Brinquedos")
+    expect(page.locator("#excluir-b")).to_have_value("Couros e Similares")
+    expect(page.locator("#fixa-1")).to_have_text("+5,73%")
+    expect(page.locator("#nova-2")).to_have_text("+1,38%")
+    page.select_option("#excluir-b", "")
+    expect(page.locator("#nova-2")).to_have_text("+4,92%")
+    expect(page.locator("#contagem-pares")).to_contain_text("44")
+    assert parse_qs(urlparse(page.url).query)["sem"] == ["Brinquedos"]
+    page.reload()
+    expect(page.locator("#excluir-b")).to_have_value("")
+    expect(page.locator("#fixa-2")).to_have_text("+7,02%")
+    page.select_option("#excluir-b", "Mecânico")
+    expect(page.locator("#nova-1")).to_have_text("+7,30%")
+    expect(page.locator("#nova-2")).to_have_text("+4,08%")
+    expect(page.locator("#contagem-pares")).to_contain_text("42")
+    page.select_option("#excluir-a", "Mecânico")
+    expect(page.locator("#excluir-b")).to_have_value("")
+    page.select_option("#excluir-b", "Brinquedos")
+    expect(page.locator("#nova-2")).to_have_text("+4,08%")
+    page.reload()
+    expect(page.locator("#excluir-a")).to_have_value("Mecânico")
+    expect(page.locator("#excluir-b")).to_have_value("Brinquedos")
+    page.locator("#voltar-dupla").click()
+    expect(page.locator("#excluir-a")).to_have_value("Brinquedos")
+    expect(page.locator("#excluir-b")).to_have_value("Couros e Similares")
+    ajustar(page)
     expect(page.locator("#dispensa")).to_have_text("2.979")
     expect(page.locator("#abertas")).to_have_text("214")
     expect(page.locator("#superam")).to_have_text("34")
@@ -247,6 +286,10 @@ def falha(browser, raiz):
         expect(page.locator("#grupos")).to_contain_text("54.264")
         expect(page.locator("#rateio")).to_contain_text("91,31%")
         expect(page.locator("#conta-rateio")).to_be_hidden()
+        expect(page.locator("#extensao")).to_contain_text("253")
+        expect(page.locator("#ritmo")).to_contain_text("+10,45%")
+        expect(page.locator("#fixa-2")).to_have_text("+2,94%")
+        expect(page.locator("#exclusoes")).to_be_hidden()
         ajustar(page)
         if js:
             page.unroute("**/revisoes.json")

@@ -2080,3 +2080,126 @@ footer a:first-child {
     height: 32px;
   }
 }
+#extensao {
+  scroll-margin-top: 16px;
+}
+#titulo-ritmo {
+  margin-top: 16px;
+  max-width: 15ch;
+}
+.pace {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 7%;
+  margin: 36px 0;
+  padding: 34px 0 0;
+  border-top: 1px solid var(--ink);
+}
+#exclusoes label + label {
+  margin-top: 20px;
+}
+#exclusoes select {
+  margin-top: 4px;
+}
+#exclusoes .share {
+  margin: 15px 0;
+}
+#contagem-pares,
+.pace-key,
+#copiado-ritmo {
+  font: var(--mono);
+  letter-spacing: -0.02em;
+  color: var(--mute);
+}
+#contagem-pares {
+  margin-top: 18px;
+}
+.pace-key {
+  max-width: 48ch;
+}
+#ritmo td {
+  color: var(--royal);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+#ritmo td:last-child {
+  color: var(--rust);
+}
+#ritmo.com-barras td {
+  position: relative;
+  padding: 15px 0 25px;
+}
+#ritmo.com-barras td:before,
+#ritmo.com-barras td:after {
+  content: "";
+  position: absolute;
+  bottom: 10px;
+  height: 7px;
+  left: var(--inicio);
+  width: var(--largura);
+  background: currentColor;
+}
+#ritmo.com-barras td:before {
+  width: 1px;
+  left: calc(200% / 17);
+  height: 13px;
+  bottom: 7px;
+  background: var(--rule);
+}
+#ritmo th[scope="row"] {
+  padding-right: 10px;
+  text-wrap: pretty;
+}
+.pace + .study-note > div {
+  font-size: clamp(19px, 1.55vw, 24px);
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  max-width: 54ch;
+  text-wrap: pretty;
+}
+@media (max-width: 850px) {
+  .pace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding-top: 24px;
+  }
+}
+@media (max-width: 480px) {
+  #ritmo :is(th, td) {
+    font-size: 14px;
+  }
+  #ritmo thead th {
+    font-size: 12px;
+  }
+  #ritmo th:first-child {
+    width: 39%;
+  }
+  #ritmo caption {
+    font-size: 13px;
+  }
+}
+@media print {
+  #exclusoes {
+    display: none;
+  }
+  #ritmo.com-barras td:before,
+  #ritmo.com-barras td:after {
+    display: none;
+  }
+  .pace {
+    break-inside: avoid;
+  }
+}
+.retornar {
+  display: inline-flex;
+  align-items: center;
+  font: var(--mono);
+  letter-spacing: -0.025em;
+  min-height: 44px;
+  margin-top: 8px;
+  text-underline-offset: 0.25em;
+}
+.dark a.retornar,
+.ink a.retornar {
+  color: var(--sky);
+}

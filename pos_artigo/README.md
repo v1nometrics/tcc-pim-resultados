@@ -191,6 +191,12 @@ A fronteira global é fixa dentro de cada cenário. Por cancelamento dos termos 
 
 [Transições](resultados/pares.csv) · [Períodos](resultados/periodos.csv) · [Edições e janelas](resultados/janelas.csv) · [Retiradas](resultados/influencia_global.csv) · [Trocas](resultados/troca_setor.csv) · [Referenciais](resultados/referenciais.csv) · [Contribuições](resultados/ponte.csv) · [Extensão](resultados/extensao.csv)
 
+## Quem puxou a média depois de 2023?
+
+O recorte de 2021 a 2025 permite comparar dois biênios com a mesma edição e a mesma fronteira. O ganho por transição subiu de 3,26% para 10,45%. O número de subsetores com crescimento passou de 13 para 17, mas só 11 dos 23 superaram o ritmo do primeiro biênio.
+
+A [análise das 253 duplas](ritmo.md) mostra que, na edição de outubro de 2026, só retirar Brinquedos e Couros da média inverte a comparação com a referência fixa. O ganho passa de 5,73% para 2,94%. Escolhi a dupla depois de ver os saltos. A inversão se repete nas nove edições quando retiro a dupla da média e em quatro ao reestimar também a fronteira. [Experimente outra combinação](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao).
+
 ## A divisão do insumo também pode determinar a resposta
 
 O [teste de rateio](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#rateio) mantém o painel de 2018–2023 e distribui um valor hipotético adicional. Se o total adicional igualar o ICMS usado no modelo em cada ano, a média dos 137 escores passa a 75,79% com a divisão pelo investimento e a 91,31% pelo faturamento. A divisão igual ou pelo próprio ICMS preserva os 81,98%. Os dois valores extremos delimitam as misturas convexas das quatro regras com os mesmos coeficientes em cada ano.

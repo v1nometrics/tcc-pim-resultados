@@ -10,6 +10,24 @@ TEM_LIBS = all(
 
 @unittest.skipUnless(TEM_LIBS, "checagem adicional com HiGHS e scikit-learn")
 class Validacao(unittest.TestCase):
+    def test_crs_global_trata_zero_sem_aceitar_pares_inviaveis(self):
+        from pos_artigo.validar_ritmo import calcular
+
+        painel = {
+            f"{ano}/{nome}": (int(nome == "B"), 1, n, n)
+            for nome, v in {"A": (1, 4, 9, 16, 36), "B": (100, 10, 1, 1, 1)}.items()
+            for ano, n in enumerate(v, 2021)
+        }
+        m = calcular(painel)
+        self.assertAlmostEqual(m["A"][0], 3)
+        self.assertAlmostEqual(m["A"][1], 2)
+        self.assertAlmostEqual(m["B"][0], 0.1)
+        self.assertAlmostEqual(m["B"][1], 1)
+        self.assertEqual(len(calcular(painel, ("A",))), 1)
+        # Receita sem variação deixa de ser avaliada contra uma referência de ICMS positivo.
+        painel["2021/B"] = (0, 1, 1, 1)
+        self.assertAlmostEqual(calcular(painel)["B"][0], 1)
+
     def test_suporte_e_limite_dual_separam_os_colegas(self):
         import numpy as np
 

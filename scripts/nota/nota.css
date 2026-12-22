@@ -450,3 +450,44 @@ dl div {
 .compact .ink {
   padding-block: 18px;
 }
+.trajetorias {
+  width: 100%;
+  margin-bottom: 12px;
+}
+.trajetorias tbody :is(th, td) {
+  font-size: 9.9pt;
+  line-height: 1.18;
+  padding-block: 3.4px;
+}
+.trajetorias .grafico {
+  width: 27%;
+  padding-left: 18px;
+}
+.trajetorias .grafico div {
+  position: relative;
+  height: 10px;
+}
+.trajetorias .grafico div::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  height: 21px;
+  left: 28.571429%;
+  width: 1px;
+  background: var(--rule);
+}
+.trajetorias .grafico i {
+  position: absolute;
+  height: 100%;
+  top: 0;
+  background: currentColor;
+}
+.trajetorias .ganho td:nth-last-child(-n + 2) {
+  color: var(--royal);
+}
+.trajetorias .recuo td:nth-last-child(-n + 2) {
+  color: var(--rust);
+}
+.trajetorias tbody tr:nth-child(11) {
+  border-bottom: 1px solid var(--ink);
+}

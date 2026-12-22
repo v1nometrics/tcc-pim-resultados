@@ -6,7 +6,7 @@ from fractions import Fraction as Q
 from io import StringIO
 from statistics import geometric_mean, mean
 
-from . import colegas
+from . import colegas, ritmo
 from .analise import (
     ANTES,
     COUROS,
@@ -416,6 +416,32 @@ def montar():
     salvar("pesos_rateio", auditar_pesos())
     salvar("rateio", simulacoes)
     salvar("rateio_resumo", totais)
+    perfis, retiradas, ritmos = ritmo.experimentar()
+    salvar("ritmo", perfis)
+    salvar("retiradas", retiradas)
+    salvar("ritmo_edicoes", ritmos)
+    completa = next(
+        r
+        for r in ritmos
+        if (r["edicao"], r["modelo"], r["exclusao"]) == (RECENTE, "base", "nenhuma")
+    )
+    dados["ritmo"] = {
+        "todos": [completa[k] for k in ("antes", "depois")],
+        "retiradas": [
+            [
+                r[k]
+                for k in (
+                    "primeiro",
+                    "segundo",
+                    "fixa_antes",
+                    "fixa_depois",
+                    "nova_antes",
+                    "nova_depois",
+                )
+            ]
+            for r in retiradas
+        ],
+    }
     arquivos[SITE / "revisoes.json"] = json_bytes(dados)
     prova = serializar(reg) + reais_cert
     arquivos[DESTINO / "certificados.jsonl"] = b"".join(json_bytes(r) for r in prova)

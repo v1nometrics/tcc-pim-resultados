@@ -1,7 +1,10 @@
 """Gera o PDF A4 e a imagem social com as figuras do próprio experimento."""
 
 import argparse
+import csv
 import json
+from html import escape
+from math import log
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -150,9 +153,51 @@ def figura_grupos():
     return "".join(svg)
 
 
+def figura_ritmo():
+    """Tabela acessível. As barras têm escala comum de −2 a +5 pontos de log."""
+    fonte = RAIZ / "pos_artigo/resultados/ritmo.csv"
+    with fonte.open(encoding="utf-8") as arq:
+        linhas = list(csv.DictReader(arq))
+    real = json.loads((DOCS / "revisoes.json").read_text(encoding="utf-8"))
+    if sorted(r["subsetor"] for r in linhas) != sorted(real["setores"]):
+        raise ValueError("Subsetor ausente ou repetido na extensão.")
+
+    def num(x, precisao=3):
+        return f"{x:.{precisao}f}".replace(".", ",").replace("-", "−")
+
+    markup = []
+    soma = 0
+    for r in sorted(linhas, key=lambda r: -float(r["contribuicao_log"])):
+        x = float(r["contribuicao_log"])
+        a, b = float(r["antes"]), float(r["depois"])
+        if not -2 <= x <= 5 or abs(x - 100 * log(b / a) / len(linhas)) > 1e-10:
+            raise ValueError(
+                f"Contribuição fora de escala ou divergente em {r['subsetor']}."
+            )
+        soma += x
+        esquerda = 100 * (2 + min(0, x)) / 7
+        largura = 100 * abs(x) / 7
+        classe = "ganho" if x > 0 else "recuo"
+        parcela = ("+" if x > 0 else "") + num(x, 2)
+        markup.extend(
+            [
+                f'<tr class="{classe}"><th scope="row">{escape(r["subsetor"])}</th>',
+                f"<td>{num(a)}</td><td>{num(b)}</td>",
+                '<td class="grafico" aria-hidden="true"><div>',
+                f'<i style="left:{esquerda:.4f}%;width:{largura:.4f}%"></i></div></td>',
+                f"<td>{parcela}</td></tr>",
+            ]
+        )
+    inicio, fim = real["ritmo"]["todos"]
+    if abs(soma - 100 * log(fim / inicio)) > 1e-10:
+        raise ValueError("As contribuições não recompõem o total da extensão.")
+    return "".join(markup)
+
+
 def imprimir(page, serie, plano):
     page.goto(TEXTO.as_uri())
     page.emulate_media(media="print")
+    page.locator("#ritmos").evaluate("(e,s)=>e.innerHTML=s", figura_ritmo())
     page.locator("#divisoes").evaluate("(e,s)=>e.innerHTML=s", figura_grupos())
     page.locator("#reguas").evaluate("(e,s)=>e.innerHTML=s", figura_rateio())
     page.locator("#serie").evaluate("(e,s)=>e.innerHTML=s", serie)
@@ -162,7 +207,7 @@ def imprimir(page, serie, plano):
         'document.fonts.check("16px Geist") && document.fonts.check("12px Mono")'
     ):
         raise ValueError("Fontes ausentes.")
-    expect(page.locator("section")).to_have_count(12)
+    expect(page.locator("section")).to_have_count(13)
     medidas = page.locator("section").evaluate_all("""els=>els.map(e=>{
       const a=e.querySelector('article').getBoundingClientRect()
       const f=e.querySelector('footer').getBoundingClientRect()

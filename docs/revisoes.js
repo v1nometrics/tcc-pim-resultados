@@ -164,6 +164,14 @@ function atualizarUrl(hash) {
     params.set("rateio", get("grupo-rateio").value);
   const cota = tabela.rateio.Todos[Number(get("cota").value)][0];
   if (cota !== 100) params.set("cota", String(cota));
+  const fora = [get("excluir-a").value, get("excluir-b").value].filter(Boolean);
+  if (
+    fora.length !== 2 ||
+    fora[0] !== "Brinquedos" ||
+    fora[1] !== "Couros e Similares"
+  ) {
+    for (const n of fora) params.append("sem", n);
+  }
   url.search = params;
   if (hash) url.hash = hash;
   history.replaceState(null, "", url);
@@ -171,6 +179,7 @@ function atualizarUrl(hash) {
   get("resposta").textContent = "";
   get("copiado-rateio").textContent = "";
   get("copiado-grupo").textContent = "";
+  get("copiado-ritmo").textContent = "";
   return url.href;
 }
 
@@ -605,12 +614,95 @@ function iniciarGrupos() {
   get("conta-grupos").hidden = false;
 }
 
+function iniciarRitmo() {
+  const nomes = [...tabela.setores].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  const inicial = ["Brinquedos", "Couros e Similares"];
+  const a = get("excluir-a"),
+    b = get("excluir-b");
+  const { todos, retiradas } = tabela.ritmo;
+  const chave = (n, m) => [n, m].sort().join("|");
+  const indices = new Map();
+  const valido = (x) => Number.isFinite(x) && x >= 0.98 && x <= 1.15;
+  exigir(todos.length === 2 && todos.every(valido));
+  for (const [n, m, ...v] of retiradas) {
+    exigir(
+      nomes.includes(n) &&
+        (m === "" || nomes.includes(m)) &&
+        n !== m &&
+        v.length === 4 &&
+        v.every(valido),
+    );
+    indices.set(chave(n, m), v);
+  }
+  exigir(indices.size === 276 && retiradas.length === 276);
+  for (const n of nomes) a.add(new Option(n, n));
+  const pedido = query.getAll("sem");
+  const aceitar =
+    pedido.length >= 1 &&
+    pedido.length <= 2 &&
+    nomes.includes(pedido[0]) &&
+    (pedido.length === 1 ||
+      (nomes.includes(pedido[1]) && pedido[0] !== pedido[1]));
+  const [primeiro, segundo = ""] = aceitar ? pedido : inicial;
+  a.value = primeiro;
+
+  function opcoes(valor) {
+    b.replaceChildren(new Option("Nenhum outro", ""));
+    for (const n of nomes) if (n !== a.value) b.add(new Option(n, n));
+    b.value = valor === a.value ? "" : valor;
+  }
+  function preencher(serie, inicio, fim) {
+    for (const [i, x] of [inicio, fim].entries()) {
+      const celula = get(serie + "-" + (i + 1));
+      const taxa = (x - 1) * 100;
+      celula.textContent = assinado(taxa) + "%";
+      celula.style.setProperty(
+        "--inicio",
+        ((Math.min(taxa, 0) + 2) / 17) * 100 + "%",
+      );
+      celula.style.setProperty("--largura", (Math.abs(taxa) / 17) * 100 + "%");
+    }
+  }
+  function mostrar() {
+    const fora = [a.value, b.value].filter(Boolean);
+    const n = nomes.length - fora.length;
+    const [f1, f2, n1, n2] = indices.get(chave(a.value, b.value));
+    preencher("fixa", f1, f2);
+    preencher("nova", n1, n2);
+    get("fixa-n").textContent = String(n);
+    get("nova-n").textContent = String(n);
+    get("contagem-pares").textContent =
+      "Sem " +
+      fora.join(" e ") +
+      ", restam " +
+      2 * n +
+      " pares em cada biênio.";
+  }
+  opcoes(segundo);
+  preencher("todos", ...todos);
+  mostrar();
+  get("ritmo").classList.add("com-barras");
+  a.onchange = b.onchange = () => {
+    opcoes(b.value);
+    mostrar();
+    atualizarUrl("extensao");
+  };
+  get("voltar-dupla").onclick = () => {
+    a.value = inicial[0];
+    opcoes(inicial[1]);
+    mostrar();
+    atualizarUrl("extensao");
+  };
+  get("link-ritmo").onclick = () => copiar("extensao", "copiado-ritmo");
+}
+
 async function iniciar() {
   get("aviso").textContent = "Carregando as edições e os cenários…";
   const res = await fetch("./revisoes.json");
   exigir(res.ok);
   tabela = await res.json();
   edicoes = conferir(tabela);
+  iniciarRitmo();
   iniciarRateio();
   iniciarGrupos();
   for (const n of [...tabela.setores].sort((a, b) =>
@@ -687,6 +779,7 @@ async function iniciar() {
     "laboratorio",
     "faixas",
     "conta-rateio",
+    "exclusoes",
   ])
     get(id).hidden = false;
   get("indisponivel").hidden = true;

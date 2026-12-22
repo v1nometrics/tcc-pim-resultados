@@ -589,7 +589,14 @@
           </div>
         </details>
         <div id="triagem" class="study-note">
-          <h3>Quando preciso refazer a conta?</h3>
+          <div>
+            <h3>Quando preciso refazer a conta?</h3>
+            <a
+              class="retornar"
+              href="https://v1torres.dev/pt-BR/lab/tcc-pim#conclusoes"
+              >No estudo · Antes de cobrar uma meta ↗</a
+            >
+          </div>
           <div>
             <p>
               Cada escore tem uma prova com duas partes. A primeira mostra uma
@@ -678,7 +685,14 @@
         <section id="produtividade" class="wrap chapter">
           <p class="kicker"><b>04</b> / Produtividade · 2019–2023</p>
           <div class="lead">
-            <h2>Duas linhas mudam o sinal.</h2>
+            <div>
+              <h2>Duas linhas mudam o sinal.</h2>
+              <a
+                class="retornar"
+                href="https://v1torres.dev/pt-BR/lab/tcc-pim#produtividade"
+                >No estudo · Do TCC ao artigo ↗</a
+              >
+            </div>
             <div>
               <p>
                 Comparei os cadernos de dezembro de 2023 e de 2024. Restrita aos
@@ -752,6 +766,7 @@
               0,991 a 0,978. Com uma fronteira própria para cada edição, vai de
               0,991 a 1,019. O aumento aparece quando a referência também muda.
               Em ambos os casos, um índice acima de 1 indica avanço.
+              <a href="#extensao">O que mudou depois de 2023? ↓</a>
             </p>
           </div>
           <details>
@@ -889,6 +904,11 @@
               href="./?indicador=dea&amp;ano=2023&amp;subsetor=Brinquedos#dados"
               >Alternar as duas versões no painel →</a
             >
+            <a
+              class="retornar"
+              href="https://v1torres.dev/pt-BR/lab/tcc-pim#metodo"
+              >No estudo · Método da estimação ↗</a
+            >
           </div>
         </details>
         <details>
@@ -910,6 +930,11 @@
           <div>
             <p class="kicker">Depois do artigo <b>/</b> 2018–2023</p>
             <h3>E se fossem outros seis?</h3>
+            <a
+              class="retornar"
+              href="https://v1torres.dev/pt-BR/lab/tcc-pim#perfis"
+              >No estudo · Como escolhi os pares ↗</a
+            >
           </div>
           <div>
             <p>
@@ -1077,6 +1102,11 @@
           <div>
             <p class="kicker">Teste de sensibilidade <b>/</b> 2018–2023</p>
             <h3>A mesma verba, três resultados.</h3>
+            <a
+              class="retornar"
+              href="https://v1torres.dev/pt-BR/lab/tcc-pim#dados"
+              >No estudo · Os R$ 34,28 bilhões de 2023 ↗</a
+            >
           </div>
           <div>
             <p>
@@ -1244,26 +1274,161 @@
             >
           </div>
         </details>
-        <div class="extension">
-          <div>
-            <p class="kicker">Extensão <b>/</b> 2021–2025</p>
-            <h3>Cinco anos completos em uma nova edição</h3>
+        <section id="extensao" aria-labelledby="titulo-ritmo">
+          <div class="extension">
+            <div>
+              <p class="kicker">Extensão <b>/</b> 2021–2025</p>
+              <h3 id="titulo-ritmo">
+                A média cresceu mais depressa. E os subsetores?
+              </h3>
+              <a
+                class="retornar"
+                href="https://v1torres.dev/pt-BR/lab/tcc-pim#produtividade"
+                >No estudo · A produtividade depois de 2023 ↗</a
+              >
+            </div>
+            <div>
+              <p>
+                No caderno de outubro de 2026, a produtividade cresceu
+                <strong>6,80% por transição</strong> entre 2021 e 2025. Comparar
+                essa média com os 1,62% de 2018 a 2023 mistura períodos, edições
+                e referências.
+              </p>
+              <p>
+                Fixei uma fronteira para os cinco anos e comparei dois biênios.
+                Nos primeiros 46 pares anuais, o ganho foi de 3,26%. Nos 46
+                seguintes, de 10,45%. O número de subsetores com crescimento
+                passou de 13 para 17. Só <strong>11 dos 23</strong> superaram o
+                próprio ritmo.
+              </p>
+              <p>
+                Brinquedos e Couros e Similares tiveram os dois maiores saltos
+                de ritmo. O que acontece se eles saem da conta?
+              </p>
+            </div>
           </div>
-          <div>
-            <p>
-              O caderno de outubro de 2026 permite medir 92 pares em 23
-              subsetores até 2025. O índice global foi <strong>1,068</strong>.
-              Ao retirar um subsetor por vez e refazer a fronteira, variou entre
-              1,047 e 1,082.
-            </p>
-            <p>
-              Como os anos e a referência mudaram, comparar esse número
-              diretamente com 1,016 não demonstra aceleração. Os índices dão
-              peso igual aos subsetores e não medem o efeito causal dos
-              incentivos.
-            </p>
+          <div class="pace">
+            <div>
+              <div id="exclusoes" hidden>
+                <label
+                  >Retirar da média
+                  <select id="excluir-a"></select>
+                </label>
+                <label
+                  >Retirar também
+                  <select id="excluir-b"></select>
+                </label>
+                <div class="share">
+                  <button id="voltar-dupla" type="button">
+                    Voltar à dupla inicial
+                  </button>
+                  <button id="link-ritmo" type="button">
+                    Copiar comparação ↗
+                  </button>
+                </div>
+                <span id="copiado-ritmo" role="status"></span>
+              </div>
+              <p class="pace-key">
+                A segunda linha mantém os 23 subsetores na fronteira. Na
+                terceira, recalculo também a fronteira sem as trajetórias
+                selecionadas.
+              </p>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <table id="ritmo">
+                <caption>
+                  Média geométrica por transição anual
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Na média</th>
+                    <th scope="col">2021–23</th>
+                    <th scope="col">2023–25</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Todos os 23</th>
+                    <td id="todos-1">+3,26%</td>
+                    <td id="todos-2">+10,45%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <span id="fixa-n">21</span> · Fronteira original
+                    </th>
+                    <td id="fixa-1">+5,73%</td>
+                    <td id="fixa-2">+2,94%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <span id="nova-n">21</span> · Fronteira refeita
+                    </th>
+                    <td id="nova-1">+6,05%</td>
+                    <td id="nova-2">+1,38%</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p id="contagem-pares">
+                Sem Brinquedos e Couros e Similares, restam 42 pares em cada
+                biênio.
+              </p>
+            </div>
           </div>
-        </div>
+          <div class="study-note">
+            <h3>Uma dupla em 253</h3>
+            <div>
+              <p>
+                Mantendo a referência, só a retirada conjunta de Brinquedos e
+                Couros inverte a comparação entre biênios. Na fronteira refeita,
+                cinco duplas a invertem. Nenhuma retirada individual fez isso.
+              </p>
+              <p>
+                Nas nove edições que cobrem os cinco anos, tirar a dupla inicial
+                só da média sempre inverte a comparação. Ao reconstruir a
+                fronteira, a inversão aparece em quatro edições. São revisões
+                dos mesmos anos, sem independência entre si.
+              </p>
+            </div>
+          </div>
+          <details>
+            <summary>O que mudou nas tabelas de Brinquedos e Couros?</summary>
+            <div class="detail-body">
+              <p>
+                Entre 2023 e 2024, o emprego médio mensal em Brinquedos passa de
+                554 a 49 e o faturamento nominal vai de R$ 342 milhões a R$ 373
+                milhões. Em Couros, a restituição do ICMS passa de R$ 2,36
+                milhões a zero. O recolhimento em 2024 é positivo. O zero se
+                refere apenas à restituição.
+              </p>
+              <p>
+                Escolhi o corte e a dupla depois de ver os saltos. O índice dá
+                peso igual a cada subsetor. Os dados agregados não permitem
+                distinguir ganhos de produção, mudanças de composição e revisões
+                cadastrais. Tampouco identificam o efeito causal dos incentivos.
+              </p>
+              <p>
+                Consulte o caderno de outubro de 2026 nas páginas
+                <a
+                  href="https://www.gov.br/suframa/pt-br/centrais-de-conteudo/indicadores/2026/caderno_indicadores_janeiro_outubro_2026___10-12-2026.pdf#page=27"
+                  >27, faturamento</a
+                >,
+                <a
+                  href="https://www.gov.br/suframa/pt-br/centrais-de-conteudo/indicadores/2026/caderno_indicadores_janeiro_outubro_2026___10-12-2026.pdf#page=98"
+                  >98, emprego</a
+                >
+                e
+                <a
+                  href="https://www.gov.br/suframa/pt-br/centrais-de-conteudo/indicadores/2026/caderno_indicadores_janeiro_outubro_2026___10-12-2026.pdf#page=104"
+                  >104 a 106, ICMS</a
+                >.
+              </p>
+              <a
+                href="https://github.com/v1nometrics/tcc-pim-resultados/blob/projeto-dedicado-tcc/pos_artigo/ritmo.md"
+                >Conferir as retiradas e a sensibilidade aos zeros ↗</a
+              >
+            </div>
+          </details>
+        </section>
       </section>
       <section id="fontes" class="wrap chapter end">
         <p class="kicker"><b>06</b> / Fontes e reprodução</p>
