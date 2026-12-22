@@ -32,7 +32,7 @@ function prepararLink(link) {
   ) {
     const url = new URL(link.href);
     const raiz = new URL("./", location.href);
-    const paginas = ["", "index.html", "revisoes.html", "apresentacao.html", "edicao-2026-1.html", "edicao-2026-2.html"];
+    const paginas = ["", "index.html", "revisoes.html", "apresentacao.html", "edicao-2026-1.html", "edicao-2026-2.html", "edicao-2026-3.html"];
     if (
       paginas.some((nome) =>
         [raiz.href, "https://v1nometrics.github.io/tcc-pim-resultados/"].some(

@@ -28,3 +28,10 @@ Peso igual por subsetor. Primeiro a média dos anos de cada subsetor, depois a d
 ## Limites da leitura
 
 Não há inferência nem causalidade. Os escores medem distâncias até combinações observadas de outros subsetores. Com 23 unidades, dois insumos e dois produtos, a fronteira discrimina pouco e muitos escores ficam em 1. As parcelas são identidades descritivas. Um grupo de um único membro tem escore interno igual a 1 por construção. Os grupos descrevem os perfis de 2018 a 2023 e podem não descrever os anos novos.
+
+## Adendo de 22 de dezembro de 2026
+
+Depois dos resultados, acrescentei duas verificações descritivas sobre os grupos. Não estavam neste protocolo, e vi as médias por grupo e a ordem do investimento por trabalhador antes de formalizá-las.
+
+1. **Onde cada grupo perde.** Os níveis médios do escore interno, do TGR e da escala por grupo, com os mesmos recortes A, B e C e a retirada de Brinquedos e Couros. Já estavam em `perguntas_resumo.csv`.
+2. **Os perfis ainda valem?** Duas das três razões do k-means por subsetor, em 2018–2023, 2021–2023 e 2024–2025: investimento por trabalhador em reais de 2023 e ICMS restituído por real faturado. O salário médio fica de fora pela razão dada em *Grupos fixos*. Com os dados do TCC, a conta deve reproduzir a tabela de perfis do trabalho. Não reclassifico.

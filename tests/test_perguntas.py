@@ -16,6 +16,7 @@ from pos_artigo.perguntas import (
     distancias,
     escores,
     grupos,
+    perfis,
     reais,
     resumir,
 )
@@ -136,6 +137,70 @@ class Perguntas(unittest.TestCase):
         linhas = list(escores(RECENTE, 2024, 0, DUPLA))
         self.assertEqual(len(linhas), 21)
         self.assertEqual({r["referencia"] for r in linhas}, {"sem_dupla"})
+
+
+    def test_clusters_diferem_na_origem_da_distancia(self):
+        def g(recorte, grupo, referencia="todos"):
+            zero = 1 if recorte == "A" else 0
+            achados = [
+                r for r in self.resumo
+                if (r["recorte"], r["grupo"], r["periodo"], r["referencia"], r["zero"])
+                == (recorte, grupo, "todos", referencia, zero)
+            ]
+            self.assertEqual(len(achados), 1)
+            return achados[0]
+
+        a2, a3, b3, c2, c3 = g("A", 2), g("A", 3), g("B", 3), g("C", 2), g("C", 3)
+        self.assertEqual([round(float(r["vrs_media"]), 3) for r in (a2, a3, c2, c3)], [0.866, 0.660, 0.887, 0.681])
+        self.assertEqual([round(float(r["tgr_media"]), 3) for r in (a2, a3, b3, c2, c3)], [0.990, 0.719, 0.744, 0.985, 0.789])
+        self.assertEqual([round(float(r["interno_media"]), 3) for r in (a2, a3, c3)], [0.875, 0.933, 0.885])
+        self.assertEqual([(r["na_fronteira"], r["observacoes"]) for r in (a2, a3, c2, c3)], [(52, 95), (10, 36), (20, 32), (4, 12)])
+        # No diversificado a fronteira do polo quase coincide com a do grupo.
+        self.assertTrue(all(float(r["parcela_tgr"]) < 0.02 for r in (a2, c2)))
+        # No intensivo em capital, a parcela entre grupos cai com a dupla e quase não cai sem ela.
+        s3 = g("C", 3, "sem_dupla")
+        self.assertEqual([round(float(r["parcela_tgr"]), 2) for r in (a3, b3, c3, s3)], [0.18, 0.23, 0.11, 0.19])
+        self.assertEqual(round(float(s3["tgr_media"]), 3), 0.794)
+        self.assertEqual([round(float(r["escala_media"]), 3) for r in (a3, c3, s3)], [0.197, 0.109, 0.357])
+
+
+class Perfis(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.linhas = {r["subsetor"]: r for r in perfis()}
+
+    def media(self, campo, grupo):
+        return sum(float(r[campo]) for r in self.linhas.values() if r["grupo"] == grupo) / sum(
+            r["grupo"] == grupo for r in self.linhas.values()
+        )
+
+    def test_reproduz_a_tabela_de_perfis_do_tcc(self):
+        k = [round(self.media("investimento_trabalhador_2018_2023", g) / 1000) for g in (1, 2, 3)]
+        i = [round(self.media("icms_faturamento_2018_2023", g), 3) for g in (1, 2, 3)]
+        self.assertEqual(k, [49, 225, 867])
+        self.assertEqual(i, [0.631, 0.057, 0.071])
+
+    def test_investimento_por_trabalhador_ainda_separa_o_grupo_3(self):
+        g3 = {n for n, r in self.linhas.items() if r["grupo"] == 3}
+        topo = lambda p, k: {n for n, r in self.linhas.items() if r[f"posicao_investimento_{p}"] <= k}
+        self.assertEqual(topo("2018_2023", 6), g3)
+        self.assertEqual(topo("2024_2025", 5), g3 - {"Duas Rodas"})
+        self.assertEqual(
+            [self.linhas["Duas Rodas"][f"posicao_investimento_{p}"] for p in ("2018_2023", "2021_2023", "2024_2025")],
+            [6, 7, 9],
+        )
+        razoes = [
+            self.media(f"investimento_trabalhador_{p}", 3) / self.media(f"investimento_trabalhador_{p}", 2)
+            for p in ("2018_2023", "2021_2023", "2024_2025")
+        ]
+        self.assertEqual([round(x, 1) for x in razoes], [3.9, 4.6, 4.2])
+
+    def test_brinquedos_perde_o_perfil_que_o_isolava(self):
+        b = self.linhas["Brinquedos"]
+        self.assertGreater(float(b["icms_faturamento_2021_2023"]), 0.8)
+        self.assertLess(float(b["icms_faturamento_2024_2025"]), 0.001)
+        outros = [float(r["icms_faturamento_2024_2025"]) for n, r in self.linhas.items() if n != "Brinquedos"]
+        self.assertLess(max(outros), 0.2)
 
 
 if __name__ == "__main__":

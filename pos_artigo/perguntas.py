@@ -243,3 +243,43 @@ def trajetorias(a, recente, sem):
             "distancia_novos": dist,
             "maior_parcela": max(partes, key=partes.get) if dist else "",
         }
+
+
+PERIODOS = {
+    "2018_2023": (HISTORICO, TCC, 1),
+    "2021_2023": (RECENTE, COMUNS, 0),
+    "2024_2025": (RECENTE, NOVOS, 0),
+}
+
+
+def perfis():
+    """Duas das três razões do k-means, por subsetor, em três períodos.
+
+    Investimento por trabalhador, em reais de 2023, e ICMS restituído por real
+    faturado, médias anuais por subsetor como na etapa 08. O salário médio
+    fica de fora: a massa salarial do painel do TCC não coincide com a tabela
+    de salários dos cadernos. A posição 1 é o maior investimento por
+    trabalhador no período. Verificação posterior ao protocolo.
+    """
+    g = grupos()
+    medias = {}
+    for periodo, (edicao, anos_, zero) in PERIODOS.items():
+        acc = {}
+        for a in anos_:
+            for n, (i, k, f, l) in reais(edicao, a, zero).items():
+                acc.setdefault(n, []).append((k / l, i / f))
+        if set(acc) != set(SETORES):
+            raise ValueError(f"Faltam subsetores no período {periodo}.")
+        medias[periodo] = {n: (mean(x for x, _ in v), mean(y for _, y in v)) for n, v in acc.items()}
+    posicao = {
+        periodo: {n: i for i, n in enumerate(sorted(m, key=lambda n: -m[n][0]), 1)}
+        for periodo, m in medias.items()
+    }
+    for n in SETORES:
+        yield {
+            "subsetor": n,
+            "grupo": g[n],
+            **{f"investimento_trabalhador_{p}": medias[p][n][0] for p in PERIODOS},
+            **{f"icms_faturamento_{p}": medias[p][n][1] for p in PERIODOS},
+            **{f"posicao_investimento_{p}": posicao[p][n] for p in PERIODOS},
+        }

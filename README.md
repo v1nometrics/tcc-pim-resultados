@@ -1,6 +1,6 @@
 # Incentivos fiscais no Polo Industrial de Manaus
 
-[**Edição 2026.2**](https://v1nometrics.github.io/tcc-pim-resultados/edicao-2026-2.html) · [Arquivos e citação](https://github.com/v1nometrics/tcc-pim-resultados/releases/tag/v2026.2) · [Painel de 2021 a 2025 em CSV](docs/painel-2021-2025.csv)
+[**Edição 2026.3**](https://v1nometrics.github.io/tcc-pim-resultados/edicao-2026-3.html) · [Arquivos e citação](https://github.com/v1nometrics/tcc-pim-resultados/releases/tag/v2026.3) · [Painel de 2021 a 2025 em CSV](docs/painel-2021-2025.csv)
 
 Quais subsetores do polo transformam incentivos fiscais e investimento em faturamento e emprego com mais eficiência? O TCC comparou 23 subsetores entre 2018 e 2023 com a melhor prática observada entre eles. O artigo acompanhou a produtividade ao longo desses seis anos. Com os dados completos de 2024 e 2025, refiz as três perguntas do trabalho.
 
@@ -23,7 +23,8 @@ TCC de **Vinícius Torres Nóbrega Gomes** em Ciências Econômicas, Universidad
 ## As perguntas do TCC com 2024 e 2025
 
 - **Quanto os subsetores diferem?** Em cada ano novo, 13 dos 23 ficaram na fronteira técnica, 2 deles sem restituição de ICMS. Eletroeletrônico, Têxtil e Duas Rodas continuaram lá. Diversos saiu, e entraram Vestuário e Calçados e Produtos Alimentícios. Ótico, Químico e Mineral Não Metálico ficaram mais longe da fronteira.
-- **De onde vem a distância?** A escala respondeu por 86% da distância até a fronteira CRS, contra 81% no TCC e 79% sem Brinquedos e Couros. Com 49 empregados e restituição quase nula, Brinquedos passou a ser a referência de escala de 18 dos outros 22 subsetores em 2024. O TGR do cluster intensivo em capital passou de 0,719 para 0,789.
+- **De onde vem a distância?** A escala respondeu por 86% da distância até a fronteira CRS, contra 81% no TCC e 79% sem Brinquedos e Couros. Com 49 empregados e restituição quase nula, Brinquedos passou a ser a referência de escala de 18 dos outros 22 subsetores em 2024.
+- **Os clusters continuam diferentes?** O diversificado segue cerca de 0,2 acima do intensivo em capital em eficiência técnica média. No diversificado, a fronteira do polo quase coincide com a do cluster, com TGR de 0,985 a 0,991. No intensivo em capital, o TGR foi 0,719 no TCC e passou de 0,744 para 0,789 entre 2021–2023 e 2024–2025. O investimento por trabalhador ainda separa esse cluster. O ICMS restituído de Brinquedos, que o isolava, caiu de 0,839 do faturamento para 0,0003. [Os perfis e os níveis por cluster](pos_artigo/perguntas.md#os-grupos-com-2024-e-2025).
 - **A produtividade cresceu?** [Mantendo uma só fronteira em 2021–2025](https://v1nometrics.github.io/tcc-pim-resultados/revisoes.html#extensao), o ganho por transição passou de 3,26% para 10,45% entre biênios. Só 11 dos 23 subsetores melhoraram o próprio ritmo. [Testei a retirada de cada um e das 253 duplas](pos_artigo/ritmo.md). Com a fronteira fixa, só a dupla Brinquedos e Couros inverte a comparação ao sair da média.
 
 Os clusters são os do TCC, e as respostas descrevem o que aconteceu sem atribuí-lo à política. [A nota](pos_artigo/perguntas.md) registra o protocolo, a verificação independente e os limites.

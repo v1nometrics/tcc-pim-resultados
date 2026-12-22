@@ -32,7 +32,7 @@ Vestuário e Calçados e Produtos Alimentícios chegaram à fronteira nos dois a
 | C · out/2026, 2024–2025 | 7,8% | 5,8% | 86,3% |
 | C sem Brinquedos e Couros | 12,6% | 8,6% | 78,8% |
 
-A escala é a maior parcela em todos os recortes, nos dois tratamentos do zero e nas nove edições que trazem 2024 e 2025 completos, entre 86,3% e 87,3%. Os grupos continuam se comportando como no TCC. O diversificado segue alinhado à melhor prática do polo, com TGR de 0,985. No intensivo em capital, o TGR médio foi 0,719 no TCC, 0,744 em 2021–2023 e 0,789 nos anos novos. Ótico (0,338) e Mineral Não Metálico (0,495) continuam na fronteira do próprio grupo, e toda a sua distância aparece ao comparar com o polo.
+A escala é a maior parcela em todos os recortes, nos dois tratamentos do zero e nas nove edições que trazem 2024 e 2025 completos, entre 86,3% e 87,3%. Os dois grupos maiores perdem eficiência por caminhos diferentes. A seção [Os grupos com 2024 e 2025](#os-grupos-com-2024-e-2025) compara os dois.
 
 ### A escala piorou?
 
@@ -44,13 +44,50 @@ Retirei Brinquedos e Couros da avaliação e de todas as fronteiras. Essa verifi
 
 **As mesmas duas trajetórias que puxaram a aceleração da produtividade passaram a definir a fronteira de escala.** A tabela agregada não diz se Brinquedos mudou a forma de produzir ou a composição de quem informa. Antes de atribuir mérito ou culpa a qualquer subsetor, essa é a primeira coisa a investigar.
 
+## Os grupos com 2024 e 2025
+
+Esta seção não estava no protocolo. Acrescentei-a depois de ver os resultados acima, como verificação descritiva da heterogeneidade entre os grupos. As médias dão peso igual a cada subsetor. Brinquedos, sozinho no grupo 1, tem escore interno 1 por convenção e fica fora da comparação.
+
+### Onde cada grupo perde
+
+| Recorte | Grupo | Na fronteira | VRS | Dentro do grupo | TGR | Escala |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| A · TCC, 2018–2023 | diversificado (16) | 52 de 95 | 0,866 | 0,875 | 0,990 | 0,538 |
+| A · TCC, 2018–2023 | intensivo em capital (6) | 10 de 36 | 0,660 | 0,933 | 0,719 | 0,197 |
+| B · out/2026, 2021–2023 | diversificado (16) | 28 de 48 | 0,897 | 0,905 | 0,991 | 0,531 |
+| B · out/2026, 2021–2023 | intensivo em capital (6) | 6 de 18 | 0,671 | 0,917 | 0,744 | 0,327 |
+| C · out/2026, 2024–2025 | diversificado (16) | 20 de 32 | 0,887 | 0,900 | 0,985 | 0,446 |
+| C · out/2026, 2024–2025 | intensivo em capital (6) | 4 de 12 | 0,681 | 0,885 | 0,789 | 0,109 |
+| C sem Brinquedos e Couros | diversificado (15) | 18 de 30 | 0,884 | 0,893 | 0,990 | 0,562 |
+| C sem Brinquedos e Couros | intensivo em capital (6) | 4 de 12 | 0,685 | 0,885 | 0,794 | 0,357 |
+
+**A diferença entre os grupos se manteve.** A eficiência técnica média do diversificado ficou cerca de 0,2 acima da do intensivo em capital nos três recortes. No diversificado, a fronteira do polo quase coincide com a do grupo: o TGR fica entre 0,985 e 0,991, e a diferença entre grupos responde por 1% da distância. A distância desses subsetores vem dos pares do mesmo grupo e da escala.
+
+**No intensivo em capital, os subsetores chegam perto da fronteira do próprio grupo e ficam longe da do polo.** O escore interno foi 0,933 no TCC, e o TGR, 0,719. Na mesma edição, o TGR passou de 0,744 em 2021–2023 para 0,789 em 2024–2025. O escore interno caiu de 0,917 para 0,885, puxado pelo Químico. A diferença entre grupos respondia por 18,2% da distância no TCC e por 23,4% em 2021–2023. Em 2024–2025, a parcela cai para 11,2% com a dupla e fica em 19,2% sem ela. A maior parte dessa queda vem do aumento da distância de escala, não de uma aproximação ao polo. A eficiência de escala do grupo é a menor do polo: 0,197 no TCC, 0,109 em 2024–2025 e 0,357 sem Brinquedos e Couros entre as referências.
+
+### Os perfis ainda valem?
+
+O k-means da etapa 08 usou três razões, com médias de 2018 a 2023. Duas delas podem ser refeitas com o caderno de outubro de 2026: o investimento por trabalhador, em reais de 2023, e o ICMS restituído por real faturado. Com os dados do TCC, a conta reproduz a tabela de perfis do trabalho.
+
+| Grupo | Invest./trab. 2018–2023 | 2021–2023 | 2024–2025 | ICMS/fat. 2018–2023 | 2021–2023 | 2024–2025 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 · Brinquedos | R$ 49 mil | R$ 52 mil | R$ 50 mil | 0,631 | 0,839 | 0,0003 |
+| 2 · diversificado | R$ 225 mil | R$ 202 mil | R$ 192 mil | 0,057 | 0,050 | 0,046 |
+| 3 · intensivo em capital | R$ 867 mil | R$ 924 mil | R$ 807 mil | 0,071 | 0,067 | 0,060 |
+
+**O investimento por trabalhador ainda separa o grupo intensivo em capital.** A média do grupo ficou entre 3,9 e 4,6 vezes a do diversificado. No TCC, os seis membros eram os seis maiores. Em 2024–2025, Químico, Isqueiros, Canetas e Barbeadores, Termoplástico, Ótico e Mineral Não Metálico continuam nas cinco primeiras posições. Duas Rodas passou do 6º lugar para o 7º em 2021–2023 e para o 9º em 2024–2025, atrás de Madeireiro, Eletroeletrônico e Metalúrgico.
+
+**O perfil que isolou Brinquedos desapareceu.** A restituição equivalia a 0,839 do faturamento em 2021–2023 e a 0,0003 em 2024–2025. Nenhum outro subsetor passou de 0,2 nos anos novos. O grupo de um único membro continua definido por um traço que não existe mais.
+
+Não refiz o k-means. A terceira razão, o salário médio, depende da massa salarial, e a do painel do TCC não coincide com a tabela de salários dos cadernos. A [nota sobre os grupos](grupos.md) mostra que retirar uma razão muda a classificação: sem o ICMS por faturamento, o Rand ajustado em relação à partição original é 0,343. Uma reclassificação com duas razões não seria comparável.
+
 ## O que muda na resposta do TCC
 
-As duas respostas se mantêm com os anos novos. Os subsetores continuam muito diferentes, e a escala explica a maior parte da distância, mais do que o afastamento da melhor prática do próprio grupo ou o hiato até a fronteira do polo. Nenhuma dessas parcelas mede a gestão das empresas. O que muda é o retrato de quem está na fronteira. Diversos saiu já na revisão dos anos antigos. Madeireiro e Couros só ficam na fronteira por não terem restituição. Brinquedos deixou de ter o perfil que o separava dos demais.
+As duas respostas se mantêm com os anos novos. Os subsetores continuam muito diferentes, e a escala explica a maior parte da distância, mais do que o afastamento da melhor prática do próprio grupo ou o hiato até a fronteira do polo. Nenhuma dessas parcelas mede a gestão das empresas. O que muda é o retrato de quem está na fronteira. Diversos saiu já na revisão dos anos antigos. Madeireiro e Couros só ficam na fronteira por não terem restituição. Brinquedos deixou de ter o perfil que o separava dos demais. O intensivo em capital continua separado pelo investimento por trabalhador e mais longe da fronteira do polo do que o diversificado.
 
 ## Limites
 
-- **Grupos fixos.** Mantive os grupos formados com as médias de 2018 a 2023. Não refiz o k-means porque a massa salarial do painel do TCC não coincide com a tabela de salários dos cadernos. Em 2021, no Eletroeletrônico, são R$ 203,3 milhões contra R$ 91,4 milhões. Brinquedos mostra que um perfil pode mudar.
+- **Grupos fixos.** Mantive os grupos formados com as médias de 2018 a 2023. Não refiz o k-means porque a massa salarial do painel do TCC não coincide com a tabela de salários dos cadernos. Em 2021, no Eletroeletrônico, são R$ 203,3 milhões contra R$ 91,4 milhões. As duas razões disponíveis sustentam o grupo intensivo em capital, mas não o grupo de Brinquedos.
 - **Poucas unidades.** Com 23 subsetores, dois insumos e dois produtos, a fronteira discrimina pouco. Mais da metade dos escores VRS de 2024 e 2025 é igual a 1.
 - **Descrição, não causa.** As parcelas são identidades contábeis. Os escores medem distâncias até combinações observadas de outros subsetores. Nada aqui estima o efeito dos incentivos.
 
@@ -68,6 +105,7 @@ O primeiro comando reestima tudo em aritmética exata e compara com os arquivos.
 | --- | --- |
 | [perguntas.csv](resultados/perguntas.csv) | Uma linha por subsetor e ano de 2021 a 2025 na edição de outubro de 2026. `zero` indica o tratamento (0 observado, 1 para R$ 1), `referencia` indica se a dupla ficou nas fronteiras e `icms_zero` marca restituição zero na fonte. |
 | [perguntas_resumo.csv](resultados/perguntas_resumo.csv) | Médias por recorte, período e grupo. `parcela_*` são as participações de cada fator na distância −ln CRS. |
+| [perguntas_perfis.csv](resultados/perguntas_perfis.csv) | Duas razões do k-means por subsetor em 2018–2023 (caderno de dezembro de 2023), 2021–2023 e 2024–2025 (outubro de 2026). O investimento por trabalhador está em reais de 2023. `posicao_investimento_*` ordena os 23 do maior para o menor. |
 | [perguntas_edicoes.csv](resultados/perguntas_edicoes.csv) | O recorte C em cada uma das nove edições com 2024 e 2025 completos. |
 | [perguntas_subsetores.csv](resultados/perguntas_subsetores.csv) | Anos na fronteira no TCC, escores de 2021 a 2025 e a maior parcela de cada subsetor nos anos novos. |
 

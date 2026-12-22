@@ -396,6 +396,7 @@ def montar():
     salvar("perguntas_resumo", quadros)
     salvar("perguntas_edicoes", por_edicao)
     salvar("perguntas_subsetores", trajetos)
+    salvar("perguntas_perfis", perguntas.perfis())
     salvar("pares", pares)
     salvar("influencia_global", sem)
     salvar("janelas", janelas_serie)
