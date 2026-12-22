@@ -206,6 +206,24 @@ def verificar(browser, raiz, largura):
     page.close()
 
 
+def ida_e_volta_sem_aplicativo(browser, raiz):
+    """Os dois links devem estar prontos mesmo se o aplicativo não carregar."""
+    page = browser.new_page(viewport={"width": 390, "height": 780})
+    for arquivo in ("apresentacao.js", "app.js"):
+        page.route("**/" + arquivo + "*", lambda route: route.abort())
+    filtros = "lang=en&indicador=dea&ano=2023&subsetor=Brinquedos&base=arquivo"
+    page.goto(raiz + "apresentacao.html?" + filtros + "&extra=descartar#5")
+    page.locator("#back").click()
+    atual = urlparse(page.url)
+    assert atual.fragment == "dados" and parse_qs(atual.query) == parse_qs(filtros), page.url
+    page.locator("nav .present").click()
+    assert parse_qs(urlparse(page.url).query) == parse_qs(filtros), page.url
+    page.goto(raiz + "apresentacao.html?lang=fr&base=arquivo")
+    page.locator("#back").click()
+    assert parse_qs(urlparse(page.url).query) == {"base": ["arquivo"]}, page.url
+    page.close()
+
+
 def selecao(browser, raiz):
     url = raiz + "revisoes.html?lang=en#grupos"
     page = browser.new_page(viewport={"width": 320, "height": 780}, locale="pt-BR")
@@ -307,6 +325,7 @@ if __name__ == "__main__":
     with sync_playwright() as pw:
         motor = pw.webkit if args.webkit else pw.chromium
         browser = motor.launch(channel="chrome" if args.chrome else None)
+        ida_e_volta_sem_aplicativo(browser, args.raiz)
         selecao(browser, args.raiz)
         for largura in [1340, 390, 320]:
             verificar(browser, args.raiz, largura)

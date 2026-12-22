@@ -6,7 +6,20 @@ const studyLocale = ["en", "es"].includes(researchLang)
 const portfolio =
   "https://v1torres.dev" + (studyLocale === "en" ? "" : "/" + studyLocale);
 const study = portfolio + "/lab/tcc-pim";
-for (const link of document.querySelectorAll("a[href]")) {
+function prepararLink(link) {
+  if (link.matches("#back, [data-slides]")) {
+    const origem = new URLSearchParams(location.search);
+    const destino = new URL(link.href);
+    if (studyLocale !== "pt-BR") destino.searchParams.set("lang", studyLocale);
+    for (const chave of ["indicador", "ano", "subsetor", "base"]) {
+      if (origem.has(chave)) {
+        destino.searchParams.set(chave, origem.get(chave));
+        if (link.id === "back") destino.hash = "dados";
+      }
+    }
+    link.href = destino.href;
+    return;
+  }
   if (link.origin === "https://v1torres.dev") {
     link.pathname = link.pathname.replace(
       /^\/pt-BR(?=\/|$)/,
@@ -32,3 +45,18 @@ for (const link of document.querySelectorAll("a[href]")) {
     }
   }
 }
+
+// Uma pessoa pode voltar antes que os scripts deferidos e os dados cheguem.
+// Após a leitura do HTML o painel passa a cuidar das escolhas ao vivo.
+function duranteLeitura(evento) {
+  const link = evento.target.closest("a[href]");
+  if (link) prepararLink(link);
+}
+function conectar() {
+  document.removeEventListener("click", duranteLeitura, true);
+  document.querySelectorAll("a[href]").forEach(prepararLink);
+}
+if (document.readyState === "loading") {
+  document.addEventListener("click", duranteLeitura, true);
+  document.addEventListener("readystatechange", conectar, { once: true });
+} else conectar();

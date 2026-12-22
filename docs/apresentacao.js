@@ -1,15 +1,5 @@
 const slides = [...document.querySelectorAll("section")];
 const el = (id) => document.getElementById(id);
-const params = new URLSearchParams(location.search);
-const back = new URL(el("back").href);
-if (studyLocale !== "pt-BR") back.searchParams.set("lang", studyLocale);
-for (const key of ["indicador", "ano", "subsetor", "base"]) {
-  if (params.has(key)) {
-    back.searchParams.set(key, params.get(key));
-    back.hash = "dados";
-  }
-}
-el("back").href = back.href;
 slides.forEach((s, i) => {
   const title = Array.from(
     s.querySelector("h1").childNodes,
